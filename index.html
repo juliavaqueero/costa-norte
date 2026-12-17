@@ -789,7 +789,7 @@ h1,h2,h3{margin:0;font-weight:500;line-height:1.08}
 .src{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
 .src button,.src a{min-height:36px;padding:0 11px;border-radius:4px;border:1px solid var(--line);background:none;font-size:14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:7px;color:var(--ink)}
 .src button:hover,.src a:hover{border-color:var(--navy);color:var(--navy)}
-.spn{display:block;font-size:14px;color:var(--ink);text-decoration:none;border-top:1px solid var(--line);padding-top:8px;margin-top:2px}.spn small{color:var(--mute);font-size:12px;letter-spacing:.04em;text-transform:uppercase;margin-right:4px}.spn:hover b{text-decoration:underline}
+.spn{border-top:1px solid var(--line);padding-top:8px;margin-top:2px;display:grid;gap:2px}.spn small{color:var(--mute);font-size:12px;letter-spacing:.04em;text-transform:uppercase}.spn a{display:flex;gap:8px;align-items:baseline;min-height:32px;font-size:14px;color:var(--ink);text-decoration:none}.spn a i{font-style:normal;color:var(--mute);width:6.4em;flex:none}.spn a span{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.spn a:hover b{text-decoration:underline}
 .src b{width:6px;height:6px;border-radius:50%;background:var(--red)}
 .del{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;font-size:14px;padding:0;align-self:start;min-height:36px}
 #empty{color:var(--mute);padding:30px 0;display:none}
@@ -1258,11 +1258,15 @@ function pic(c){
  const u=safeUrl(c.s[0]?.[3]);
  return`<div style="position:relative"><a class="pic" href="${esc(u)}" target="_blank" rel="noopener" aria-label="Abrir la cámara de ${esc(c.n)} en su web">${inner}</a>${fav}</div>`;
 }
-/* Anunciantes. Clave: id de cámara o región (gal, ast, can, eus). Valor: [nombre, web, frase corta].
-   Ejemplo: SPON["ast"]=["Surf Llanes","https://ejemplo.es","Alquiler de tablas y clases en Llanes"]; */
-const SPON={};
-function spon(c){const s=SPON[c.id]||SPON[c.r];if(!s||!safeUrl(s[1]))return"";
- return`<a class="spn" href="${esc(s[1])}" target="_blank" rel="sponsored noopener"><small>Publicidad</small> <b>${esc(s[0])}</b>${s[2]?" · "+esc(s[2]):""}</a>`}
+/* Anunciantes cercanos, uno por categoría y playa.
+   Clave: id de cámara o región (gal, ast, can, eus). Valor: lista de [categoría, nombre, web, frase corta].
+   Categorías: chiringuito, surf, comer, dormir. Ejemplo:
+   SPON["ast"]=[["surf","Surf Llanes","https://ejemplo.es","Clases y alquiler de tablas"],["comer","Casa Pepe","https://ejemplo.es","Pescado del día a 2 min"]]; */
+const SPON={},SCAT={chiringuito:"Chiringuito",surf:"Surf",comer:"Comer",dormir:"Dormir"},SORD=Object.keys(SCAT);
+function spon(c){const seen=new Set(),out=[];
+ for(const s of [...(SPON[c.id]||[]),...(SPON[c.r]||[])].sort((a,b)=>SORD.indexOf(a[0])-SORD.indexOf(b[0]))){if(seen.has(s[0])||!safeUrl(s[2]))continue;seen.add(s[0]);
+  out.push(`<a href="${esc(s[2])}" target="_blank" rel="sponsored noopener"><i>${esc(SCAT[s[0]]||s[0])}</i><b>${esc(s[1])}</b>${s[3]?`<span>${esc(s[3])}</span>`:""}</a>`)}
+ return out.length?`<div class="spn"><small>Publicidad · cerca de aquí</small>${out.join("")}</div>`:""}
 function card(c,pre=""){
  const w=WX[c.id],l=lvl(scoreOf(w)),bh=w?bestHours(w):"";
  return`<article class="cam" id="${pre}c-${esc(c.id)}" data-id="${esc(c.id)}">
