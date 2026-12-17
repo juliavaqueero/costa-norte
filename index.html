@@ -700,6 +700,12 @@ h1,h2,h3{margin:0;font-weight:500;line-height:1.08}
 .from label{font-size:14px;color:var(--mute)}
 .sel{min-height:44px;border:1px solid var(--line);border-radius:4px;background:var(--panel);padding:0 10px;color:var(--ink)}
 .btn{min-height:44px;border-radius:4px;border:1px solid var(--line);background:transparent;padding:0 14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.km{display:inline-flex;align-items:center;gap:6px;min-height:44px;border:1px solid var(--line);border-radius:4px;background:var(--panel);padding:0 10px;color:var(--mute);font-size:14px;cursor:text}
+.km:hover,.km:focus-within{border-color:var(--navy)}
+.km input{width:3.2em;border:0;background:none;font:inherit;font-size:16px;color:var(--ink);text-align:right;padding:0;-moz-appearance:textfield;appearance:textfield}
+.km input::-webkit-outer-spin-button,.km input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.km input:focus{outline:none}
+.km input::placeholder{color:var(--mute)}
 .btn:hover,.sel:hover{border-color:var(--navy)}
 .btn svg{width:18px;height:18px}
 
@@ -849,7 +855,7 @@ dialog::backdrop{background:#001226e0}
 .vf a{color:#fff;font-weight:600}
 @media(prefers-reduced-motion:reduce){.cam.flash{animation:none}.pic img,.play{transition:none}}
 @media(max-width:999px){.top{position:static}}
-@media(max-width:600px){.from label,#geo span{display:none}.from{flex-wrap:nowrap;flex:1 1 100%}#org{flex:1}.brand svg{height:22px}}
+@media(max-width:600px){.from>label[for],#geo span{display:none}.km{display:inline-flex}.from{flex-wrap:nowrap;flex:1 1 100%}#org{flex:1}.brand svg{height:22px}}
 </style>
 </head>
 <body>
@@ -858,9 +864,7 @@ dialog::backdrop{background:#001226e0}
  <div class="from">
   <label for="org">Salgo desde</label>
   <select id="org" class="sel"></select>
-  <select id="rad" class="sel" aria-label="Distancia máxima">
-   <option value="40">a 40 km</option><option value="70" selected>a 70 km</option><option value="120">a 120 km</option><option value="9999">toda la costa</option>
-  </select>
+  <label class="km" title="Escribe los km que quieres hacer. Vacío: toda la costa"><span>a</span><input id="rad" type="number" inputmode="numeric" min="1" max="999" step="1" placeholder="todo" aria-label="Distancia máxima en kilómetros (vacío: toda la costa)"><span>km</span></label>
   <button id="geo" class="btn" type="button" aria-label="Usar mi ubicación"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>Mi ubicación</span></button>
  </div>
 </header>
@@ -1192,7 +1196,7 @@ function verdict(){
  const rows=Object.entries(by).map(([r,l])=>{l.sort((a,b)=>scoreOf(WX[b.id])-scoreOf(WX[a.id]));
   return{r,l,best:l[0],avg:Math.round(l.reduce((s,c)=>s+scoreOf(WX[c.id]),0)/l.length)}}).sort((a,b)=>b.avg-a.avg);
  const any=Object.values(WX)[0],hora=any?any.time.slice(11,16):"";
- if(!rows.length){vt.textContent="Ninguna playa tan cerca";vs.textContent="Amplía la distancia arriba.";cmp.innerHTML="";hg.hidden=true;return}
+ if(!rows.length){vt.textContent="Ninguna playa tan cerca";vs.textContent=`No hay cámaras a menos de ${radius} km de ${origin[0]}. Escribe más kilómetros arriba o deja la casilla vacía para ver toda la costa.`;cmp.innerHTML="";hg.hidden=true;return}
  const w=rows[0],two=rows.length>1,close=two&&w.avg-rows[1].avg<8;
  vt.textContent=!two?`Hoy, ${RN[w.r]}`:close?`Hoy, ${RN[w.r]} o ${RN[rows[1].r]}`:`Hoy, mejor ${RN[w.r]}`;
  const top=w.best,bs=scoreOf(WX[top.id]);
@@ -1221,9 +1225,14 @@ sortSel.value=sortBy;sortSel.addEventListener("change",()=>{sortBy=sortSel.value
 const org=$("org"),rad=$("rad");
 function fillOrg(){org.innerHTML=(ORIG.some(o=>o[0]===origin[0])?"":`<option value="-1">${esc(origin[0])}</option>`)+ORIG.map((o,i)=>`<option value="${i}">${esc(o[0])}</option>`).join("");
  org.value=String(ORIG.findIndex(o=>o[0]===origin[0]))}
-fillOrg();rad.value=String(radius);
+fillOrg();rad.value=radius<9000?String(radius):"";
 org.addEventListener("change",()=>{const i=+org.value;if(i>=0){origin=ORIG[i];store.set("wn-org",origin);all3(true)}});
-rad.addEventListener("change",()=>{radius=+rad.value;store.set("wn-rad",radius);all3(true)});
+let radT;
+function setRad(){const v=rad.value.trim(),n=Math.round(+v);const r=v===""||!(n>0)?9999:Math.min(999,n);
+ if(r<9000&&String(r)!==v)rad.value=r;if(r===radius)return;radius=r;store.set("wn-rad",radius);all3(true)}
+rad.addEventListener("input",()=>{clearTimeout(radT);radT=setTimeout(setRad,600)});
+rad.addEventListener("change",()=>{clearTimeout(radT);setRad()});
+rad.addEventListener("keydown",e=>{if(e.key==="Enter")rad.blur()});
 $("geo").addEventListener("click",()=>{
  if(!navigator.geolocation){$("vs").textContent="Este navegador no da la ubicación.";return}
  navigator.geolocation.getCurrentPosition(p=>{origin=["tu ubicación",p.coords.latitude,p.coords.longitude];store.set("wn-org",origin);fillOrg();all3(true)},
