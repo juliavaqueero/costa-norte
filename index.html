@@ -860,6 +860,42 @@ dialog::backdrop{background:#001226e0}
 @media(prefers-reduced-motion:reduce){.cam.flash{animation:none}.pic img,.play{transition:none}}
 @media(max-width:999px){.top{position:static}}
 @media(max-width:600px){.from>label[for],#geo span{display:none}.km{display:inline-flex}.from{flex-wrap:nowrap;flex:1 1 100%}#org{flex:1}.brand svg{height:22px}}
+
+.surfl{display:inline-flex;gap:6px;align-items:center;min-height:36px;font-size:15px;font-weight:600;color:var(--navy);text-decoration:none}.surfl:hover{text-decoration:underline;text-underline-offset:3px}
+.pop .psurf{display:block;margin-top:8px;font-weight:600;color:var(--navy);font-size:14px}
+#pl{background:#fff;color:var(--ink);--line:#dfe5ec;--mute:#5d6b7a;width:min(1000px,96vw);height:94vh;max-height:94vh}
+#pl .plw{height:100%;overflow:auto;overscroll-behavior:contain}
+#pl .dh{position:sticky;top:0;background:#fff;z-index:2;border-bottom:1px solid var(--line)}
+#pl .dh h2{color:var(--navy)}#pl .x{color:var(--navy)}#pl .x:hover,#pl .x:focus-visible{background:var(--soft)}
+#pl .k{margin:0 0 2px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+#plb{padding:18px 18px 28px;display:grid;gap:18px}
+.pl-load{color:var(--mute);padding:40px 0}
+.pl-top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
+.pl-v .big{font:500 34px/1.1 Newsreader,Georgia,serif;margin:0;color:var(--navy);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.pl-v p{margin:4px 0 0;max-width:60ch}
+.stars{display:inline-flex;gap:4px}.stars i{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--navy)}.stars i.on{background:var(--navy)}
+.pl-v .big .stars i{width:14px;height:14px}
+.sim{border-radius:6px;overflow:hidden;background:#0a3a63}
+#simc{display:block;width:100%;aspect-ratio:16/9;min-height:240px}
+.simbar{display:flex;gap:12px;align-items:center;padding:10px 12px;background:#001a33;color:#fff}
+.simbar .btn{background:#fff;color:var(--navy);border:0;min-width:44px;min-height:44px;padding:0;display:grid;place-items:center;border-radius:50%}
+#simr{flex:1;accent-color:#7fb8dc;min-height:44px}
+#simt{font-size:14px;min-width:8.5em;text-align:right}
+.pl-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:0}
+.pl-g div{background:#fff;padding:12px 14px}.pl-g dt{font-size:13px;color:var(--mute)}.pl-g dd{margin:2px 0 0;font-size:20px;font-weight:600}.pl-g dd small{display:block;font-size:13px;font-weight:400;color:var(--mute)}
+#plb h3{font:500 26px/1.1 Newsreader,Georgia,serif;margin:8px 0 0}
+.pl-tab{display:grid;border-top:1px solid var(--line)}
+.pl-tab .tr{display:grid;grid-template-columns:3.6em 1.3fr .8fr 1.5fr .8fr 1.2fr;gap:8px;align-items:center;padding:8px 6px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;font:inherit;font-size:15px;color:var(--ink);cursor:pointer;min-height:44px}
+.pl-tab .tr:hover{background:var(--soft)}.pl-tab .tr.on{background:#e6f0f8;box-shadow:inset 3px 0 var(--navy)}
+.pl-tab .th{font-size:13px;color:var(--mute);cursor:default;min-height:0}.pl-tab .th:hover{background:none}
+.pl-tab small{display:block;font-size:12px;color:var(--mute)}
+.td-day{font-weight:600;padding:14px 6px 6px;border-bottom:1px solid var(--line)}.td-day small{display:inline;font-weight:400;color:var(--mute);margin-left:8px;font-size:13px}
+.ar{width:16px;height:16px;vertical-align:-3px;color:var(--mute)}.ar.good{color:var(--good)}.ar.bad{color:var(--red)}
+.pl-note{font-size:13px;color:var(--mute);max-width:75ch;margin:0}
+#pl .spn{margin:0}
+@media(max-width:600px){#pl{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;margin:0}
+ .pl-tab .tr{grid-template-columns:3em 1.2fr .7fr 1.4fr .9fr;font-size:14px}.pl-tab .tr>span:nth-child(5){display:none}
+ #simc{aspect-ratio:4/3}.pl-v .big{font-size:28px}#simt{min-width:6.5em;font-size:13px}}
 </style>
 </head>
 <body>
@@ -942,6 +978,12 @@ dialog::backdrop{background:#001226e0}
    <p>Mapa y fotos aéreas: © Instituto Geográfico Nacional de España (PNOA y mapa base), licencia CC BY 4.0, scne.es. Tiempo y olas: Open-Meteo.com, datos con licencia CC BY 4.0. Vídeo de Tend Networks / Webcams en Cantabria con licencia CC BY 4.0.</p>
    <p>Si eres titular de una cámara y prefieres que no aparezca o que solo se enlace a tu web, escribe al correo de contacto y se retirará en un plazo máximo de 48 horas.</p>
   </section>
+ </div>
+</dialog>
+<dialog id="pl" aria-labelledby="plt">
+ <div class="plw">
+  <div class="dh"><div><p class="k">Parte de surf</p><h2 id="plt"></h2><p id="pls"></p></div><button class="x" id="plc" type="button" aria-label="Cerrar" title="Cerrar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div id="plb"></div>
  </div>
 </dialog>
 <dialog id="dlg" aria-labelledby="dt">
@@ -1170,7 +1212,7 @@ let tileErr=0;calles.on("tileerror",()=>{if(++tileErr===4){const m=$("mm");m.tex
 calles.on("tileload",()=>{tileErr=-99;$("mm").style.display="none"});
 const pins={};let meM=null,radC=null;
 function popHtml(c){const w=WX[c.id],im=snapOf(c)||aerial(c);
- return`<div class="pop">${im?`<img referrerpolicy="no-referrer" src="${esc(snapOf(c)?bust(im):im)}" alt="">`:""}<h4>${esc(c.n)}</h4><p>${esc(c.t)}${w?` · ${Math.round(w.t)}° ${esc(WMO(w.wc)[0].toLowerCase())}`:""}</p><button type="button" data-open="${esc(c.id)}">${hasLive(c)?"Ver la cámara":"Abrir su web"}</button></div>`}
+ return`<div class="pop">${im?`<img referrerpolicy="no-referrer" src="${esc(snapOf(c)?bust(im):im)}" alt="">`:""}<h4>${esc(c.n)}</h4><p>${esc(c.t)}${w?` · ${Math.round(w.t)}° ${esc(WMO(w.wc)[0].toLowerCase())}`:""}</p><button type="button" data-open="${esc(c.id)}">${hasLive(c)?"Ver la cámara":"Abrir su web"}</button><a class="psurf" href="#playa/${esc(c.id)}" data-surf="${esc(c.id)}">Parte de surf →</a></div>`}
 function drawMap(fit){
  for(const k in pins)pins[k].remove();
  for(const c of all().filter(geo)){
@@ -1272,6 +1314,7 @@ function card(c,pre=""){
  return`<article class="cam" id="${pre}c-${esc(c.id)}" data-id="${esc(c.id)}">
   ${pic(c)}
   ${w?`<div class="sub">${esc(wxLine(w))}</div><div class="ok" style="--c:${lvlCol[l]}"><i></i>${esc(lvlTxt[l])}${bh?`, ${esc(bh)}`:""}</div>`:""}
+  ${geo(c)?`<a class="surfl" href="#playa/${esc(c.id)}" data-surf="${esc(c.id)}">Parte de surf, mareas y simulación<span aria-hidden="true">→</span></a>`:""}
   <div class="src">${c.s.map((x,i)=>x[0]==="link"?(safeUrl(x[3])?`<a href="${esc(x[3])}" target="_blank" rel="noopener">${esc(x[1])} ↗</a>`:""):`<button type="button" data-open="${esc(c.id)}" data-i="${i}">${isVid(x[0])?"<b></b>":""}${esc(x[1])}</button>`).join("")}</div>
   ${spon(c)}
   ${c.mine?`<button class="del" type="button" data-del="${esc(c.id)}">Borrar esta cámara</button>`:""}
@@ -1385,6 +1428,217 @@ loadWx().then(ok=>{
 const lg=$("legal");
 document.addEventListener("click",e=>{const b=e.target.closest("[data-leg]");if(!b)return;try{lg.showModal()}catch{lg.setAttribute("open","")}const sc=$("leg-"+b.dataset.leg),lb=lg.querySelector(".lb");if(sc)lb.scrollTop=sc.offsetTop-lb.offsetTop});
 $("lc").addEventListener("click",()=>lg.close());
+
+/* ===== Parte de surf por playa ===== */
+const FACE_FIX={laredo:340,unquera:5,arnuero:0,luanco:20,candas:0,poniente:0,nora:10,espana:15,espasa:15,muros:225,aldeanova:330,viveiro:0};
+function inRing(x,y,r){let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const[xi,yi]=r[i],[xj,yj]=r[j];if((yi>y)!=(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
+const isLand=(lo,la)=>LAND.some(p=>inRing(lo,la,p[0])&&!p.slice(1).some(h=>inRing(lo,la,h)));
+const faceCache={};
+function facing(c){
+ if(c.id in faceCache)return faceCache[c.id];
+ let f=FACE_FIX[c.id];
+ if(f==null){let sx=0,sy=0,n=0;
+  for(let a=0;a<360;a+=10){const r=a*Math.PI/180;let sea=true;
+   for(const k of [2,4,7]){const la=c.lat+k/111*Math.cos(r),lo=c.lon+k/(111*Math.cos(c.lat*Math.PI/180))*Math.sin(r);if(isLand(lo,la)){sea=false;break}}
+   if(sea){sx+=Math.sin(r);sy+=Math.cos(r);n++}}
+  f=n?Math.round((Math.atan2(sx,sy)*180/Math.PI+360)%360):(c.lon<-8.7&&c.lat<43.2?270:0)}
+ return faceCache[c.id]=f;
+}
+const angD=(a,b)=>{const d=Math.abs(((a-b)%360+360)%360);return d>180?360-d:d};
+const R8=d=>["N","NE","E","SE","S","SO","O","NO"][Math.round(((d%360)+360)%360/45)%8];
+const RFULL={N:"norte",NE:"nordeste",E:"este",SE:"sudeste",S:"sur",SO:"suroeste",O:"oeste",NO:"noroeste"};
+const n1=x=>x==null?"–":x.toFixed(1).replace(".",",");
+const SURF_TXT=["Plato","Pobre","Regular","Bueno","Muy bueno","Excelente"];
+
+const surfCache={};
+async function loadSurf(c){
+ const k=c.id;if(surfCache[k]&&Date.now()-surfCache[k].at<30*60e3)return surfCache[k];
+ const q=`latitude=${c.lat.toFixed(3)}&longitude=${c.lon.toFixed(3)}&timezone=Europe%2FMadrid&forecast_days=3`+(OM_KEY?"&apikey="+OM_KEY:"");
+ const pre="https://"+(OM_KEY?"customer-":"");
+ const [a,b]=await Promise.all([
+  fetch(pre+"api.open-meteo.com/v1/forecast?"+q+"&hourly=temperature_2m,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m").then(r=>r.ok?r.json():Promise.reject(r.status)),
+  fetch(pre+"marine-api.open-meteo.com/v1/marine?"+q+"&cell_selection=sea&hourly=wave_height,wave_direction,wave_period,swell_wave_height,swell_wave_direction,swell_wave_period,swell_wave_peak_period,wind_wave_height,wind_wave_direction,wind_wave_period,ocean_current_velocity,ocean_current_direction,sea_level_height_msl,sea_surface_temperature").then(r=>r.ok?r.json():Promise.reject(r.status))]);
+ const A=a.hourly,B=b.hourly,face=facing(c),H=[];
+ A.time.forEach((t,i)=>{const j=B.time.indexOf(t);const g=k=>j<0?null:B[k][j];
+  H.push({t,h:+t.slice(11,13),day:t.slice(0,10),temp:A.temperature_2m[i],wc:A.weather_code[i],ws:A.wind_speed_10m[i],wd:A.wind_direction_10m[i],wg:A.wind_gusts_10m[i],
+   wh:g("wave_height"),wdir:g("wave_direction"),wp:g("wave_period"),sh:g("swell_wave_height"),sd:g("swell_wave_direction"),sp:g("swell_wave_period"),spp:g("swell_wave_peak_period"),
+   vh:g("wind_wave_height"),vd:g("wind_wave_direction"),vp:g("wind_wave_period"),cv:g("ocean_current_velocity"),cd:g("ocean_current_direction"),sl:g("sea_level_height_msl"),sst:g("sea_surface_temperature")})});
+ H.forEach(x=>Object.assign(x,surfRate(x,face)));
+ const tides=[];for(let i=1;i<H.length-1;i++){const p=H[i-1].sl,v=H[i].sl,n=H[i+1].sl;if(p==null||v==null||n==null)continue;
+  if(v>p&&v>=n)tides.push({i,hi:true});else if(v<p&&v<=n)tides.push({i,hi:false})}
+ return surfCache[k]={at:Date.now(),H,tides,face};
+}
+function surfRate(x,face){
+ const hs=x.sh??x.wh,T=x.sp??x.wp,dir=x.sd??x.wdir;
+ if(hs==null)return{hb:null,rate:null,wrel:""};
+ const exp=Math.max(0,Math.cos(Math.min(angD(dir,face),100)*Math.PI/180));
+ const hb=hs*Math.sqrt(exp)*(T>=11?1.15:T<7?.85:1);
+ let s=hb<.3?0:hb<.6?1:hb<1?2:hb<1.8?3:hb<3?4:3;
+ if(T>=12)s+=.5;if(T<7)s-=1;
+ const w=angD(x.wd,face),rel=x.ws<8?"flojo":w>=120?"terral":w<=60?"de mar":"cruzado";
+ if(rel==="flojo")s+=.5;else if(rel==="terral")s+=x.ws<30?.5:-.5;else if(rel==="de mar")s-=x.ws>20?2:x.ws>12?1:.5;else s-=x.ws>25?1:.5;
+ if(hb<.3)s=0;
+ return{hb,rate:Math.max(0,Math.min(5,Math.round(s))),wrel:rel};
+}
+const bodyH=h=>h==null?"":h<.3?"plato":h<.5?"a la rodilla":h<.8?"a la cintura":h<1.2?"al pecho":h<1.6?"a la cabeza":h<2.5?"por encima de la cabeza":"grandes, solo para expertos";
+const stars=r=>r==null?"":`<span class="stars" aria-label="${r} de 5">${"<i class=on></i>".repeat(r)}${"<i></i>".repeat(5-r)}</span>`;
+const arr=(deg,cls="")=>deg==null?"":`<svg class="ar ${cls}" viewBox="0 0 24 24" style="transform:rotate(${Math.round(deg)}deg)" aria-hidden="true"><path d="M12 3v18M12 21l-5-5M12 21l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+function tideNow(S,i){const v=S.H[i].sl,n=S.H[Math.min(i+1,S.H.length-1)].sl;if(v==null)return"";
+ const nx=S.tides.find(t=>t.i>i);return `${n>v?"subiendo":"bajando"}${nx?`, ${nx.hi?"pleamar":"bajamar"} a las ${S.H[nx.i].t.slice(11,16)}`:""}`}
+const dayName=d=>{const t=new Date(),k=(new Date(d+"T12:00")-new Date(t.toISOString().slice(0,10)+"T12:00"))/864e5;return k<.5?"Hoy":k<1.5?"Mañana":new Date(d+"T12:00").toLocaleDateString("es-ES",{weekday:"long"}).replace(/^./,m=>m.toUpperCase())};
+
+const pl=$("pl");let plC=null,plS=null,plI=0,plPlay=false,plTick=0,plRaf=0,plPushed=false;
+function nowIdx(S){const now=new Date(),k=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}T${String(now.getHours()).padStart(2,"0")}`;const i=S.H.findIndex(x=>x.t.startsWith(k));return i<0?0:i}
+async function openSurf(id,push=true){
+ const c=byId(id);if(!c||!geo(c))return;cancelAnimationFrame(plRaf);plPlay=false;plC=c;plS=null;
+ if(push&&location.hash!=="#playa/"+id){history.pushState(null,"","#playa/"+id);plPushed=true}
+ const f=facing(c);
+ $("plt").textContent=c.n;$("pls").textContent=`${c.t} · ${RN[c.r]||""} · orientada al ${RFULL[R8(f)]}`;
+ $("plb").innerHTML=`<p class="pl-load">Cargando el parte de ${esc(c.n)}…</p>`;
+ if(!pl.open){try{pl.showModal()}catch{pl.setAttribute("open","")}}
+ pl.querySelector(".plw").scrollTop=0;
+ try{plS=await loadSurf(c)}catch(e){$("plb").innerHTML=`<p class="pl-load">No se ha podido cargar la previsión. Prueba de nuevo en un rato.</p>`;return}
+ if(plC!==c)return;plI=nowIdx(plS);renderSurf();
+}
+function renderSurf(){
+ const c=plC,S=plS,x=S.H[plI],live=hasLive(c);
+ const cams=live?`<button class="btn" type="button" data-open="${esc(c.id)}">Ver la cámara</button>`:(safeUrl(c.s[0]?.[3])?`<a class="btn" href="${esc(c.s[0][3])}" target="_blank" rel="noopener">Cámara en su web ↗</a>`:"");
+ const byDay={};S.H.forEach((h,i)=>{if(i<nowIdx(S)||h.h%3)return;(byDay[h.day]??=[]).push([h,i])});
+ const tidesDay={};S.tides.forEach(t=>{const h=S.H[t.i];(tidesDay[h.day]??=[]).push(`${t.hi?"Pleamar":"Bajamar"} ${h.t.slice(11,16)}`)});
+ $("plb").innerHTML=`
+ <div class="pl-top">
+  <div class="pl-v"><p class="k">Surf a las <span id="plh"></span></p><p class="big" id="plr"></p><p id="plx"></p></div>
+  <div class="pl-act">${cams}</div>
+ </div>
+ <div class="sim"><canvas id="simc" aria-label="Simulación del mar en ${esc(c.n)}" role="img"></canvas>
+  <div class="simbar"><button class="btn" id="simp" type="button" aria-label="Reproducir las próximas horas">${playIco}</button>
+   <input id="simr" type="range" min="${nowIdx(S)}" max="${S.H.length-1}" value="${plI}" aria-label="Hora de la simulación"><span id="simt"></span></div>
+ </div>
+ <dl class="pl-g" id="plg"></dl>
+ ${spon(c)}
+ <h3>Próximas horas</h3>
+ <div class="pl-tab" role="table">
+  <div class="tr th" role="row"><span>Hora</span><span>Olas</span><span>Periodo</span><span>Viento</span><span>Marea</span><span>Surf</span></div>
+  ${Object.entries(byDay).map(([d,l])=>`<div class="td-day">${dayName(d)}${tidesDay[d]?`<small>${tidesDay[d].join(" · ")}</small>`:""}</div>`+l.map(([h,i])=>`<button type="button" class="tr${i===plI?" on":""}" data-hi="${i}" role="row">
+   <span>${h.t.slice(11,16)}</span><span>${n1(h.hb)} m ${arr(h.sd??h.wdir)}</span><span>${h.sp!=null?Math.round(h.sp)+" s":"–"}</span>
+   <span>${Math.round(h.ws)} ${arr(h.wd,h.wrel==="terral"?"good":h.wrel==="de mar"?"bad":"")}<small>${h.wrel}</small></span><span>${h.sl!=null?(h.sl>0?"+":"")+n1(h.sl):"–"}</span><span>${stars(h.rate)}</span></button>`).join("")).join("")}
+ </div>
+ <p class="pl-note">Previsión del modelo de Open-Meteo (datos de Copernicus y servicios meteorológicos), calculada para el mar abierto frente a la playa. La altura en la orilla, la orientación de la playa y la valoración son aproximadas. El modelo no ve el fondo, los bancos de arena ni las corrientes de resaca: báñate con bandera verde y donde haya socorristas.</p>`;
+ updSurf();startSim();
+}
+function updSurf(){
+ const S=plS,x=S.H[plI];if(!x)return;
+ $("plh").textContent=`${dayName(x.day).toLowerCase()==="hoy"?"":dayName(x.day).toLowerCase()+" "}${x.t.slice(11,16)}`;
+ $("plr").innerHTML=x.rate==null?"Sin datos de olas":`${SURF_TXT[x.rate]} ${stars(x.rate)}`;
+ $("plx").textContent=x.hb==null?"":`Olas ${bodyH(x.hb)} (unos ${n1(x.hb)} m en la orilla), viento ${x.wrel}${x.wrel!=="flojo"?` de ${Math.round(x.ws)} km/h`:""}, marea ${tideNow(S,plI)}.`;
+ const row=(t,v,s="")=>`<div><dt>${t}</dt><dd>${v}${s?`<small>${s}</small>`:""}</dd></div>`;
+ $("plg").innerHTML=
+  row("Mar de fondo",x.sh!=null?`${n1(x.sh)} m · ${Math.round(x.sp)} s`:"–",x.sd!=null?`del ${RFULL[R8(x.sd)]}${x.spp?` · pico ${Math.round(x.spp)} s`:""}`:"")+
+  row("Mar de viento",x.vh!=null?`${n1(x.vh)} m`:"–",x.vd!=null?`del ${RFULL[R8(x.vd)]}${x.vp?` · ${Math.round(x.vp)} s`:""}`:"")+
+  row("Viento",`${Math.round(x.ws)} km/h`,`del ${RFULL[R8(x.wd)]} · ${x.wrel} · rachas ${Math.round(x.wg)}`)+
+  row("Corriente",x.cv!=null?`${n1(x.cv)} km/h`:"–",x.cd!=null?`hacia el ${RFULL[R8(x.cd)]}`:"")+
+  row("Marea",x.sl!=null?`${x.sl>0?"+":""}${n1(x.sl)} m`:"–",tideNow(S,plI))+
+  row("Agua",x.sst!=null?`${Math.round(x.sst)}°`:"–",`aire ${Math.round(x.temp)}° · ${WMO(x.wc)[0].toLowerCase()}`);
+ $("simr").value=plI;$("simt").textContent=`${dayName(x.day)} ${x.t.slice(11,16)}`;
+ pl.querySelectorAll(".tr[data-hi]").forEach(b=>b.classList.toggle("on",+b.dataset.hi===plI));
+}
+const playIco='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>',pauseIco='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4h4v16H7zM14 4h4v16h-4z" fill="currentColor"/></svg>';
+
+/* simulación: vista desde arriba, mar arriba y arena abajo */
+let simT0=0,simParts=[];
+function startSim(){
+ cancelAnimationFrame(plRaf);const cv=$("simc");if(!cv)return;
+ simParts=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),l:Math.random()}));
+ simT0=performance.now();plTick=performance.now();
+ const loop=t=>{if(!pl.open||!plS||!cv.isConnected)return;drawSim(cv,(t-simT0)/1000);
+  if(plPlay&&t-plTick>700){plTick=t;if(plI<plS.H.length-1){plI++;updSurf()}else{plPlay=false;$("simp").innerHTML=playIco}}
+  plRaf=reduce&&!plPlay?0:requestAnimationFrame(loop)};
+ plRaf=requestAnimationFrame(loop);
+}
+function drawSim(cv,t){
+ const S=plS,x=S.H[plI],face=S.face,dpr=Math.min(2,devicePixelRatio||1),W=cv.clientWidth,H=cv.clientHeight;
+ if(cv.width!==Math.round(W*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+ const g=cv.getContext("2d");g.setTransform(dpr,0,0,dpr,0,0);
+ const M=H/450;                                   // píxeles por metro: la vista cubre unos 450 m de alto
+ const sl=x.sl??0,shore=H*.78-sl*M*14;            // la marea mueve la orilla
+ const hb=x.hb??0,T=Math.max(4,x.sp??x.wp??8),dir=(x.sd??x.wdir??face);
+ const surf=Math.min(H*.3,(14+hb*38)*M*1.6);       // ancho de la rompiente
+ // mar
+ let gr=g.createLinearGradient(0,0,0,shore);gr.addColorStop(0,"#0a3a63");gr.addColorStop(.7,"#145d8c");gr.addColorStop(1,"#2f86b5");
+ g.fillStyle=gr;g.fillRect(0,0,W,shore+2);
+ // arena
+ gr=g.createLinearGradient(0,shore,0,H);gr.addColorStop(0,"#d9cfb4");gr.addColorStop(.25,"#e9dfc5");gr.addColorStop(1,"#efe6cf");
+ g.fillStyle=gr;g.beginPath();g.moveTo(0,shore);for(let i=0;i<=24;i++){const px=W*i/24;g.lineTo(px,shore+Math.sin(i*1.7+t*.6)*1.5)}g.lineTo(W,H);g.lineTo(0,H);g.fill();
+ // frentes de ola: llegan cada T segundos, como en la playa
+ const a=((dir-face+540)%360-180)*Math.PI/180;  // ángulo del mar de fondo respecto a la playa
+ const lam=Math.max(40,1.56*T*T)*M,sp=lam/T;
+ const blocked=Math.abs(a)>Math.PI*0.55;
+ if(hb>.05&&!blocked){
+  const amp=Math.min(1,.3+hb/2),brk=shore-surf;
+  const ph=(t/T)%1;                                  // fase de la serie: 0 rompe, 1 la siguiente
+  // agua blanca de la rompiente, se mueve con cada ola
+  const foamTop=brk+surf*.35*ph;
+  gr=g.createLinearGradient(0,foamTop,0,shore);gr.addColorStop(0,"rgba(255,255,255,0)");gr.addColorStop(.35,`rgba(255,255,255,${.28*amp})`);gr.addColorStop(1,`rgba(255,255,255,${.5*amp})`);
+  g.fillStyle=gr;g.beginPath();g.moveTo(0,shore);for(let i=0;i<=40;i++){const px=W*i/40;g.lineTo(px,foamTop+Math.sin(i*2.3+t)*4+Math.sin(i*.7)*6)}g.lineTo(W,shore);g.fill();
+  for(let k=-2;k<Math.ceil(shore/lam)+3;k++){
+   const y0=((t*sp)%lam)+k*lam-lam;
+   const pts=[];for(let i=0;i<=48;i++){const px=W*i/48;const y=y0+(px-W/2)*Math.tan(a*.55)*Math.max(0,(brk-y0)/brk);if(y<shore-4)pts.push([px,y])}
+   if(pts.length<2)continue;
+   const ym=pts.reduce((m,p)=>m+p[1],0)/pts.length,inS=Math.max(0,Math.min(1,(ym-brk)/surf)),near=Math.max(0,Math.min(1,1-(brk-ym)/(lam*1.5)));
+   const path=()=>{g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]+(inS?Math.sin(p[0]*.08+t*3)*2*inS:0)):g.moveTo(p[0],p[1]))};
+   if(inS>0){                                          // ola rota: espuma blanca que se apaga al llegar a la orilla
+    path();g.strokeStyle=`rgba(255,255,255,${(.95-inS*.6)*amp})`;g.lineWidth=(3+hb*5)*(1-inS*.5);g.stroke();
+    path();g.strokeStyle=`rgba(255,255,255,${.25*amp*(1-inS)})`;g.lineWidth=(10+hb*14);g.stroke();
+   }else{                                              // ola formada: lomo oscuro y cresta clara
+    g.save();g.translate(0,-(4+hb*6));path();g.strokeStyle=`rgba(0,20,40,${.18+near*.15})`;g.lineWidth=8+hb*10;g.stroke();g.restore();
+    path();g.strokeStyle=`rgba(255,255,255,${(.12+near*.6)*amp})`;g.lineWidth=1.2+hb*1.2+near*2;g.stroke();
+   }
+  }
+  // la orilla avanza y retrocede con cada ola
+  const sw=Math.max(0,Math.sin(ph*Math.PI))*(4+hb*8);
+  g.fillStyle="rgba(255,255,255,.7)";g.beginPath();g.moveTo(0,shore-2);for(let i=0;i<=30;i++){const px=W*i/30;g.lineTo(px,shore+sw*(.6+.4*Math.sin(i*1.3))-1)}g.lineTo(W,shore-2);g.fill();
+ }
+ // corriente
+ if(x.cv!=null&&x.cd!=null){const r=(x.cd-face)*Math.PI/180,vx=Math.sin(r),vy=-Math.cos(r),s=x.cv*14;
+  g.strokeStyle="rgba(127,184,220,.9)";g.lineWidth=2;
+  for(let i=0;i<6;i++){const px=((i*.17+.08)*W+vx*t*s)%W,py=(((i*.29+.1)*shore*.8+vy*t*s)%(shore*.8)+shore*.8)%(shore*.8);
+   const qx=(px+W)%W;g.beginPath();g.moveTo(qx-vx*8+vy*6,py-vy*8-vx*6);g.lineTo(qx,py);g.lineTo(qx-vx*8-vy*6,py-vy*8+vx*6);g.stroke()}}
+ // viento: estelas que van hacia donde sopla
+ const wr=(x.wd+180-face)*Math.PI/180,wx=Math.sin(wr),wy=-Math.cos(wr),ws=x.ws,n=Math.min(70,8+ws*1.6);
+ g.strokeStyle="rgba(255,255,255,.55)";g.lineWidth=1.2;
+ for(let i=0;i<n;i++){const p=simParts[i],len=6+ws*.7;
+  p.x=(p.x+wx*ws*.00009+1)%1;p.y=(p.y+wy*ws*.00009+1)%1;
+  const px=p.x*W,py=p.y*H;g.globalAlpha=.25+p.l*.5;g.beginPath();g.moveTo(px,py);g.lineTo(px-wx*len,py-wy*len);g.stroke()}
+ g.globalAlpha=1;
+ // brújula: el norte respecto a la vista
+ const cx=W-30,cy=30,nr=(-face)*Math.PI/180;g.fillStyle="rgba(0,26,51,.55)";g.beginPath();g.arc(cx,cy,20,0,7);g.fill();
+ g.save();g.translate(cx,cy);g.rotate(nr);g.fillStyle="#fff";g.beginPath();g.moveTo(0,-14);g.lineTo(5,2);g.lineTo(-5,2);g.fill();g.restore();
+ g.fillStyle="#fff";g.font="600 11px 'Hanken Grotesk',sans-serif";g.textAlign="center";g.fillText("N",cx+Math.sin(nr)*-0+Math.sin(nr)*0,cy+Math.min(0,0)+16);
+ // escala humana: perfil de la ola frente a una persona de 1,75 m
+ const bx=14,by=H-16,ps=Math.min(46,(H*.2))/2.6;
+ g.fillStyle="rgba(255,255,255,.85)";g.fillRect(bx-6,by-ps*2.9-8,ps*2.9+40,ps*2.9+18);
+ g.fillStyle="#2f86b5";g.beginPath();g.moveTo(bx,by);const wv=Math.min(2.8,hb);
+ for(let i=0;i<=30;i++){const u=i/30,px=bx+u*ps*2.6,yy=by-Math.max(0,Math.sin(u*Math.PI)**1.6)*wv*ps-(u>.5?0:0);g.lineTo(px,yy)}g.lineTo(bx+ps*2.6,by);g.fill();
+ const mx=bx+ps*2.6+16;g.fillStyle="#0d1f33";g.beginPath();g.arc(mx,by-1.62*ps,.12*ps,0,7);g.fill();g.fillRect(mx-.1*ps,by-1.5*ps,.2*ps,1.5*ps);
+ g.font="600 11px 'Hanken Grotesk',sans-serif";g.textAlign="left";g.fillStyle="#0d1f33";g.fillText(`${n1(hb)} m`,bx,by-ps*2.9+4);
+ // etiquetas
+ g.textAlign="left";g.font="600 12px 'Hanken Grotesk',sans-serif";g.fillStyle="rgba(255,255,255,.9)";
+ g.fillText(blocked?"El mar de fondo no entra en esta playa":`Series cada ${Math.round(T)} s del ${RFULL[R8(dir)]}`,12,20);
+ g.fillStyle="rgba(13,31,51,.75)";g.fillText(`Orilla · marea ${x.sl!=null?(x.sl>0?"+":"")+n1(x.sl)+" m":""}`,W/2-50,Math.min(H-30,shore+18));
+}
+function closeSurf(){cancelAnimationFrame(plRaf);plPlay=false;if(pl.open)pl.close()}
+pl.addEventListener("close",()=>{cancelAnimationFrame(plRaf);plPlay=false;if(location.hash.startsWith("#playa/")){if(plPushed){plPushed=false;history.back()}else history.replaceState(null,"",location.pathname+location.search)}});
+$("plc").addEventListener("click",closeSurf);
+pl.addEventListener("input",e=>{if(e.target.id==="simr"){plI=+e.target.value;updSurf()}});
+pl.addEventListener("click",e=>{
+ if(e.target.closest("#simp")){plPlay=!plPlay;if(plPlay&&plI>=plS.H.length-1)plI=nowIdx(plS);$("simp").innerHTML=plPlay?pauseIco:playIco;$("simp").setAttribute("aria-label",plPlay?"Pausar":"Reproducir las próximas horas");plTick=performance.now();if(reduce)startSim();return}
+ const r=e.target.closest("[data-hi]");if(r){plI=+r.dataset.hi;updSurf();pl.querySelector(".sim").scrollIntoView({behavior:reduce?"auto":"smooth",block:"nearest"});return}
+ const o=e.target.closest("[data-open]");if(o){closeSurf();setTimeout(()=>openViewer(o.dataset.open,0),50)}
+});
+function route(){const m=location.hash.match(/^#playa\/(.+)$/);if(m)openSurf(decodeURIComponent(m[1]),false);else if(pl.open){plPushed=false;pl.close()}}
+addEventListener("hashchange",route);addEventListener("popstate",route);
+document.addEventListener("click",e=>{const a=e.target.closest("a[data-surf]");if(!a)return;e.preventDefault();openSurf(a.dataset.surf)});
+route();
 
 }
 </script>
