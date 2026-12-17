@@ -896,6 +896,17 @@ dialog::backdrop{background:#001226e0}
 @media(max-width:600px){#pl{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;margin:0}
  .pl-tab .tr{grid-template-columns:3em 1.2fr .7fr 1.4fr .9fr;font-size:14px}.pl-tab .tr>span:nth-child(5){display:none}
  #simc{aspect-ratio:4/3}.pl-v .big{font-size:28px}#simt{min-width:6.5em;font-size:13px}}
+
+.pl-go{display:grid;gap:12px}.go-t{margin:0;color:var(--mute);max-width:60ch}
+.go-b{display:flex;flex-wrap:wrap;gap:8px}.go-b .btn{text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:4px;color:var(--navy);font-weight:600}
+.go-b .go1{background:var(--navy);color:#fff;border-color:var(--navy)}
+.plmap{height:300px;border-radius:6px;border:1px solid var(--line)}
+.pk{background:#fff;color:var(--navy);border:2px solid var(--navy);border-radius:4px;font:700 12px/20px 'Hanken Grotesk',sans-serif;text-align:center}
+.parks{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.parks li{display:flex;gap:12px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line)}
+.parks .pn{flex:none;width:34px;height:28px;display:grid;place-items:center;border:2px solid var(--navy);border-radius:4px;color:var(--navy);font-weight:700;font-size:13px}
+.parks .pt{flex:1;min-width:0}.parks .pt small{display:block;color:var(--mute);font-size:14px}
+.parks a{flex:none;min-height:44px;min-width:44px;display:grid;place-items:center;font-weight:600;color:var(--navy)}
 </style>
 </head>
 <body>
@@ -967,7 +978,7 @@ dialog::backdrop{background:#001226e0}
    <p>Esta web no pide registro, no tiene formularios que envíen datos a sus servidores y no recoge datos personales.</p>
    <p>Si pulsas «Mi ubicación», el navegador te pide permiso y tu posición se usa solo dentro de tu dispositivo para calcular distancias; no se envía a ningún servidor ni se guarda fuera de tu navegador.</p>
    <p>Tus preferencias (punto de salida, distancia, favoritas y cámaras añadidas por ti) se guardan en el almacenamiento local de tu navegador. Puedes borrarlas cuando quieras desde los ajustes del navegador.</p>
-   <p>Para mostrar el contenido, tu navegador se conecta directamente a terceros, que reciben tu dirección IP como en cualquier visita web: Open-Meteo (tiempo y olas), el Instituto Geográfico Nacional (mapa y fotos aéreas) y los titulares de cada cámara al cargar su imagen o vídeo.</p>
+   <p>Para mostrar el contenido, tu navegador se conecta directamente a terceros, que reciben tu dirección IP como en cualquier visita web: Open-Meteo (tiempo y olas), el Instituto Geográfico Nacional (mapa y fotos aéreas), OpenStreetMap (aparcamientos, al abrir la pestaña de una playa) y los titulares de cada cámara al cargar su imagen o vídeo. Los botones «Ir con Google Maps» e «Ir con Waze» solo abren esas aplicaciones si los pulsas.</p>
   </section>
   <section id="leg-cook"><h3>Cookies</h3>
    <p>Esta web no usa cookies propias ni de análisis o publicidad. Solo guarda tus preferencias en el almacenamiento local del navegador, que es técnico y necesario para que la página funcione.</p>
@@ -975,7 +986,7 @@ dialog::backdrop{background:#001226e0}
   </section>
   <section id="leg-cams"><h3>Cámaras, fuentes y retirada</h3>
    <p>Cada cámara pertenece a su titular, que se indica en su botón y enlaza a su web. Costa Norte no graba ni almacena imágenes: muestra la imagen o el reproductor que el propio titular ofrece públicamente, o enlaza a su página cuando solo se puede ver allí.</p>
-   <p>Mapa y fotos aéreas: © Instituto Geográfico Nacional de España (PNOA y mapa base), licencia CC BY 4.0, scne.es. Tiempo y olas: Open-Meteo.com, datos con licencia CC BY 4.0. Vídeo de Tend Networks / Webcams en Cantabria con licencia CC BY 4.0.</p>
+   <p>Mapa y fotos aéreas: © Instituto Geográfico Nacional de España (PNOA y mapa base), licencia CC BY 4.0, scne.es. Tiempo y olas: Open-Meteo.com, datos con licencia CC BY 4.0. Aparcamientos: © colaboradores de OpenStreetMap, licencia ODbL. Vídeo de Tend Networks / Webcams en Cantabria con licencia CC BY 4.0.</p>
    <p>Si eres titular de una cámara y prefieres que no aparezca o que solo se enlace a tu web, escribe al correo de contacto y se retirará en un plazo máximo de 48 horas.</p>
   </section>
  </div>
@@ -1302,9 +1313,9 @@ function pic(c){
 }
 /* Anunciantes cercanos, uno por categoría y playa.
    Clave: id de cámara o región (gal, ast, can, eus). Valor: lista de [categoría, nombre, web, frase corta].
-   Categorías: chiringuito, surf, comer, dormir. Ejemplo:
+   Categorías: chiringuito, surf, comer, dormir, aparcar. Ejemplo:
    SPON["ast"]=[["surf","Surf Llanes","https://ejemplo.es","Clases y alquiler de tablas"],["comer","Casa Pepe","https://ejemplo.es","Pescado del día a 2 min"]]; */
-const SPON={},SCAT={chiringuito:"Chiringuito",surf:"Surf",comer:"Comer",dormir:"Dormir"},SORD=Object.keys(SCAT);
+const SPON={},SCAT={chiringuito:"Chiringuito",surf:"Surf",comer:"Comer",dormir:"Dormir",aparcar:"Aparcar"},SORD=Object.keys(SCAT);
 function spon(c){const seen=new Set(),out=[];
  for(const s of [...(SPON[c.id]||[]),...(SPON[c.r]||[])].sort((a,b)=>SORD.indexOf(a[0])-SORD.indexOf(b[0]))){if(seen.has(s[0])||!safeUrl(s[2]))continue;seen.add(s[0]);
   out.push(`<a href="${esc(s[2])}" target="_blank" rel="sponsored noopener"><i>${esc(SCAT[s[0]]||s[0])}</i><b>${esc(s[1])}</b>${s[3]?`<span>${esc(s[3])}</span>`:""}</a>`)}
@@ -1516,6 +1527,7 @@ function renderSurf(){
  </div>
  <dl class="pl-g" id="plg"></dl>
  ${spon(c)}
+ ${goHtml(c)}
  <h3>Próximas horas</h3>
  <div class="pl-tab" role="table">
   <div class="tr th" role="row"><span>Hora</span><span>Olas</span><span>Periodo</span><span>Viento</span><span>Marea</span><span>Surf</span></div>
@@ -1524,7 +1536,7 @@ function renderSurf(){
    <span>${Math.round(h.ws)} ${arr(h.wd,h.wrel==="terral"?"good":h.wrel==="de mar"?"bad":"")}<small>${h.wrel}</small></span><span>${h.sl!=null?(h.sl>0?"+":"")+n1(h.sl):"–"}</span><span>${stars(h.rate)}</span></button>`).join("")).join("")}
  </div>
  <p class="pl-note">Previsión del modelo de Open-Meteo (datos de Copernicus y servicios meteorológicos), calculada para el mar abierto frente a la playa. La altura en la orilla, la orientación de la playa y la valoración son aproximadas. El modelo no ve el fondo, los bancos de arena ni las corrientes de resaca: báñate con bandera verde y donde haya socorristas.</p>`;
- updSurf();startSim();
+ updSurf();startSim();goMap(c);
  loadGen().then(()=>{const scv=$("simc");if(scv&&reduce&&!plPlay)drawSim(scv,0)}).catch(()=>{});
 }
 function updSurf(){
@@ -1723,8 +1735,56 @@ function drawSim(cv,t){
  const Rl=REAL;
  if(Rl)drawReal(cv,t,Rl);else drawSchema(cv,t);
 }
+
+/* cómo llegar y aparcar */
+const gmaps=(la,lo)=>`https://www.google.com/maps/dir/?api=1&destination=${la.toFixed(5)},${lo.toFixed(5)}&travelmode=driving`;
+const waze=(la,lo)=>`https://waze.com/ul?ll=${la.toFixed(5)},${lo.toFixed(5)}&navigate=yes`;
+const mWalk=(c,p)=>km(c.lat,c.lon,p[1],p[2])/1.3*1000*1.25;
+const walk=(c,p)=>{const m=mWalk(c,p);return m<1000?`${Math.round(m/50)*50||50} m`:`${n1(m/1000)} km`};
+// aparcamientos de OpenStreetMap: se piden al abrir la playa y se guardan 30 días en el móvil
+async function loadPark(c){
+ const ck="wn-pk-"+c.id,hit=store.get(ck,null);if(hit&&Date.now()-hit.at<30*864e5)return hit.p;
+ const q=`[out:json][timeout:20];nwr(around:1000,${c.lat.toFixed(5)},${c.lon.toFixed(5)})[amenity=parking][access!~"^(private|no|customers|permit)$"];out center tags 60;`;
+ const r=await fetch("https://overpass-api.de/api/interpreter",{method:"POST",body:"data="+encodeURIComponent(q),headers:{"Content-Type":"application/x-www-form-urlencoded"}});
+ if(!r.ok)throw r.status;const j=await r.json();
+ const p=(j.elements||[]).map(e=>{const t=e.tags||{},la=e.lat??e.center?.lat,lo=e.lon??e.center?.lon;
+  return[t.name||"",la,lo,t.fee==="yes"?1:t.fee==="no"?0:null,+t.capacity||0,t.parking||""]}).filter(p=>Number.isFinite(p[1]))
+  .sort((a,b)=>mWalk(c,a)-mWalk(c,b)).slice(0,5);
+ store.set(ck,{at:Date.now(),p});return p;
+}
+function goHtml(c){
+ return`<section class="pl-go"><h3>Cómo llegar y aparcar</h3>
+  <p class="go-t">Abre la ruta en tu móvil: verás el tráfico en tiempo real y cuánto tardas desde donde estás.</p>
+  <div class="go-b"><a class="btn go1" href="${gmaps(c.lat,c.lon)}" target="_blank" rel="noopener">Ir con Google Maps</a><a class="btn" href="${waze(c.lat,c.lon)}" target="_blank" rel="noopener">Ir con Waze</a></div>
+  <div id="plmap" class="plmap" aria-label="Mapa de la playa y sus aparcamientos"></div>
+  <div id="parks"><p class="pl-note">Buscando aparcamientos cerca…</p></div>
+ </section>`;
+}
+const pkKind=t=>t==="underground"?"subterráneo":t==="multi-storey"?"en edificio":"";
+function parksHtml(c,P){
+ if(!P.length)return`<p class="pl-note">No hay aparcamientos marcados en OpenStreetMap a menos de 1 km. Mira las calles cercanas en el mapa.</p>`;
+ return`<ol class="parks">${P.map((p,i)=>`<li><span class="pn">P${i+1}</span><span class="pt"><b>${esc(p[0]||"Aparcamiento")}</b><small>${walk(c,p)} andando, unos ${Math.max(1,Math.round(mWalk(c,p)/75))} min${p[3]===1?" · de pago":p[3]===0?" · gratis":""}${p[4]?` · ${p[4]} plazas`:""}${pkKind(p[5])?" · "+pkKind(p[5]):""}</small></span><a href="${gmaps(p[1],p[2])}" target="_blank" rel="noopener" aria-label="Ir al aparcamiento ${i+1} con Google Maps">Ir</a></li>`).join("")}</ol>
+  <p class="pl-note">Aparcamientos según OpenStreetMap (© sus colaboradores, licencia ODbL). Puede faltar alguno; en verano, mejor ir temprano.</p>`;
+}
+let plMap=null;
+function goMap(c){
+ if(plMap){plMap.remove();plMap=null}
+ const el=$("plmap");if(!el)return;
+ plMap=L.map(el,{scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:false}).setView([c.lat,c.lon],15);
+ L.tileLayer(W("ign-base","IGNBaseTodo","image/jpeg"),{maxZoom:19,attribution:IGN+" · Aparcamientos © OpenStreetMap"}).addTo(plMap);
+ L.marker([c.lat,c.lon],{icon:L.divIcon({className:"pin me",html:"",iconSize:[16,16],iconAnchor:[8,8]}),title:c.n}).addTo(plMap);
+ setTimeout(()=>plMap&&plMap.invalidateSize(),60);
+ loadPark(c).then(P=>{
+  if(plC!==c||!$("parks"))return;$("parks").innerHTML=parksHtml(c,P);if(!plMap)return;
+  const pts=[[c.lat,c.lon]];
+  P.forEach((p,i)=>{pts.push([p[1],p[2]]);
+   L.marker([p[1],p[2]],{icon:L.divIcon({className:"pk",html:`P${i+1}`,iconSize:[30,24],iconAnchor:[15,12]}),title:p[0]||"Aparcamiento"}).addTo(plMap)
+    .bindPopup(`<b>${esc(p[0]||"Aparcamiento")}</b><br>${walk(c,p)} andando<br><a href="${gmaps(p[1],p[2])}" target="_blank" rel="noopener">Ir con Google Maps</a>`)});
+  plMap.invalidateSize();if(pts.length>1)plMap.fitBounds(pts,{padding:[30,30],maxZoom:16});
+ }).catch(()=>{if(plC===c&&$("parks"))$("parks").innerHTML=`<p class="pl-note">No se han podido cargar los aparcamientos ahora. Usa el botón de Google Maps: también te los enseña.</p>`});
+}
 function closeSurf(){cancelAnimationFrame(plRaf);plPlay=false;if(pl.open)pl.close()}
-pl.addEventListener("close",()=>{cancelAnimationFrame(plRaf);plPlay=false;if(location.hash.startsWith("#playa/")){if(plPushed){plPushed=false;history.back()}else history.replaceState(null,"",location.pathname+location.search)}});
+pl.addEventListener("close",()=>{cancelAnimationFrame(plRaf);plPlay=false;if(plMap){plMap.remove();plMap=null}if(location.hash.startsWith("#playa/")){if(plPushed){plPushed=false;history.back()}else history.replaceState(null,"",location.pathname+location.search)}});
 $("plc").addEventListener("click",closeSurf);
 pl.addEventListener("input",e=>{if(e.target.id==="simr"){plI=+e.target.value;updSurf()}});
 pl.addEventListener("click",e=>{
