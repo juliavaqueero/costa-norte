@@ -907,6 +907,12 @@ dialog::backdrop{background:#001226e0}
 .parks .pn{flex:none;width:34px;height:28px;display:grid;place-items:center;border:2px solid var(--navy);border-radius:4px;color:var(--navy);font-weight:700;font-size:13px}
 .parks .pt{flex:1;min-width:0}.parks .pt small{display:block;color:var(--mute);font-size:14px}
 .parks a{flex:none;min-height:44px;min-width:44px;display:grid;place-items:center;font-weight:600;color:var(--navy)}
+
+.links{display:flex;flex-wrap:wrap;gap:0 18px}
+.vgo{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 18px 0}
+.vgo span{font-size:14px;color:var(--mute);width:100%}
+.vgo .vb{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid var(--line);border-radius:4px;color:#fff;font-weight:600;font-size:15px;text-decoration:none}
+.vgo .vb.go1{background:#fff;color:var(--navy);border-color:#fff}.vgo .vb:hover{border-color:#fff}
 </style>
 </head>
 <body>
@@ -993,7 +999,7 @@ dialog::backdrop{background:#001226e0}
 </dialog>
 <dialog id="pl" aria-labelledby="plt">
  <div class="plw">
-  <div class="dh"><div><p class="k">Parte de surf</p><h2 id="plt"></h2><p id="pls"></p></div><button class="x" id="plc" type="button" aria-label="Cerrar" title="Cerrar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="dh"><div><p class="k">La playa</p><h2 id="plt"></h2><p id="pls"></p></div><button class="x" id="plc" type="button" aria-label="Cerrar" title="Cerrar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div id="plb"></div>
  </div>
 </dialog>
@@ -1001,6 +1007,7 @@ dialog::backdrop{background:#001226e0}
  <div class="dh"><div><h2 id="dt"></h2><p id="dw"></p></div><button class="x" id="dc" type="button" aria-label="Cerrar" title="Cerrar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
  <div id="vtabs"></div>
  <div id="vstage"></div>
+ <div class="vgo" id="vgo"></div>
  <div class="vf"><span id="vcred"></span><a id="da" href="#" target="_blank" rel="noopener">Abrir en su web ↗</a></div>
 </dialog>
 <script>
@@ -1325,7 +1332,7 @@ function card(c,pre=""){
  return`<article class="cam" id="${pre}c-${esc(c.id)}" data-id="${esc(c.id)}">
   ${pic(c)}
   ${w?`<div class="sub">${esc(wxLine(w))}</div><div class="ok" style="--c:${lvlCol[l]}"><i></i>${esc(lvlTxt[l])}${bh?`, ${esc(bh)}`:""}</div>`:""}
-  ${geo(c)?`<a class="surfl" href="#playa/${esc(c.id)}" data-surf="${esc(c.id)}">Parte de surf, mareas y simulación<span aria-hidden="true">→</span></a>`:""}
+  ${geo(c)?`<div class="links"><a class="surfl" href="#playa/${esc(c.id)}/llegar" data-surf="${esc(c.id)}" data-sec="llegar">Cómo llegar y aparcar<span aria-hidden="true">→</span></a><a class="surfl" href="#playa/${esc(c.id)}" data-surf="${esc(c.id)}">Parte de surf<span aria-hidden="true">→</span></a></div>`:""}
   <div class="src">${c.s.map((x,i)=>x[0]==="link"?(safeUrl(x[3])?`<a href="${esc(x[3])}" target="_blank" rel="noopener">${esc(x[1])} ↗</a>`:""):`<button type="button" data-open="${esc(c.id)}" data-i="${i}">${isVid(x[0])?"<b></b>":""}${esc(x[1])}</button>`).join("")}</div>
   ${spon(c)}
   ${c.mine?`<button class="del" type="button" data-del="${esc(c.id)}">Borrar esta cámara</button>`:""}
@@ -1394,6 +1401,7 @@ function openViewer(id,i){
  $("dw").textContent=cur.t+(w?` · ${Math.round(w.t)}° · ${wxLine(w)}`:"");
  tabs.innerHTML=cur.s.map((x,j)=>`<button type="button" data-i="${j}">${isVid(x[0])?"● ":""}${esc(x[1])}${x[0]==="link"?" ↗":""}</button>`).join("");
  tabs.hidden=cur.s.length<2;
+ $("vgo").innerHTML=geo(cur)?`<span>Cómo llegar</span>${mapsBtns(cur,"vb")}<a class="vb" href="#playa/${esc(cur.id)}/llegar" data-surf="${esc(cur.id)}" data-sec="llegar">Aparcamientos →</a>`:"";
  show(i??Math.max(0,cur.s.findIndex(x=>isVid(x[0])||x[0]==="img")));
  try{dlg.showModal()}catch{dlg.setAttribute("open","")}
 }
@@ -1500,9 +1508,9 @@ const dayName=d=>{const t=new Date(),k=(new Date(d+"T12:00")-new Date(t.toISOStr
 
 const pl=$("pl");let plC=null,plS=null,plI=0,plPlay=false,plTick=0,plRaf=0,plPushed=false;
 function nowIdx(S){const now=new Date(),k=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}T${String(now.getHours()).padStart(2,"0")}`;const i=S.H.findIndex(x=>x.t.startsWith(k));return i<0?0:i}
-async function openSurf(id,push=true){
+async function openSurf(id,push=true,sec=""){
  const c=byId(id);if(!c||!geo(c))return;cancelAnimationFrame(plRaf);plPlay=false;plC=c;plS=null;
- if(push&&location.hash!=="#playa/"+id){history.pushState(null,"","#playa/"+id);plPushed=true}
+ const hh="#playa/"+id+(sec?"/"+sec:"");if(push&&location.hash!==hh){history.pushState(null,"",hh);plPushed=true}
  const f=facing(c);
  $("plt").textContent=c.n;$("pls").textContent=`${c.t} · ${RN[c.r]||""} · orientada al ${RFULL[R8(f)]}`;
  $("plb").innerHTML=`<p class="pl-load">Cargando el parte de ${esc(c.n)}…</p>`;
@@ -1510,6 +1518,7 @@ async function openSurf(id,push=true){
  pl.querySelector(".plw").scrollTop=0;
  try{plS=await loadSurf(c)}catch(e){$("plb").innerHTML=`<p class="pl-load">No se ha podido cargar la previsión. Prueba de nuevo en un rato.</p>`;return}
  if(plC!==c)return;plI=nowIdx(plS);renderSurf();
+ if(sec==="llegar"){const g=pl.querySelector(".pl-go");if(g)pl.querySelector(".plw").scrollTop=g.offsetTop-pl.querySelector(".dh").offsetHeight-8}
 }
 function renderSurf(){
  const c=plC,S=plS,x=S.H[plI],live=hasLive(c);
@@ -1739,6 +1748,14 @@ function drawSim(cv,t){
 /* cómo llegar y aparcar */
 const gmaps=(la,lo)=>`https://www.google.com/maps/dir/?api=1&destination=${la.toFixed(5)},${lo.toFixed(5)}&travelmode=driving`;
 const waze=(la,lo)=>`https://waze.com/ul?ll=${la.toFixed(5)},${lo.toFixed(5)}&navigate=yes`;
+const amaps=(la,lo,n)=>`https://maps.apple.com/?daddr=${la.toFixed(5)},${lo.toFixed(5)}&dirflg=d${n?"&q="+encodeURIComponent(n):""}`;
+const isApple=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent));
+const navUrl=(la,lo,n)=>isApple?amaps(la,lo,n):gmaps(la,lo);
+// botones para ir: en iPhone, iPad y Mac sale primero Mapas de Apple
+function mapsBtns(c,cls="btn"){
+ const L2=[["Google Maps",gmaps(c.lat,c.lon)],["Waze",waze(c.lat,c.lon)]];if(isApple)L2.unshift(["Mapas",amaps(c.lat,c.lon,c.n)]);
+ return L2.map(([n,u],i)=>`<a class="${cls}${i?"":" go1"}" href="${u}" target="_blank" rel="noopener">Ir con ${n}</a>`).join("");
+}
 const mWalk=(c,p)=>km(c.lat,c.lon,p[1],p[2])/1.3*1000*1.25;
 const walk=(c,p)=>{const m=mWalk(c,p);return m<1000?`${Math.round(m/50)*50||50} m`:`${n1(m/1000)} km`};
 // aparcamientos de OpenStreetMap: se piden al abrir la playa y se guardan 30 días en el móvil
@@ -1755,7 +1772,7 @@ async function loadPark(c){
 function goHtml(c){
  return`<section class="pl-go"><h3>Cómo llegar y aparcar</h3>
   <p class="go-t">Abre la ruta en tu móvil: verás el tráfico en tiempo real y cuánto tardas desde donde estás.</p>
-  <div class="go-b"><a class="btn go1" href="${gmaps(c.lat,c.lon)}" target="_blank" rel="noopener">Ir con Google Maps</a><a class="btn" href="${waze(c.lat,c.lon)}" target="_blank" rel="noopener">Ir con Waze</a></div>
+  <div class="go-b">${mapsBtns(c)}</div>
   <div id="plmap" class="plmap" aria-label="Mapa de la playa y sus aparcamientos"></div>
   <div id="parks"><p class="pl-note">Buscando aparcamientos cerca…</p></div>
  </section>`;
@@ -1763,7 +1780,7 @@ function goHtml(c){
 const pkKind=t=>t==="underground"?"subterráneo":t==="multi-storey"?"en edificio":"";
 function parksHtml(c,P){
  if(!P.length)return`<p class="pl-note">No hay aparcamientos marcados en OpenStreetMap a menos de 1 km. Mira las calles cercanas en el mapa.</p>`;
- return`<ol class="parks">${P.map((p,i)=>`<li><span class="pn">P${i+1}</span><span class="pt"><b>${esc(p[0]||"Aparcamiento")}</b><small>${walk(c,p)} andando, unos ${Math.max(1,Math.round(mWalk(c,p)/75))} min${p[3]===1?" · de pago":p[3]===0?" · gratis":""}${p[4]?` · ${p[4]} plazas`:""}${pkKind(p[5])?" · "+pkKind(p[5]):""}</small></span><a href="${gmaps(p[1],p[2])}" target="_blank" rel="noopener" aria-label="Ir al aparcamiento ${i+1} con Google Maps">Ir</a></li>`).join("")}</ol>
+ return`<ol class="parks">${P.map((p,i)=>`<li><span class="pn">P${i+1}</span><span class="pt"><b>${esc(p[0]||"Aparcamiento")}</b><small>${walk(c,p)} andando, unos ${Math.max(1,Math.round(mWalk(c,p)/75))} min${p[3]===1?" · de pago":p[3]===0?" · gratis":""}${p[4]?` · ${p[4]} plazas`:""}${pkKind(p[5])?" · "+pkKind(p[5]):""}</small></span><a href="${navUrl(p[1],p[2],p[0])}" target="_blank" rel="noopener" aria-label="Ir al aparcamiento ${i+1}">Ir</a></li>`).join("")}</ol>
   <p class="pl-note">Aparcamientos según OpenStreetMap (© sus colaboradores, licencia ODbL). Puede faltar alguno; en verano, mejor ir temprano.</p>`;
 }
 let plMap=null;
@@ -1779,9 +1796,9 @@ function goMap(c){
   const pts=[[c.lat,c.lon]];
   P.forEach((p,i)=>{pts.push([p[1],p[2]]);
    L.marker([p[1],p[2]],{icon:L.divIcon({className:"pk",html:`P${i+1}`,iconSize:[30,24],iconAnchor:[15,12]}),title:p[0]||"Aparcamiento"}).addTo(plMap)
-    .bindPopup(`<b>${esc(p[0]||"Aparcamiento")}</b><br>${walk(c,p)} andando<br><a href="${gmaps(p[1],p[2])}" target="_blank" rel="noopener">Ir con Google Maps</a>`)});
+    .bindPopup(`<b>${esc(p[0]||"Aparcamiento")}</b><br>${walk(c,p)} andando<br><a href="${navUrl(p[1],p[2],p[0])}" target="_blank" rel="noopener">Cómo llegar</a>`)});
   plMap.invalidateSize();if(pts.length>1)plMap.fitBounds(pts,{padding:[30,30],maxZoom:16});
- }).catch(()=>{if(plC===c&&$("parks"))$("parks").innerHTML=`<p class="pl-note">No se han podido cargar los aparcamientos ahora. Usa el botón de Google Maps: también te los enseña.</p>`});
+ }).catch(()=>{if(plC===c&&$("parks"))$("parks").innerHTML=`<p class="pl-note">No se han podido cargar los aparcamientos ahora. Los botones de arriba abren el mapa, que también te los enseña.</p>`});
 }
 function closeSurf(){cancelAnimationFrame(plRaf);plPlay=false;if(pl.open)pl.close()}
 pl.addEventListener("close",()=>{cancelAnimationFrame(plRaf);plPlay=false;if(plMap){plMap.remove();plMap=null}if(location.hash.startsWith("#playa/")){if(plPushed){plPushed=false;history.back()}else history.replaceState(null,"",location.pathname+location.search)}});
@@ -1792,9 +1809,9 @@ pl.addEventListener("click",e=>{
  const r=e.target.closest("[data-hi]");if(r){plI=+r.dataset.hi;updSurf();pl.querySelector(".sim").scrollIntoView({behavior:reduce?"auto":"smooth",block:"nearest"});return}
  const o=e.target.closest("[data-open]");if(o){closeSurf();setTimeout(()=>openViewer(o.dataset.open,0),50)}
 });
-function route(){const m=location.hash.match(/^#playa\/(.+)$/);if(m)openSurf(decodeURIComponent(m[1]),false);else if(pl.open){plPushed=false;pl.close()}}
+function route(){const m=location.hash.match(/^#playa\/([^/]+)(?:\/(\w+))?$/);if(m){if(!(pl.open&&plC&&plC.id===decodeURIComponent(m[1])))openSurf(decodeURIComponent(m[1]),false,m[2]||"")}else if(pl.open){plPushed=false;pl.close()}}
 addEventListener("hashchange",route);addEventListener("popstate",route);
-document.addEventListener("click",e=>{const a=e.target.closest("a[data-surf]");if(!a)return;e.preventDefault();openSurf(a.dataset.surf)});
+document.addEventListener("click",e=>{const a=e.target.closest("a[data-surf]");if(!a)return;e.preventDefault();if(dlg.open)dlg.close();openSurf(a.dataset.surf,true,a.dataset.sec||"")});
 route();
 
 }
