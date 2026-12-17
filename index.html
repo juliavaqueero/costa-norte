@@ -1367,7 +1367,9 @@ function verdict(){
  const any=Object.values(WX)[0],hora=any?any.time.slice(11,16):"",when=dayWin(any).when,Dia=when==="mañana"?"Mañana":"Hoy";
  if(!rows.length){vt.textContent="Ninguna playa tan cerca";vs.textContent=`No hay cámaras a menos de ${radius} km de ${origin[0]}. Escribe más kilómetros arriba o deja la casilla vacía para ver toda la costa.`;cmp.innerHTML="";hg.hidden=true;return}
  const w=rows[0],two=rows.length>1,close=two&&w.avg-rows[1].avg<8;
- vt.textContent=!two?`${Dia}, ${RN[w.r]}`:close?`${Dia}, ${RN[w.r]} o ${RN[rows[1].r]}`:`${Dia}, mejor ${RN[w.r]}`;
+ // en grande, solo el sitio; «hoy» o «mañana» va en la línea de arriba y en el texto
+ vt.textContent=close?`${RN[w.r]} o ${RN[rows[1].r]}`:RN[w.r];
+ if(when==="mañana")vk.textContent="Para mañana · "+vk.textContent;
  const top=w.best,bs=scoreOf(WX[top.id]);
  // de día, la foto de la portada es una cámara en directo de la zona ganadora; de noche, la foto aérea de la mejor playa
  const snapC=w.l.filter(c=>hasLive(c)&&snapOf(c)),hc=!lit(top)?top:snapC.find(c=>scoreOf(WX[c.id])>=bs-12)||snapC[0]||top;
