@@ -1245,7 +1245,10 @@ function dayWin(w){
  const today=now.slice(0,10),h=+now.slice(11,13);
  const hrs=H.ti.map((t,i)=>({d:t.slice(0,10),h:+t.slice(11,13),wc:H.wc[i],cc:H.cc[i],pp:H.pp[i],ws:H.ws[i],tp:H.tp?.[i]}));
  let v;
- if(h<18)v={when:"hoy",hrs:hrs.filter(x=>x.d===today&&x.h>=Math.max(h,9)&&x.h<20)};
+ // «hoy» mientras quede al menos hora y media de sol (en invierno hasta las 16:00 y pico, en verano hasta las 20:30);
+ // luego, «mañana». Las horas buenas de hoy llegan hasta la puesta de sol.
+ const sunUp=k=>sunAlt(43.4,-5,Date.now()+k*36e5)>0;let end=12;for(let H=12;H<22;H++)if(sunUp(H-h))end=H+1;
+ if(h<12||sunUp(1.5))v={when:"hoy",hrs:hrs.filter(x=>x.d===today&&x.h>=Math.max(h,9)&&x.h<end)};
  else{const d=hrs.find(x=>x.d>today)?.d;v={when:"mañana",hrs:hrs.filter(x=>x.d===d&&x.h>=10&&x.h<20)}}
  winMemo.set(w,{k,v});return v;
 }
