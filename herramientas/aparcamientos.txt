@@ -1,0 +1,89 @@
+leído: 1120474 tramos de calles y caminos, 3363 aparcamientos, 745 arenales, 163 campings
+baiona       arena  en Rúa da Praia de Santa Marta 10m gratis | en Rúa Rafael Freire 580m | en Avenida da Praia da Ladeira 600m | en Rúa de Rafael Freire 590m | en Paseo de Afonso IX 590m
+cangas       punto  en Avenida Montero Ríos 210m | Porto 220m | en Rúa Peirao de Salgueirón 320m gratis | Aparcadoiro da Alameda Vella 370m | Rúa do Seixo 460m gratis 80pl
+aguete       arena  (sin nombre) 990m | Aparcamiento disuasorio 1430m gratis 82pl
+coron        arena  (sin nombre) 590m | en San Cibrán 770m | en Rúa da Sobreira 750m | en Peirao de Aduana 910m | en Rúa da Aduana de Coron 1030m
+corrubedo    arena  Aparcadoiro Praia do Vilar 170m | (sin nombre) 320m
+portosin     punto  en Rúa da Rambla 680m | en Rúa de David Mariño Ramos 750m | en Rúa da Rapeta 800m | en Rúa de David Mariño Ramos 810m | en Rúa da Rambla 730m
+camarinas    punto  en Rúa do Castelo 690m gratis | en Avenida Ambrosio Feijoo 1010m gratis | en Avenida Ambrosio Feijoo 930m | en Avenida Ambrosio Feijoo 1030m | en Rúa do Castelo 1090m gratis
+malpica      arena  en Rúa Canido 10m gratis 15pl | (sin nombre) 870m gratis 10pl | (sin nombre) 1070m gratis 10pl
+razo         arena  en Paseo da Praia 10m | en Rúa Almirante Mourelle 20m | en Paseo do Areal 10m gratis | (sin nombre) 20m gratis 18pl | en Paseo da Praia 30m 8pl
+coruna       arena  Parking Orzán-Riazor 10m pago | en Paseo de Ronda 40m gratis | Aparcadoiro Praza de Lugo 410m pago | en Praza de Recife 450m | Parking Cantones Village 600m pago 460pl
+pantin       arena  (sin nombre) 60m gratis 50pl | (sin nombre) 130m gratis 50pl | (sin nombre) 780m gratis 30pl | (sin nombre) 970m | (sin nombre) 1050m
+candieira    punto  (sin nombre) 170m | (sin nombre) 400m
+carino       punto  en Rúa Río das Areas 1140m | en Avenida da Paz 1150m | en Rúa Río Lourido 1190m | en Rúa Río Sil 1360m | en Rúa Río Sil 1440m
+viveiro      punto  —
+burela       punto  en Paseo Marítimo de Burela 1210m | en Avenida da Mariña 1220m | en Travesía do Porto 1230m | en Rúa de Leandro Cucurny 1240m | en Paseo Marítimo de Burela 1240m
+foz          arena  en Travesía do Río Masma 150m | en Camiño da Atalaia 200m | en Camiño da Atalaia 310m | en Rúa do Concello de Sarria 310m | en Rúa do Mestre Lugilde 690m gratis
+ribadeo      punto  en Avenida de Leopoldo Calvo Sotelo 200m | en Peirao de Porcillán 130m | en Rúa dos Perigos 300m gratis 25pl | (sin nombre) 640m gratis 14pl | en Rúa Nova 680m
+figueras     punto  (sin nombre) 290m gratis 14pl | (sin nombre) 560m | en Avenida de Leopoldo Calvo Sotelo 950m | (sin nombre) 1090m gratis 12pl | en Peirao de Porcillán 1050m
+penarronda   arena  (sin nombre) 30m | (sin nombre) 30m gratis | en Camino de Santa Gadea 120m gratis | en TC-3 180m | (sin nombre) 230m
+serantes     arena  (sin nombre) 10m | (sin nombre) 30m
+tapia        arena  en Calle La Volta 10m gratis | en Avenida de Galicia 50m gratis | (sin nombre) 230m | Plaza Zoilo Iglesias 440m
+porcia       arena  (sin nombre) 180m | (sin nombre) 160m | (sin nombre) 520m
+viavelez     punto  —
+pormenande   arena  (sin nombre) 50m | en Calle del Este 1370m | en Antigua N-634 1500m
+frejulfe     arena  (sin nombre) 120m | (sin nombre) 240m | (sin nombre) 240m | (sin nombre) 250m | (sin nombre) 1190m
+navia        arena  en Carretera Playa de Navia 10m gratis | (sin nombre) 540m | en Avenida del Pardo 720m gratis 15pl | en Avenida del Pardo 990m | en Avenida del Pardo 1170m gratis
+ortiguera    punto  (sin nombre) 1010m
+luarca       arena  La llera 40m | Plaza de La Feria 530m | Parking de la antigua imprenta 720m pago | en Calle del Faro 830m gratis | (sin nombre) 920m
+cudillero    punto  en Carretera Las Dueñas - Puerto de Cudillero 430m pago | en Carretera Las Dueñas - Puerto de Cudillero 460m pago | en Carretera Las Dueñas - Cudillero 820m gratis | en Carretera Las Dueñas - Puerto de Cudillero 810m
+artedo       arena  (sin nombre) 60m | (sin nombre) 380m pago | en Carretera Llovio - Canero 1330m
+aguilar      arena  en Carretera Aguilar 10m gratis 20pl | en Carretera de la Playa de Aguilar 10m pago 30pl | en Carretera de la Playa de Aguilar 10m pago 12pl | en Carretera de la Playa de Aguilar 40m pago | en Carretera de la Playa de Aguilar 50m
+sanesteban   punto  en Senda Espíritu Santo a San Esteban 90m | en Paseo Marítimo Marqués de Santullano 410m gratis | en Carretera Muros del Nalón - San Esteban 930m gratis
+sjarena      arena  en Paseo de la playa 60m | en Calle Galerna 320m | en Calle Galerna 440m | en Servicio del puerto 570m gratis | en Servicio del puerto 640m
+salinas      arena  en Calle Pablo Laloux 20m gratis | en Calle Pablo Laloux 10m gratis | en Calle Pablo Laloux 10m | en Avenida Juan Sitges 60m gratis | en Avenida Juan Sitges 90m gratis
+xago         arena  (sin nombre) 20m | en Carretera a la playa de Xagó 40m | (sin nombre) 220m | en Carretera a la playa de Xagó 360m gratis | (sin nombre) 1260m
+luanco       arena  en Calle Damián Sierra y Arbona 160m gratis | Plaza de La Villa 130m | en Calle La Teya 320m | en Calle Joaquín García Morán 330m gratis | en Calle Puertuco 550m
+candas       punto  en Calle La Cruz 170m gratis | en Calle Pepe La Mata 430m gratis 35pl | en Calle Rufo Rendueles 470m gratis | Aparcamientu de El Molín 520m | en Carretera del Cementeriu 530m
+xivares      arena  en Senda Norte 20m | en Senda Norte 50m | en Calle El Acebo 290m | en Calle Trasgu 670m | en Calle La Xana 710m
+poniente     arena  Auto Salón 260m pago | en Avenida de José Manuel Palacio 360m gratis | Carlos Marx 480m pago | Parque de Moreda 580m | Aparcamiento estación 600m pago
+sanlorenzo   arena  Parking del Naútico 30m pago | en Calle Premio Real 50m | en Calle Premio Real 80m | en Pasaje de la Fuente de la Plaza 60m | Garaje Pleva 150m pago
+estano       arena  Playa de Estaño 30m gratis | (sin nombre) 1020m | en Carretera de Quintueles 1420m gratis | en Carretera de La Providencia 1360m | en Carretera de La Providencia 1470m
+nora         arena  en Carretera de Quintueles 90m gratis | (sin nombre) 360m | en Carretera de Quintueles 370m gratis | Playa de Estaño 1100m gratis
+espana       arena  en Carretera de Villaverde y Careñes 30m | en Carretera de Villaverde y Careñes 40m pago
+tazones      arena  en Carretera El Gobernador - El Puntal, por Tazones 240m | (sin nombre) 370m | (sin nombre) 840m
+rodiles      arena  en Carretera a la playa de Rodiles 140m gratis | Aparcamiento este 210m | en Carretera a la playa de Rodiles 350m | Parking oeste 430m pago
+griega       arena  (sin nombre) 10m | (sin nombre) 30m | (sin nombre) 70m
+espasa       arena  Aparcamiento de La Espasa 10m | en Carretera Ribadesella - Canero 30m | en Carretera Ribadesella - Canero 130m | (sin nombre) 120m gratis | en Calle La Caleyina 790m
+moris        arena  en Carretera de La Playa CAR-01 20m | en Carretera de La Playa CAR-01 30m pago
+vega         arena  (sin nombre) 40m pago | en camino del norte 220m gratis
+ribadesella  arena  en Carretera del Faro 10m gratis | en Calle Darío de Regoyos 220m | en Calle de Antonio Machado 240m | en Carretera Collía - Ribadesella/Ribeseya 310m | en Puente del Sella 320m
+sanantolin   arena  Playa de San Antolín de Bedón 10m | en Carretera de Ribadesella a Llanes 40m gratis | en Carretera de Ribadesella a Llanes 10m | en Carretera de Ribadesella a Llanes 210m gratis | (sin nombre) 290m pago
+barro        arena  en Carretera Celoriu-Barru 10m | en Carretera Celoriu-Barru 540m | en Carretera Celoriu-Barru 980m pago | en Carretera Celoriu-Barru 1020m | en Carretera Celoriu-Barru 1030m
+palombina    arena  en Calle La Rotonda 10m gratis 18pl | en Carretera Celoriu-Barru 70m | en Carretera Celoriu-Barru 270m | en Ería de la Vega 270m 21pl | (sin nombre) 300m 40pl
+poo          arena  (sin nombre) 10m | (sin nombre) 20m pago | en Carretera de Ribadesella a Llanes 490m 8pl | (sin nombre) 850m
+sablon       arena  El Sablon 80m 170pl | en Avenida de Sablón 10m gratis | en Avenida de las Gaviotas 20m | en Paseo de Sablón 30m | en Avenida de Sablón 40m gratis
+andrin       arena  Playa de Andrín 170m pago | (sin nombre) 660m | (sin nombre) 800m | (sin nombre) 920m | (sin nombre) 930m
+franca       arena  en Carretera a la Playa de La Franca 20m gratis | en Carretera a la Playa de La Franca 20m pago | en Carretera a la Playa de La Franca 30m gratis | (sin nombre) 220m | (sin nombre) 300m
+unquera      punto  en Calle de Pérez Galdós 310m gratis | (sin nombre) 370m | en Calle Conejera 470m | en Barrio Lansar 1170m gratis | en Barrio Lansar 1350m
+sanvicente   punto  en Avenida Miramar 100m gratis | en Avenida Miramar 90m gratis | en Paseo de la Barquera 230m pago 364pl | en Calle Alta 330m | en Calle José María de Pereda 350m
+oyambre      arena  en Ría del Capitán-San Vicente de la Barquera 10m gratis | en Ría del Capitán-San Vicente de la Barquera 10m pago | La Garita 30m pago | (sin nombre) 20m | en Ría del Capitán-San Vicente de la Barquera 110m
+comillas     arena  en Paseo de Jesús Cancio 10m pago | en Paseo de Jesús Cancio 10m | en Calle de Manuel Noriega 50m | en Calle de Antonio López 290m gratis | en Paseo de Antonio Garelly 370m pago
+cobreces     arena  en Acceso a Playa de Luaña 40m gratis | (sin nombre) 270m pago | en Acceso a Playa de Luaña 410m | en Cóbreces 430m gratis | en Barrio Los Corrales 570m gratis
+suances      arena  en Calle Miguel Delibes 10m gratis | en Calle Doctor Enrique Otí 90m | en Calle El Muelle 180m gratis | en Calle de Acacio Gutiérrez 260m gratis | Aparcamiento La Coteruca 270m
+liencres     arena  en Acceso Playa de Valdearenas 10m gratis
+sjcanal      punto  en Avenida de San Juan de la Canal 1100m | en Avenida de San Juan de la Canal 1180m gratis | en Avenida de San Juan de la Canal 1180m | en Barrio La Arnía 1250m pago | en Barrio La Arnía 1340m
+sardinero    arena  en Avenida del Stadium 70m gratis 172pl | Plaza de Rubén Darío 60m | en Calle de Manuel García Lago 30m gratis | en Avenida del Stadium 40m gratis | en Calle de Manuel García Lago 50m gratis
+somo         arena  en Calle del Surf 20m pago | en Calle de las Quebrantas 40m pago | en Barrio Pinar de Arna 270m pago | en Calle de la Fuente 370m pago | en Calle de la Arna 340m gratis
+arnuero      arena  Aparcamiento Playa de La Arena 10m pago | (sin nombre) 40m gratis | en Urbanización La Sorrozuela 210m | en Calle La Ojerada 1110m gratis | (sin nombre) 1230m gratis
+berria       arena  en Carretera al Faro del Pescador 20m | en Barrio de Berria 30m | en Carretera al Faro del Pescador 20m gratis | en Calle Argoños 80m gratis | en Avenida Palos de la Frontera 180m
+laredo       arena  en Paseo marítimo 20m gratis | en Calle de la República de Costa Rica 190m | en Avenida de Francia 160m | en Calle Parque Público II 110m | en Avenida de la Libertad 230m
+castro       arena  en Calle de Asturias 230m | en Avenida de Riomar 290m | en Paseo de Luis Ocharán Mazas 380m | en Paseo de Acebal Idígoras 400m | en Avenida de Chinchapapa 490m
+laarena      arena  Playa de La Arena 10m | Pobeña 40m | La Arena (Marismas) 90m | (sin nombre) 220m
+sopelana     arena  en Atxibiribil etorbidea 110m | Aparcamiento Hondartzak 200m pago | en Atxibiribil etorbidea 310m | en Arriatera etorbidea 640m | (sin nombre) 1060m
+gorliz       arena  Arpillao 10m pago | en Areatza kalea 20m pago | en Urezarantza bidea 50m gratis | en Itsasbide kalea 100m | en Guzurmendi bidea 300m gratis
+bakio        arena  en Soloburuko bidea 60m | Parking La Benta 70m | Parking Portuondo 90m | Parking Bistaeder 50m | Parking Areaga 110m
+mundaka      arena  en Gregorio Blasco kalea 20m | en Gregorio Blasco kalea 30m | en Bañutegi kalea 40m | en Jaioterri Maitia kalea 60m | en Gregorio Blasco kalea 70m
+laga         arena  Playa Laga 10m gratis | en Arteaga - Ibarrangelu errepidea 20m | en Arteaga - Ibarrangelu errepidea 310m
+saturraran   arena  Saturraran 10m | en Ibaiartea enparantza 610m gratis | en Mijoa auzoa 630m gratis | en Itsasaurre plaza 820m gratis | en Andra Mari kalea 880m gratis
+deba         arena  en Marinel kalea 10m pago | en Paseo Sorozabal 10m pago | en Amillaga kalea 70m | en Hondartza kalea 220m pago | (sin nombre) 140m
+zumaia       arena  en Txomin Agirre kalea 470m pago | en Txomin Agirre kalea 500m pago | en Txomin Agirre kalea 460m pago | en Txomin Agirre kalea 570m pago | en Txomin Agirre kalea 630m pago
+getaria      arena  en Portua kalea 10m pago | en Portua kalea 30m pago | en Portua kalea 10m | en Portua kalea 10m | en Herrerieta kalea 60m
+zarautz      arena  Munoa plaza 10m pago | Indigo 260m pago | Kortazar 420m pago 170pl | en Iturribide kalea 420m pago | en Foruen kalea 420m pago
+orio         arena  en Abaromendi kalea 100m | en Abaromendi kalea 210m | en Abaromendi kalea 220m | en Hondartza bidea 520m | en Hondartza bidea 520m
+ondarreta    arena  en Wiesbaden kalea 130m pago | en Satrustegi hiribidea 60m pago | en Satrustegi hiribidea 50m pago 6pl | en Funikularraren plaza 220m | en Mikelete pasealekua 260m pago
+concha       arena  Cervantes - La Concha 50m pago | en Kaimingaintxo plaza 140m | en Satrustegi hiribidea 60m pago | Parking San Martín 250m pago | en Wiesbaden kalea 130m pago
+zurriola     arena  en Jose Migel Barandiaran pasealekua 20m pago | en Zemoria kalea 100m pago 25pl | Katalunia plazako Parkina 190m pago 456pl | en Ramon Maria Lili pasealekua 170m pago | en Alejandría kalea 260m pago
+hondarribia  arena  Hondartzako parkina 10m pago | en Ramon Iribarren kalea 60m | en Ramon Iribarren kalea 20m | (sin nombre) 110m pago | en Europa Ibilbidea 70m
+escrito aparcamientos.js (22675 bytes, 87 playas, 17 sin arenal)

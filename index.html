@@ -882,7 +882,7 @@ dialog::backdrop{background:#002d55a6}
 #pl .plw{height:100%;overflow:auto;overscroll-behavior:contain}
 #pl .dh{position:sticky;top:0;background:#fff;z-index:2;border-bottom:1px solid var(--line)}
 #pl .k{margin:0 0 2px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
-#plb{padding:18px 18px 28px;display:grid;gap:18px}
+#plb{padding:18px 18px 28px;display:grid;gap:18px}.plsub{display:grid;gap:18px;min-width:0}.plsub:empty{display:none}
 .pl-load{color:var(--mute);padding:40px 0}.pl-load .btn{margin-top:12px;color:var(--navy);font-weight:600}
 .pl-act{display:flex;flex-wrap:wrap;gap:8px}.pl-act .btn{color:var(--navy);font-weight:600;text-decoration:none}
 .pl-top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
@@ -900,7 +900,7 @@ dialog::backdrop{background:#002d55a6}
 .pl-g div{background:#fff;padding:12px 14px}.pl-g dt{font-size:13px;color:var(--mute)}.pl-g dd{margin:2px 0 0;font-size:20px;font-weight:600}.pl-g dd small{display:block;font-size:13px;font-weight:400;color:var(--mute)}
 #plb h3{font:500 26px/1.1 Newsreader,Georgia,serif;margin:8px 0 0}
 .pl-tab{display:grid;border-top:1px solid var(--line)}
-.pl-tab .tr{display:grid;grid-template-columns:3.6em 1.3fr .8fr 1.5fr .8fr 1.2fr;gap:8px;align-items:center;padding:8px 6px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;font:inherit;font-size:15px;color:var(--ink);cursor:pointer;min-height:44px}
+.pl-tab .tr{display:grid;grid-template-columns:3.6em 1.3fr .8fr 1.5fr .8fr minmax(71px,1.2fr);gap:8px;align-items:center;padding:8px 6px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;font:inherit;font-size:15px;color:var(--ink);cursor:pointer;min-height:44px}
 .pl-tab .tr:hover{background:var(--soft)}.pl-tab .tr.on{background:#e6f0f8;box-shadow:inset 3px 0 var(--navy)}
 .pl-tab .th{font-size:13px;color:var(--mute);cursor:default;min-height:0}.pl-tab .th:hover{background:none}
 .pl-tab small{display:block;font-size:12px;color:var(--mute)}
@@ -908,20 +908,22 @@ dialog::backdrop{background:#002d55a6}
 .ar{width:16px;height:16px;vertical-align:-3px;color:var(--mute)}.ar.good{color:var(--good)}.ar.bad{color:var(--red)}
 .pl-note{font-size:13px;color:var(--mute);max-width:75ch;margin:0}
 #pl .spn{margin:0}
+@media(max-width:360px){.pl-tab .tr{gap:6px;padding:8px 4px}}
 @media(max-width:600px){#pl{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;margin:0}
- .pl-tab .tr{grid-template-columns:3em 1.2fr .7fr 1.4fr .9fr;font-size:14px}.pl-tab .tr>span:nth-child(5){display:none}
+ .pl-tab .tr{grid-template-columns:3em 1.2fr .7fr 1.4fr 57px;font-size:14px}.pl-tab .tr>span:nth-child(5){display:none}
+ .pl-tab .stars{gap:3px}.pl-tab .stars i{width:9px;height:9px}
  #simc{aspect-ratio:4/3}.pl-v .big{font-size:28px}#simt{min-width:6.5em;font-size:13px}}
 
 .pl-go{display:grid;gap:12px}.go-t{margin:0;color:var(--mute);max-width:60ch}
 .go-b{display:flex;flex-wrap:wrap;gap:8px}.go-b .btn{text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:4px;color:var(--navy);font-weight:600}
 .go-b .go1{background:var(--navy);color:#fff;border-color:var(--navy)}
-.plmap{height:300px;border-radius:6px;border:1px solid var(--line)}
+.plmapw{position:relative}.leaflet-control-attribution a{text-decoration:underline}.plmap{height:300px;border-radius:6px;border:1px solid var(--line)}.plmapw .mhint{border-radius:6px}
 .pk{background:#fff;color:var(--navy);border:2px solid var(--navy);border-radius:4px;font:700 12px/20px 'Hanken Grotesk',sans-serif;text-align:center}
 .parks{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .parks li{display:flex;gap:12px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line)}
 .parks .pn{flex:none;width:34px;height:28px;display:grid;place-items:center;border:2px solid var(--navy);border-radius:4px;color:var(--navy);font-weight:700;font-size:13px}
 .parks .pt{flex:1;min-width:0}.parks .pt small{display:block;color:var(--mute);font-size:14px}
-.parks a{flex:none;min-height:44px;min-width:44px;display:grid;place-items:center;font-weight:600;color:var(--navy)}
+.parks a{flex:none;min-height:44px;min-width:56px;padding:0 14px;display:grid;place-items:center;font-weight:600;color:var(--navy);border:1px solid var(--navy);border-radius:4px;text-decoration:none}.parks a:hover{background:var(--navy);color:#fff}
 
 .links{display:flex;flex-wrap:wrap;gap:0 18px}
 .vgo{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 18px 0}
@@ -1029,6 +1031,7 @@ dialog::backdrop{background:#002d55a6}
  <div class="vgo" id="vgo"></div>
  <div class="vf"><span id="vcred"></span><button class="shr" id="dsh" type="button">Compartir</button><a id="da" href="#" target="_blank" rel="noopener">Abrir en su web ↗</a></div>
 </dialog>
+<script src="aparcamientos.js"></script>
 <script>
 /* @preserve
  * Leaflet 1.9.4, a JS library for interactive maps. https://leafletjs.com
@@ -1164,7 +1167,7 @@ const LAND=[[[[-8.819,41.612],[-8.82,41.63],[-8.829,41.648],[-8.831,41.672],[-8.
 const RN={gal:"Galicia",ast:"Asturias",can:"Cantabria",eus:"Euskadi"};
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 // cachés de versiones anteriores (las playas se han recolocado: los aparcamientos guardados ya no valen)
-try{localStorage.removeItem("wn-wx4");for(const k of Object.keys(localStorage))if(k.startsWith("wn-pk-"))localStorage.removeItem(k)}catch{}
+try{localStorage.removeItem("wn-wx4");for(const k of Object.keys(localStorage))if(/^wn-pk2?-/.test(k))localStorage.removeItem(k)}catch{}
 let favs=new Set(store.get("wn-favs",[])),mine=store.get("wn-mine",[]),reg=store.get("wn-reg","all"),onlyFav=false,onlyLive=store.get("wn-live",true);
 let origin=store.get("wn-org",ORIG[0]),radius=+store.get("wn-rad",70),sortBy=store.get("wn-sort","dist"),WX={};
 if(!RN[reg])reg="all";
@@ -1275,7 +1278,10 @@ async function loadWx(){
 const desk=matchMedia("(min-width:1000px)").matches;
 const map=L.map("map",{zoomControl:true,attributionControl:true,scrollWheelZoom:desk,dragging:!L.Browser.mobile,minZoom:6,maxBounds:[[39.5,-12],[45.5,1]]}).setView([43.4,-4.5],9);
 // en el móvil el mapa se mueve con dos dedos: con uno se sigue bajando por la página
-if(L.Browser.mobile){let ht=0;const mh=$("mh");$("map").addEventListener("touchmove",e=>{if(e.touches.length!==1)return;mh.classList.add("on");clearTimeout(ht);ht=setTimeout(()=>mh.classList.remove("on"),1300)},{passive:true})}
+// en el móvil los mapas se mueven con dos dedos, para que la página siga bajando con uno; si se intenta con uno, sale el aviso
+function twoFingers(m,h){if(!L.Browser.mobile||!m||!h)return;let ht=0;
+ m.addEventListener("touchmove",e=>{if(e.touches.length!==1){h.classList.remove("on");return}h.classList.add("on");clearTimeout(ht);ht=setTimeout(()=>h.classList.remove("on"),1300)},{passive:true})}
+twoFingers($("map"),$("mh"));
 map.createPane("land");map.getPane("land").style.zIndex=150;
 L.polygon(LAND.map(p=>p.map(r=>r.map(([x,y])=>[y,x]))),{pane:"land",stroke:false,fillColor:"#eef1f3",fillOpacity:1,interactive:false}).addTo(map);
 const IGN="© <a href=\"https://www.ign.es\">IGN</a> · CC BY 4.0 scne.es";
@@ -1612,10 +1618,11 @@ async function openSurf(id,push=true,sec=""){
  track("playa/"+id+(sec?"/"+sec:""),c.n);
  const f=facing(c);
  $("plt").textContent=c.n;$("pls").textContent=`${c.t} · ${RN[c.r]||""} · orientada al ${RFULL[R8(f)]}`;
- $("plb").innerHTML=`<p class="pl-load">Cargando el parte de ${esc(c.n)}…</p>`;
+ // «Cómo llegar y aparcar» sale ya, sin esperar a la previsión
+ $("plb").innerHTML=`<div id="pls1" class="plsub"><p class="pl-load">Cargando el parte de ${esc(c.n)}…</p></div><div id="plgo" class="plsub">${goHtml(c)}</div><div id="pls2" class="plsub"></div>`;
  if(!pl.open){try{pl.showModal()}catch{pl.setAttribute("open","")}}
- pl.querySelector(".plw").scrollTop=0;
- try{plS=await loadSurf(c)}catch(e){if(plC!==c)return;$("plb").innerHTML=`<div class="pl-load"><p>No se ha podido cargar la previsión ahora mismo.</p><button class="btn" type="button" data-retry>Reintentar</button></div>${goHtml(c)}`;goMap(c);return}
+ pl.querySelector(".plw").scrollTop=0;goMap(c);if(sec==="llegar")toGo();
+ try{plS=await loadSurf(c)}catch(e){if(plC!==c)return;$("pls1").innerHTML=`<div class="pl-load"><p>No se ha podido cargar la previsión ahora mismo.</p><button class="btn" type="button" data-retry>Reintentar</button></div>`;if(sec==="llegar")toGo();return}
  if(plC!==c)return;plI=nowIdx(plS);renderSurf();
  if(sec==="llegar")toGo()
 }
@@ -1625,7 +1632,7 @@ function renderSurf(){
  const cams=(live?`<button class="btn" type="button" data-open="${esc(c.id)}">Ver la cámara</button>`:(safeUrl(c.s[0]?.[3])?`<a class="btn" href="${esc(c.s[0][3])}" target="_blank" rel="noopener">Cámara en su web ↗</a>`:""))+`<button class="btn" type="button" data-share>Compartir</button>`;
  const byDay={};S.H.forEach((h,i)=>{if(i<nowIdx(S)||h.h%3)return;(byDay[h.day]??=[]).push([h,i])});
  const tidesDay={};S.tides.forEach(t=>{const h=S.H[t.i];(tidesDay[h.day]??=[]).push(`${t.hi?"Pleamar":"Bajamar"} ${h.t.slice(11,16)}`)});
- $("plb").innerHTML=`
+ $("pls1").innerHTML=`
  <div class="pl-top">
   <div class="pl-v"><p class="k">Surf a las <span id="plh"></span></p><p class="big" id="plr"></p><p id="plx"></p></div>
   <div class="pl-act">${cams}</div>
@@ -1635,9 +1642,8 @@ function renderSurf(){
    <input id="simr" type="range" min="${nowIdx(S)}" max="${S.H.length-1}" value="${plI}" aria-label="Hora de la simulación"><span id="simt"></span></div>
  </div>
  <dl class="pl-g" id="plg"></dl>
- ${spon(c)}
- ${goHtml(c)}
- <h3>Próximas horas</h3>
+ ${spon(c)}`;
+ $("pls2").innerHTML=`<h3>Próximas horas</h3>
  <p class="pl-note">Toca una hora para verla en la simulación.</p>
  <div class="pl-tab">
   <div class="tr th" aria-hidden="true"><span>Hora</span><span>Olas</span><span>Periodo</span><span>Viento</span><span>Marea</span><span>Surf</span></div>
@@ -1646,7 +1652,7 @@ function renderSurf(){
    <span><span class="vh">, viento </span>${Math.round(h.ws)}<span class="vh"> km/h</span> ${arr(h.wd,h.wrel==="terral"?"good":h.wrel==="de mar"?"bad":"")}<small>${h.wrel}</small></span><span>${h.sl!=null?`<span class="vh">, marea </span>${(h.sl>0?"+":"")+n1(h.sl)}<span class="vh"> m</span>`:`<span aria-hidden="true">–</span>`}</span><span>${h.rate!=null?`<span class="vh">, surf ${SURF_TXT[h.rate].toLowerCase()}</span>`:""}${stars(h.rate)}</span></button>`).join("")).join("")}
  </div>
  <p class="pl-note">Previsión del modelo de Open-Meteo (datos de Copernicus y servicios meteorológicos), calculada para el mar abierto frente a la playa. La altura en la orilla, la orientación de la playa y la valoración son aproximadas. El modelo no ve el fondo, los bancos de arena ni las corrientes de resaca: báñate con bandera verde y donde haya socorristas.</p>`;
- updSurf();startSim();goMap(c);
+ updSurf();startSim();
  loadGen().then(()=>{const scv=$("simc");if(scv&&reduce&&!plPlay)drawSim(scv,0)}).catch(()=>{});
 }
 function updSurf(){
@@ -1852,25 +1858,39 @@ const waze=(la,lo)=>`https://waze.com/ul?ll=${la.toFixed(5)},${lo.toFixed(5)}&na
 const amaps=(la,lo,n)=>`https://maps.apple.com/?daddr=${la.toFixed(5)},${lo.toFixed(5)}&dirflg=d${n?"&q="+encodeURIComponent(n):""}`;
 const isApple=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent));
 const navUrl=(la,lo,n)=>isApple?amaps(la,lo,n):gmaps(la,lo);
+/* Aparcamientos: vienen ya calculados en aparcamientos.js (sale de herramientas/aparcamientos.py), así aparecen al momento.
+   PARK[id] = [[nombre, lat, lon, metros andando, pago (1 sí, 0 no, 2 en temporada), plazas, tipo (u subterráneo, m en edificio, s en la calle), firme (t tierra, h prado), altura máxima, calle], …]
+   Los metros andando se miden por calles y caminos hasta la arena (PKPT: hasta el punto, donde no hay arena). */
+const PARK=window.PARK||{},PKPT=window.PKPT||{};
+// los que no tienen nombre se llaman por su calle: «Aparcamiento en Calle del Surf»
+const pkName=p=>p[0]||(p[6]==="u"?"Parking subterráneo":p[6]==="m"?"Parking en edificio":"Aparcamiento")+(p[9]?" en "+p[9]:p[6]==="s"?" en la calle":"");
+const pkWalk=(c,p)=>{const m=p[3],t=`${Math.max(1,Math.round(m/75))} min andando`;return PKPT[c.id]||!PARK[c.id]?t:m<=60?"Junto a la arena":t+" hasta la arena"};
+const pkInfo=(c,p)=>[pkWalk(c,p),p[4]===1?"de pago":p[4]===0?"gratis":p[4]===2?"de pago en temporada":"",p[5]?`${p[5]} plazas`:"",
+ p[0]&&p[6]==="u"?"subterráneo":p[0]&&p[6]==="m"?"en edificio":p[0]&&p[6]==="s"?"en la calle":"",p[7]==="t"?"de tierra":p[7]==="h"?"en un prado":"",p[8]?`altura máxima ${n1(p[8])} m`:""].filter(Boolean).join(" · ");
+// la ruta en coche lleva al primer aparcamiento (P1); si no hay ninguno, a la playa
+const dest=c=>{const p=PARK[c.id]?.[0];return p?[p[1],p[2],pkName(p)]:[c.lat,c.lon,c.n]};
 // botones para ir: en iPhone, iPad y Mac sale primero Mapas de Apple
 function mapsBtns(c,cls="btn"){
- const L2=[["Google Maps",gmaps(c.lat,c.lon)],["Waze",waze(c.lat,c.lon)]];if(isApple)L2.unshift(["Mapas",amaps(c.lat,c.lon,c.n)]);
- return L2.map(([n,u],i)=>`<a class="${cls}${i?"":" go1"}" href="${u}" target="_blank" rel="noopener">Ir con ${n}</a>`).join("");
+ const[la,lo,n]=dest(c),L2=[["Google Maps",gmaps(la,lo)],["Waze",waze(la,lo)]];if(isApple)L2.unshift(["Mapas",amaps(la,lo,n)]);
+ return L2.map(([t,u],i)=>`<a class="${cls}${i?"":" go1"}" href="${u}" target="_blank" rel="noopener">Ir con ${t}</a>`).join("");
 }
-const mWalk=(c,p)=>km(c.lat,c.lon,p[1],p[2])/1.3*1000*1.25;
-const walk=(c,p)=>{const m=mWalk(c,p);return m<1000?`${Math.round(m/50)*50||50} m`:`${n1(m/1000)} km`};
-// aparcamientos de OpenStreetMap: se piden al abrir la playa y se guardan 30 días en el móvil
+// para buscar más aparcamientos alrededor de la playa en la app de mapas
+const pkMore=c=>[...(isApple?[["Mapas",`https://maps.apple.com/?q=Parking&sll=${c.lat.toFixed(5)},${c.lon.toFixed(5)}&z=16`]]:[]),["Google Maps",`https://www.google.com/maps/search/parking/@${c.lat.toFixed(5)},${c.lon.toFixed(5)},16z`]]
+ .map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join(" o ");
+// solo para una playa que aún no tenga los aparcamientos calculados: se piden a OpenStreetMap con un tiempo máximo
 const OVP=["https://overpass-api.de/api/interpreter","https://overpass.kumi.systems/api/interpreter"];
 async function loadPark(c){
- const ck="wn-pk2-"+c.id,hit=store.get(ck,null);if(hit&&Date.now()-hit.at<(hit.p.length?30:3)*864e5)return hit.p;
- const q=`[out:json][timeout:20];nwr(around:1000,${c.lat.toFixed(5)},${c.lon.toFixed(5)})[amenity=parking][access!~"^(private|no|customers|permit)$"];out center tags 60;`;
+ if(PARK[c.id])return PARK[c.id];
+ const ck="wn-pk3-"+c.id,hit=store.get(ck,null);if(hit&&Date.now()-hit.at<(hit.p.length?30:3)*864e5)return hit.p;
+ const q=`[out:json][timeout:12];nwr(around:1000,${c.lat.toFixed(5)},${c.lon.toFixed(5)})[amenity=parking][access!~"^(private|no|customers|permit|delivery)$"][parking!~"^(garage_boxes|carports)$"];out center tags 60;`;
  let j=null,err=null;
- for(const u of OVP){try{const r=await fetch(u,{method:"POST",body:"data="+encodeURIComponent(q),headers:{"Content-Type":"application/x-www-form-urlencoded"}});
-  if(!r.ok)throw r.status;const x=await r.json();if(x.remark&&!x.elements?.length)throw x.remark;j=x;break}catch(e){err=e}}
+ for(const u of OVP){const ac=new AbortController(),to=setTimeout(()=>ac.abort(),8000);
+  try{const r=await fetch(u,{method:"POST",body:"data="+encodeURIComponent(q),headers:{"Content-Type":"application/x-www-form-urlencoded"},signal:ac.signal});
+   if(!r.ok)throw r.status;const x=await r.json();if(x.remark&&!x.elements?.length)throw x.remark;j=x;break}catch(e){err=e}finally{clearTimeout(to)}}
  if(!j)throw err;
  const p=(j.elements||[]).map(e=>{const t=e.tags||{},la=e.lat??e.center?.lat,lo=e.lon??e.center?.lon;
-  return[t.name||"",la,lo,t.fee==="yes"?1:t.fee==="no"?0:null,+t.capacity||0,t.parking||""]}).filter(p=>Number.isFinite(p[1]))
-  .sort((a,b)=>mWalk(c,a)-mWalk(c,b)).slice(0,5);
+  return Number.isFinite(la)&&Number.isFinite(lo)&&[t.name||"",+la.toFixed(5),+lo.toFixed(5),Math.round(km(c.lat,c.lon,la,lo)/1.3*125)*10,t.fee==="yes"?1:t.fee==="no"?0:null,+t.capacity||0,
+   t.parking==="underground"?"u":t.parking==="multi-storey"?"m":/^(street_side|lane)$/.test(t.parking||"")?"s":""]}).filter(Boolean).sort((a,b)=>a[3]-b[3]).slice(0,5);
  store.set(ck,{at:Date.now(),p});return p;
 }
 function goHtml(c){
@@ -1879,35 +1899,42 @@ function goHtml(c){
   ${PERMIT[c.id]?`<p class="go-t">Del 15 de mayo al 15 de septiembre y en Semana Santa hace falta además una autorización gratuita de la Xunta, que se pide antes de comprar el billete.</p>`:""}
   <div class="go-b"><a class="btn go1" href="https://illasatlanticas.gal/" target="_blank" rel="noopener">Parque Nacional Islas Atlánticas ↗</a></div>
  </section>`;
+ const P=PARK[c.id];
  return`<section class="pl-go"><h3>Cómo llegar y aparcar</h3>
-  <p class="go-t">Abre la ruta en tu móvil: verás el tráfico en tiempo real y cuánto tardas desde donde estás.</p>
+  <p class="go-t">${P?.length?"La ruta te lleva al aparcamiento P1. Al abrirla en el móvil ves el tráfico en tiempo real y cuánto tardas desde donde estás.":"Abre la ruta en tu móvil: verás el tráfico en tiempo real y cuánto tardas desde donde estás."}</p>
   <div class="go-b">${mapsBtns(c)}</div>
-  <div id="plmap" class="plmap" aria-label="Mapa de la playa y sus aparcamientos"></div>
-  <div id="parks"><p class="pl-note">Buscando aparcamientos cerca…</p></div>
+  <div class="plmapw"><div id="plmap" class="plmap" aria-label="Mapa de la playa y sus aparcamientos"></div>${L.Browser.mobile?`<div class="mhint" id="plmh" aria-hidden="true">Usa dos dedos para mover el mapa</div>`:""}</div>
+  <div id="parks">${P?parksHtml(c,P):`<p class="pl-note">Buscando aparcamientos cerca…</p>`}</div>
  </section>`;
 }
-const pkKind=t=>t==="underground"?"subterráneo":t==="multi-storey"?"en edificio":"";
 function parksHtml(c,P){
- if(!P.length)return`<p class="pl-note">No hay aparcamientos marcados en OpenStreetMap a menos de 1 km. Mira las calles cercanas en el mapa.</p>`;
- return`<ol class="parks">${P.map((p,i)=>`<li><span class="pn">P${i+1}</span><span class="pt"><b>${esc(p[0]||"Aparcamiento")}</b><small>${walk(c,p)} andando, unos ${Math.max(1,Math.round(mWalk(c,p)/75))} min${p[3]===1?" · de pago":p[3]===0?" · gratis":""}${p[4]?` · ${p[4]} plazas`:""}${pkKind(p[5])?" · "+pkKind(p[5]):""}</small></span><a href="${navUrl(p[1],p[2],p[0])}" target="_blank" rel="noopener" aria-label="Ir al aparcamiento ${i+1}">Ir</a></li>`).join("")}</ol>
-  <p class="pl-note">Aparcamientos según OpenStreetMap (© sus colaboradores, licencia ODbL). Puede faltar alguno; en verano, mejor ir temprano.</p>`;
+ if(!P.length)return`<p class="pl-note">No hay aparcamientos marcados en OpenStreetMap a menos de 20 minutos andando. Búscalos en ${pkMore(c)}.</p>`;
+ return`<ol class="parks">${P.map((p,i)=>`<li><span class="pn">P${i+1}</span><span class="pt"><b>${esc(pkName(p))}</b><small>${pkInfo(c,p)}</small></span><a class="pkgo" href="${navUrl(p[1],p[2],pkName(p))}" target="_blank" rel="noopener">Ir<span class="vh"> a P${i+1}, ${esc(pkName(p))}</span></a></li>`).join("")}</ol>
+  ${PARK[c.id]&&P[0][3]>800?`<p class="pl-note">En OpenStreetMap no hay aparcamientos junto a ${PKPT[c.id]?"este sitio":"esta playa"}: el más cercano está a unos ${Math.round(P[0][3]/75)} minutos andando.</p>`:""}
+  <p class="pl-note">Aparcamientos de OpenStreetMap (© sus colaboradores, licencia ODbL)${PARK[c.id]?", con el tiempo andando por calles y caminos":""}. Puede faltar alguno: búscalos también en ${pkMore(c)}. En verano, mejor llegar temprano.</p>`;
+}
+function pkMarks(c,P){
+ const pts=[[c.lat,c.lon]];if(!plMap)return pts;
+ P.forEach((p,i)=>{pts.push([p[1],p[2]]);
+  L.marker([p[1],p[2]],{icon:L.divIcon({className:"pk",html:`P${i+1}`,iconSize:[30,24],iconAnchor:[15,12]}),title:pkName(p)}).addTo(plMap)
+   .bindPopup(`<b>P${i+1} · ${esc(pkName(p))}</b><br>${pkInfo(c,p)}<br><a href="${navUrl(p[1],p[2],pkName(p))}" target="_blank" rel="noopener">Cómo llegar en coche</a>`)});
+ return pts;
 }
 let plMap=null;
 function goMap(c){
  if(plMap){plMap.remove();plMap=null}
  const el=$("plmap");if(!el)return;
- plMap=L.map(el,{scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:false}).setView([c.lat,c.lon],15);
- L.tileLayer(W("ign-base","IGNBaseTodo","image/jpeg"),{maxZoom:19,attribution:IGN+" · Aparcamientos © OpenStreetMap"}).addTo(plMap);
- L.marker([c.lat,c.lon],{icon:L.divIcon({className:"pin me",html:"",iconSize:[16,16],iconAnchor:[8,8]}),title:c.n}).addTo(plMap);
- setTimeout(()=>plMap&&plMap.invalidateSize(),60);
- loadPark(c).then(P=>{
-  if(plC!==c||!$("parks"))return;$("parks").innerHTML=parksHtml(c,P);if(!plMap)return;
-  const pts=[[c.lat,c.lon]];
-  P.forEach((p,i)=>{pts.push([p[1],p[2]]);
-   L.marker([p[1],p[2]],{icon:L.divIcon({className:"pk",html:`P${i+1}`,iconSize:[30,24],iconAnchor:[15,12]}),title:p[0]||"Aparcamiento"}).addTo(plMap)
-    .bindPopup(`<b>${esc(p[0]||"Aparcamiento")}</b><br>${walk(c,p)} andando<br><a href="${navUrl(p[1],p[2],p[0])}" target="_blank" rel="noopener">Cómo llegar</a>`)});
-  plMap.invalidateSize();if(pts.length>1)plMap.fitBounds(pts,{paddingTopLeft:[30,30],paddingBottomRight:[30,56],maxZoom:16});
- }).catch(()=>{if(plC===c&&$("parks"))$("parks").innerHTML=`<p class="pl-note">No se han podido cargar los aparcamientos ahora. Los botones de arriba abren el mapa, que también te los enseña.</p>`});
+ plMap=L.map(el,{scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:false});
+ plMap.attributionControl.setPrefix(false);
+ L.tileLayer(W("ign-base","IGNBaseTodo","image/jpeg"),{maxZoom:19,attribution:IGN+" · © OpenStreetMap"}).addTo(plMap);
+ L.marker([c.lat,c.lon],{icon:L.divIcon({className:"pin me",html:"",iconSize:[16,16],iconAnchor:[8,8]}),title:c.n,keyboard:false}).addTo(plMap);
+ twoFingers(el,$("plmh"));
+ // encuadre de la playa y sus aparcamientos, sin animación (se repite cuando el panel ya tiene su tamaño final)
+ const fit=pts=>{if(!plMap)return;plMap.invalidateSize({pan:false});
+  if(pts.length>1)plMap.fitBounds(pts,{paddingTopLeft:[30,30],paddingBottomRight:[30,40],maxZoom:16,animate:false});else plMap.setView(pts[0],15,{animate:false})};
+ const P=PARK[c.id],pts=P?pkMarks(c,P):[[c.lat,c.lon]];fit(pts);setTimeout(()=>fit(pts),80);if(P)return;
+ loadPark(c).then(P=>{if(plC!==c||!$("parks"))return;$("parks").innerHTML=parksHtml(c,P);fit(pkMarks(c,P))})
+  .catch(()=>{if(plC===c&&$("parks"))$("parks").innerHTML=`<p class="pl-note">No se han podido cargar los aparcamientos ahora. Búscalos en ${pkMore(c)}.</p>`});
 }
 function closeSurf(){cancelAnimationFrame(plRaf);plPlay=false;if(pl.open)pl.close()}
 pl.addEventListener("close",()=>{cancelAnimationFrame(plRaf);plPlay=false;if(plMap){plMap.remove();plMap=null}navClose("#playa/")});

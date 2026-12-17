@@ -8,6 +8,7 @@
 - La web no usa cookies, así que no necesita banner de cookies.
 - Playas colocadas sobre la arena con el Nomenclátor Geográfico del IGN: «Cómo llegar», los aparcamientos y el parte de surf usan ese punto.
 - Vista previa al compartir por WhatsApp o redes (`og.jpg`) en la portada y en `anunciate.html`.
+- Aparcamientos de OpenStreetMap ya calculados, con el tiempo andando hasta la arena: salen al momento. Conviene actualizarlos un par de veces al año (cómo se hace, en `README.md`).
 
 ## Lo que tienes que completar tú
 1. **Datos del aviso legal**: en `index.html`, busca «pendiente de completar» y pon titular, NIF, domicilio y correo. En `anunciate.html`, pon el correo de contacto (también pone «pendiente de completar»).
