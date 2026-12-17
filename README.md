@@ -14,6 +14,7 @@ Es una página estática que se publica con GitHub Pages desde la rama `main`:
 Fuentes de datos:
 
 - Tiempo y olas: Open-Meteo (CC BY 4.0).
+- Búsqueda de pueblos en «Salgo desde»: geocodificador de Open-Meteo con datos de GeoNames (CC BY 4.0). Con la clave comercial de Open-Meteo se usa también para esto.
 - Mapa, fotos aéreas y posición de las playas: © Instituto Geográfico Nacional, PNOA y Nomenclátor Geográfico Básico (CC BY 4.0, scne.es).
 - Aparcamientos: © colaboradores de OpenStreetMap (ODbL).
 - Cada cámara pertenece a su titular y enlaza a su web.
