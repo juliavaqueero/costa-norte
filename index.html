@@ -917,13 +917,20 @@ dialog::backdrop{background:#002d55a6}
 .pl-go{display:grid;gap:12px}.go-t{margin:0;color:var(--mute);max-width:60ch}
 .go-b{display:flex;flex-wrap:wrap;gap:8px}.go-b .btn{text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:4px;color:var(--navy);font-weight:600}
 .go-b .go1{background:var(--navy);color:#fff;border-color:var(--navy)}
-.plmapw{position:relative}.leaflet-control-attribution a{text-decoration:underline}.plmap{height:300px;border-radius:6px;border:1px solid var(--line)}.plmapw .mhint{border-radius:6px}
+.plmapw{position:relative;isolation:isolate}.leaflet-control-attribution a{text-decoration:underline}.plmap{height:300px;border-radius:6px;border:1px solid var(--line)}.plmapw .mhint{border-radius:6px}
 .pk{background:#fff;color:var(--navy);border:2px solid var(--navy);border-radius:4px;font:700 12px/20px 'Hanken Grotesk',sans-serif;text-align:center}
 .parks{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .parks li{display:flex;gap:12px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line)}
 .parks .pn{flex:none;width:34px;height:28px;display:grid;place-items:center;border:2px solid var(--navy);border-radius:4px;color:var(--navy);font-weight:700;font-size:13px}
 .parks .pt{flex:1;min-width:0}.parks .pt small{display:block;color:var(--mute);font-size:14px}
-.parks a{flex:none;min-height:44px;min-width:56px;padding:0 14px;display:grid;place-items:center;font-weight:600;color:var(--navy);border:1px solid var(--navy);border-radius:4px;text-decoration:none}.parks a:hover{background:var(--navy);color:#fff}
+.navd{width:min(440px,100vw)}.navd h2{font:500 24px/1.15 Newsreader,Georgia,serif;margin:2px 0 0;color:var(--navy)}.navd #navs{margin:4px 0 0;color:var(--mute);font-size:14px}
+.navb{display:grid;gap:10px;padding:16px 18px 22px}.navq{margin:0 0 2px;color:var(--mute);font-size:15px}
+.navo{display:flex;align-items:center;justify-content:center;min-height:52px;border:1px solid var(--navy);border-radius:6px;color:var(--navy);font-weight:600;font-size:17px;text-decoration:none}
+.navo.go1{background:var(--navy);color:#fff}.navo:hover{background:var(--soft)}.navo.go1:hover{background:#00407a}
+@media(max-width:600px){.navd{margin:auto 0 0;max-width:100vw;width:100vw;border-radius:12px 12px 0 0;padding-bottom:env(safe-area-inset-bottom)}}
+.leaflet-popup .pklink{background:none;border:0;padding:0;font:inherit;color:var(--navy);text-decoration:underline;cursor:pointer}
+.parks button.pkgo{font:inherit;background:#fff;cursor:pointer}
+.parks a,.parks button.pkgo{flex:none;min-height:44px;min-width:56px;padding:0 14px;display:grid;place-items:center;font-weight:600;color:var(--navy);border:1px solid var(--navy);border-radius:4px;text-decoration:none}.parks a:hover,.parks button.pkgo:hover{background:var(--navy);color:#fff}
 
 .links{display:flex;flex-wrap:wrap;gap:0 18px}
 .vgo{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 18px 0}
@@ -1035,6 +1042,10 @@ dialog::backdrop{background:#002d55a6}
   <div class="dh"><div><p class="k">La playa</p><h2 id="plt"></h2><p id="pls"></p></div><button class="x" id="plc" type="button" aria-label="Cerrar" title="Cerrar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div id="plb"></div>
  </div>
+</dialog>
+<dialog id="nav" class="navd" aria-labelledby="navt">
+ <div class="dh"><div><p class="k">Ir al aparcamiento</p><h2 id="navt"></h2><p id="navs"></p></div><button class="x" id="navc" type="button" aria-label="Cerrar" title="Cerrar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ <div class="navb" id="navb"></div>
 </dialog>
 <dialog id="dlg" aria-labelledby="dt">
  <div class="dh"><div><h2 id="dt"></h2><p id="dw"></p></div><button class="x" id="dc" type="button" aria-label="Cerrar" title="Cerrar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -1526,7 +1537,7 @@ function show(i){
  $("vcred").textContent=(isVid(x[0])?"Vídeo en directo":x[0]==="img"?"Foto en directo, se actualiza sola":"Esta cámara solo se puede ver en su web")+(x[0]==="tend"?" · Tend Networks, CC BY 4.0":"");
  if(x[0]==="img"){
   stage.innerHTML=`<img referrerpolicy="no-referrer" alt="Cámara de ${esc(cur.n)}: ${esc(x[1])}" src="${esc(bust(x[2]))}"><div class="msg" hidden><div>La imagen no carga ahora. Prueba con «Abrir en su web».</div></div>`;
-  const im=stage.querySelector("img");im.addEventListener("error",()=>{im.hidden=true;stage.querySelector(".msg").hidden=false});
+  const im=stage.querySelector("img");im.addEventListener("error",()=>{im.hidden=true;const m=stage.querySelector(".msg");if(m)m.hidden=false});
   im.addEventListener("load",()=>{im.hidden=false;stage.querySelector(".msg").hidden=true});
   stageTimer=setInterval(()=>{if(!document.hidden)im.src=x[2]+(x[2].includes("?")?"&":"?")+"t="+Date.now()},30000);
  }else if(isVid(x[0])&&safeUrl(x[2])){
@@ -1660,7 +1671,7 @@ function tideNow(S,i){const v=S.H[i].sl,n=S.H[Math.min(i+1,S.H.length-1)].sl;if(
  const nx=S.tides.find(t=>t.i>i);return `${n>v?"subiendo":"bajando"}${nx?`, ${nx.hi?"pleamar":"bajamar"} a las ${S.H[nx.i].t.slice(11,16)}`:""}`}
 const dayName=d=>{const k=Math.round((Date.parse(d+"T12:00Z")-Date.parse(madNow().slice(0,10)+"T12:00Z"))/864e5);return k===0?"Hoy":k===1?"Mañana":new Date(d+"T12:00Z").toLocaleDateString("es-ES",{weekday:"long",timeZone:"UTC"}).replace(/^./,m=>m.toUpperCase())};
 
-const pl=$("pl");let plC=null,plS=null,plI=0,plPlay=false,plTick=0,plRaf=0,plSec="",plL=null;
+const pl=$("pl");let plC=null,plS=null,plI=0,plPlay=false,plTick=0,plRaf=0,plSec="",plL=null,plP=null;
 function nowIdx(S){const k=madNow().slice(0,13),i=S.H.findIndex(x=>x.t.startsWith(k));return i<0?0:i}
 // el panel de cada playa tiene dos pestañas que no se mezclan: «Surf» y «Aparcamientos» (o «Cómo llegar», en las islas)
 async function openSurf(id,push=true,sec=""){
@@ -1923,7 +1934,30 @@ const gmaps=(la,lo)=>`https://www.google.com/maps/dir/?api=1&destination=${la.to
 const waze=(la,lo)=>`https://waze.com/ul?ll=${la.toFixed(5)},${lo.toFixed(5)}&navigate=yes`;
 const amaps=(la,lo,n)=>`https://maps.apple.com/?daddr=${la.toFixed(5)},${lo.toFixed(5)}&dirflg=d${n?"&q="+encodeURIComponent(n):""}`;
 const isApple=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent));
-const navUrl=(la,lo,n)=>isApple?amaps(la,lo,n):gmaps(la,lo);
+/* Abrir la app de mapas, no la web. En iPhone se usan los enlaces propios de cada app (maps://, comgooglemaps://, waze://)
+   y, si la app no está instalada, a los 1,6 s se abre su web. En Android, enlaces intent:// que abren la app o, si no está, su web;
+   «Otra app» (geo:) deja que el móvil pregunte con cuál. En el ordenador se abre la web en otra pestaña. */
+const UA=navigator.userAgent,isIOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),isAnd=/Android/.test(UA);
+function navApps(la,lo,n){const p=la.toFixed(5)+","+lo.toFixed(5),g=gmaps(la,lo),w=waze(la,lo),a=amaps(la,lo,n);
+ if(isIOS)return[["Mapas",`maps://?daddr=${p}&dirflg=d${n?"&q="+encodeURIComponent(n):""}`,a],["Google Maps",`comgooglemaps://?daddr=${p}&directionsmode=driving`,g],["Waze",`waze://?ll=${p}&navigate=yes`,w]];
+ if(isAnd){const fb=u=>";S.browser_fallback_url="+encodeURIComponent(u)+";end";
+  return[["Google Maps",`intent://maps.google.com/maps?daddr=${p}&directionsmode=driving#Intent;scheme=https;package=com.google.android.apps.maps`+fb(g),""],
+   ["Waze",`intent://ul?ll=${p}&navigate=yes#Intent;scheme=waze;package=com.waze`+fb(w),""],["Otra app",`geo:${p}?q=${p}(${encodeURIComponent(n||"Destino")})`,""]]}
+ return[...(isApple?[["Mapas",a,""]]:[]),["Google Maps",g,""],["Waze",w,""]]}
+const appLinks=(la,lo,n,cls,pre="Ir con ")=>navApps(la,lo,n).map(([t,u,web],i)=>`<a class="${cls}${i?"":" go1"}" href="${esc(u)}"${web?` data-web="${esc(web)}"`:""}${isIOS||isAnd?"":` target="_blank" rel="noopener"`} data-app="${t}">${pre?pre+t.replace("Otra app","otra app"):t}</a>`).join("");
+// si la app no se abre (no está instalada), se abre su web
+document.addEventListener("click",e=>{const a=e.target.closest("a[data-web]");if(!a)return;const web=a.dataset.web;
+ const t=setTimeout(()=>{if(!document.hidden)location.href=web},1600),stop=()=>clearTimeout(t);
+ addEventListener("pagehide",stop,{once:true});document.addEventListener("visibilitychange",stop,{once:true})});
+// «Ir» de cada aparcamiento: pregunta con qué app
+const nv=$("nav");
+function askApp(la,lo,n,sub){$("navt").textContent=n;$("navs").textContent=sub||"";
+ $("navb").innerHTML=`<p class="navq">¿Con qué app quieres ir?</p>`+appLinks(la,lo,n,"navo","");
+ try{nv.showModal()}catch{nv.setAttribute("open","")}nv.querySelector(".navo")?.focus()}
+$("navc").addEventListener("click",()=>nv.close());
+nv.addEventListener("click",e=>{if(e.target===nv)nv.close();else if(e.target.closest(".navo"))setTimeout(()=>nv.close(),300)});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-pk]");if(!b||!plC)return;e.preventDefault();const i=+b.dataset.pk,p=(plP||[])[i];if(!p)return;
+ askApp(p[1],p[2],pkName(p),`P${i+1} · ${pkWalk(plC,p)}`);track("ruta/"+plC.id,"P"+(i+1))});
 /* Aparcamientos: vienen ya calculados en aparcamientos.js (sale de herramientas/aparcamientos.py), así aparecen al momento.
    PARK[id] = [[nombre, lat, lon, metros andando, pago (1 sí, 0 no, 2 en temporada), plazas, tipo (u subterráneo, m en edificio, s en la calle), firme (t tierra, h prado), altura máxima, calle], …]
    Los metros andando se miden por calles y caminos hasta la arena (PKPT: hasta el punto, donde no hay arena). */
@@ -1936,10 +1970,7 @@ const pkInfo=(c,p)=>[pkWalk(c,p),p[4]===1?"de pago":p[4]===0?"gratis":p[4]===2?"
 // la ruta en coche lleva al primer aparcamiento (P1); si no hay ninguno, a la playa
 const dest=c=>{const p=PARK[c.id]?.[0];return p?[p[1],p[2],pkName(p)]:[c.lat,c.lon,c.n]};
 // botones para ir: en iPhone, iPad y Mac sale primero Mapas de Apple
-function mapsBtns(c,cls="btn"){
- const[la,lo,n]=dest(c),L2=[["Google Maps",gmaps(la,lo)],["Waze",waze(la,lo)]];if(isApple)L2.unshift(["Mapas",amaps(la,lo,n)]);
- return L2.map(([t,u],i)=>`<a class="${cls}${i?"":" go1"}" href="${u}" target="_blank" rel="noopener">Ir con ${t}</a>`).join("");
-}
+function mapsBtns(c,cls="btn"){const[la,lo,n]=dest(c);return appLinks(la,lo,n,cls)}
 // para buscar más aparcamientos alrededor de la playa en la app de mapas
 const pkMore=c=>[...(isApple?[["Mapas",`https://maps.apple.com/?q=Parking&sll=${c.lat.toFixed(5)},${c.lon.toFixed(5)}&z=16`]]:[]),["Google Maps",`https://www.google.com/maps/search/parking/@${c.lat.toFixed(5)},${c.lon.toFixed(5)},16z`]]
  .map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join(" o ");
@@ -1973,9 +2004,9 @@ function goHtml(c){
   <div id="parks">${P?parksHtml(c,P):`<p class="pl-note">Buscando aparcamientos cerca…</p>`}</div>
  </section>`;
 }
-function parksHtml(c,P){
+function parksHtml(c,P){plP=P;
  if(!P.length)return`<p class="pl-note">No hay aparcamientos marcados en OpenStreetMap a menos de 20 minutos andando. Búscalos en ${pkMore(c)}.</p>`;
- return`<ol class="parks">${P.map((p,i)=>`<li><span class="pn">P${i+1}</span><span class="pt"><b>${esc(pkName(p))}</b><small>${pkInfo(c,p)}</small></span><a class="pkgo" href="${navUrl(p[1],p[2],pkName(p))}" target="_blank" rel="noopener">Ir<span class="vh"> a P${i+1}, ${esc(pkName(p))}</span></a></li>`).join("")}</ol>
+ return`<ol class="parks">${P.map((p,i)=>`<li><span class="pn">P${i+1}</span><span class="pt"><b>${esc(pkName(p))}</b><small>${pkInfo(c,p)}</small></span><button class="pkgo" type="button" data-pk="${i}" aria-haspopup="dialog">Ir<span class="vh"> a P${i+1}, ${esc(pkName(p))}</span></button></li>`).join("")}</ol>
   ${PARK[c.id]&&P[0][3]>800?`<p class="pl-note">En OpenStreetMap no hay aparcamientos junto a ${PKPT[c.id]?"este sitio":"esta playa"}: el más cercano está a unos ${Math.round(P[0][3]/75)} minutos andando.</p>`:""}
   <p class="pl-note">Aparcamientos de OpenStreetMap (© sus colaboradores, licencia ODbL)${PARK[c.id]?", con el tiempo andando por calles y caminos":""}. Puede faltar alguno: búscalos también en ${pkMore(c)}. En verano, mejor llegar temprano.</p>`;
 }
@@ -1983,7 +2014,7 @@ function pkMarks(c,P){
  const pts=[[c.lat,c.lon]];if(!plMap)return pts;
  P.forEach((p,i)=>{pts.push([p[1],p[2]]);
   L.marker([p[1],p[2]],{icon:L.divIcon({className:"pk",html:`P${i+1}`,iconSize:[30,24],iconAnchor:[15,12]}),title:pkName(p)}).addTo(plMap)
-   .bindPopup(`<b>P${i+1} · ${esc(pkName(p))}</b><br>${pkInfo(c,p)}<br><a href="${navUrl(p[1],p[2],pkName(p))}" target="_blank" rel="noopener">Cómo llegar en coche</a>`)});
+   .bindPopup(`<b>P${i+1} · ${esc(pkName(p))}</b><br>${pkInfo(c,p)}<br><button type="button" class="pklink" data-pk="${i}">Cómo llegar en coche</button>`)});
  return pts;
 }
 let plMap=null;
@@ -2030,7 +2061,7 @@ function route(){
 }
 addEventListener("popstate",route);addEventListener("hashchange",route);
 document.addEventListener("click",e=>{const a=e.target.closest("a[data-surf]");if(!a)return;e.preventDefault();openSurf(a.dataset.surf,true,a.dataset.sec||"");if(dlg.open)dlg.close()});
-document.addEventListener("click",e=>{const a=e.target.closest(".go-b a,.vgo a[target],.parks a,.plmap a[target]"),c=pl.open?plC:dlg.open?cur:null;if(a&&c)track("ruta/"+c.id,a.textContent)});
+document.addEventListener("click",e=>{const a=e.target.closest(".go-b a,#vapps a,.navo"),c=pl.open?plC:dlg.open?cur:null;if(a&&c)track("ruta/"+c.id,a.textContent)});
 route();
 
 }
