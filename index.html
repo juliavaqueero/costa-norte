@@ -1370,7 +1370,7 @@ function verdict(){
  const snapC=w.l.filter(c=>hasLive(c)&&snapOf(c)),hc=!lit(top)?top:snapC.find(c=>scoreOf(WX[c.id])>=bs-12)||snapC[0]||top;
  const bw=WX[top.id],bh=bestHours(bw),d=Math.round(dist(top));
  vs.textContent=when==="mañana"
-  ?`Mañana la mejor será ${top.n}, a ${d} km: hasta ${Math.round(tmaxOf(bw))}°, ${skyOf(bw).toLowerCase()} y viento de unos ${Math.round(dayWin(bw).hrs.reduce((s,x)=>s+x.ws,0)/dayWin(bw).hrs.length)} km/h${bh?"; "+bh:""}.`
+  ?`Hoy ya es tarde para ir a la playa. Mañana la mejor será ${top.n}, a ${d} km: hasta ${Math.round(tmaxOf(bw))}°, ${skyOf(bw).toLowerCase()} y viento de unos ${Math.round(dayWin(bw).hrs.reduce((s,x)=>s+x.ws,0)/dayWin(bw).hrs.length)} km/h${bh?"; "+bh:""}.`
   :`La mejor ahora es ${top.n}, a ${d} km: ${Math.round(bw.t)}°, ${WMO(bw.wc)[0].toLowerCase()} y viento de ${Math.round(bw.ws)} km/h${bh?"; "+bh:""}.`;
  setHero(hc);
  cmp.innerHTML=`<h2>Valoración de 0 a 100${when==="mañana"?" para mañana":""} · datos de las ${esc(hora)}</h2>`+rows.map((x,i)=>{const b=WX[x.best.id];
