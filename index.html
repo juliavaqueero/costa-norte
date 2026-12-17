@@ -933,6 +933,11 @@ dialog::backdrop{background:#002d55a6}
 .parks a,.parks button.pkgo{flex:none;min-height:44px;min-width:56px;padding:0 14px;display:grid;place-items:center;font-weight:600;color:var(--navy);border:1px solid var(--navy);border-radius:4px;text-decoration:none}.parks a:hover,.parks button.pkgo:hover{background:var(--navy);color:#fff}
 
 .links{display:flex;flex-wrap:wrap;gap:0 18px}
+.vhr{padding:12px 18px 0}.vhr:empty{display:none}.vhr h3{margin:0 0 6px;font-size:14px;font-weight:500;color:var(--mute)}
+.vhr ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line);border-radius:6px}
+.vhr li{display:grid;justify-items:center;gap:1px;padding:7px 2px;font-size:13px;color:var(--mute);text-align:center}.vhr li+li{border-left:1px solid var(--line)}
+.vhr li:first-child .h{color:var(--navy);font-weight:600}.vhr svg{width:24px;height:24px;color:var(--navy)}.vhr b{font-size:17px;color:var(--ink);font-weight:600}.vhr .pp.on{color:#1f5fa8;font-weight:600}
+.vhr h3 small{font-size:13px}
 .vgo{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 18px 0}
 .vgo span{font-size:14px;color:var(--mute);width:100%}
 .vgo:empty{display:none}
@@ -1051,6 +1056,7 @@ dialog::backdrop{background:#002d55a6}
  <div class="dh"><div><h2 id="dt"></h2><p id="dw"></p></div><button class="x" id="dc" type="button" aria-label="Cerrar" title="Cerrar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
  <div id="vtabs"></div>
  <div id="vstage"></div>
+ <div class="vhr" id="vhr"></div>
  <div class="vgo" id="vgo"></div>
  <div class="vf"><span id="vcred"></span><button class="shr" id="dsh" type="button">Compartir</button><a id="da" href="#" target="_blank" rel="noopener">Abrir en su web ↗</a></div>
 </dialog>
@@ -1233,7 +1239,9 @@ function icon(k){
   fog:'<path d="M7 14h10a4 4 0 0 0 .6-8A5.5 5.5 0 0 0 7 7a3.5 3.5 0 0 0 0 7z"/><path d="M4 18h16M7 21.5h10"/>',
   rain:'<path d="M7 15h10a4 4 0 0 0 .6-8A5.5 5.5 0 0 0 7 8a3.5 3.5 0 0 0 0 7z"/><path stroke="currentColor" d="M8.5 18l-1 3M12.5 18l-1 3M16.5 18l-1 3"/>',
   snow:'<path d="M7 15h10a4 4 0 0 0 .6-8A5.5 5.5 0 0 0 7 8a3.5 3.5 0 0 0 0 7z"/><path d="M8 19.5h.01M12 21h.01M16 19.5h.01" stroke-width="2.6"/>',
-  storm:'<path d="M7 15h10a4 4 0 0 0 .6-8A5.5 5.5 0 0 0 7 8a3.5 3.5 0 0 0 0 7z"/><path stroke="currentColor" d="M13 14l-2.5 4h3l-2 4"/>'};
+  storm:'<path d="M7 15h10a4 4 0 0 0 .6-8A5.5 5.5 0 0 0 7 8a3.5 3.5 0 0 0 0 7z"/><path stroke="currentColor" d="M13 14l-2.5 4h3l-2 4"/>',
+  moon:'<path fill="currentColor" d="M19.5 14.8A7.8 7.8 0 0 1 9.2 4.5a7.8 7.8 0 1 0 10.3 10.3z"/>',
+  mcloud:'<path fill="currentColor" d="M14.5 8.6A4.6 4.6 0 0 1 9 3.1a4.6 4.6 0 0 0 5.5 5.5z"/><path d="M9 20h8.5a3.6 3.6 0 0 0 .5-7.2A4.8 4.8 0 0 0 9 14a3 3 0 0 0 0 6z" fill="#ffffff"/>'};
  return`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${m[k]||cl}</svg>`;
 }
 /* Horas que cuentan para ir a la playa: hoy, desde ahora (o las 9:00) hasta las 20:00.
@@ -1356,7 +1364,7 @@ function setHero(hc){
 }
 // sin datos del tiempo, la portada enseña igualmente la cámara en directo más cercana
 function heroNearest(){const l=all().filter(c=>geo(c)&&hasLive(c)).sort((a,b)=>dist(a)-dist(b)),hc=l.find(snapOf)||l[0];if(hc)setHero(hc)}
-function verdict(){
+function verdict(){if(dlg.open)vwx();
  const vt=$("vt"),vs=$("vs"),vk=$("vk"),cmp=$("cmp"),hg=$("hgo");
  vk.textContent=`Desde ${origin[0]} · ${radius<9000?"a "+radius+" km":"toda la costa"}`;
  if(!Object.keys(WX).length){cmp.innerHTML="";return}
@@ -1552,11 +1560,19 @@ function show(i){
   stage.innerHTML=`<div class="msg" style="${a?`--a:url('${esc(a)}')`:""}"><div><p style="margin:0 0 8px">Esta cámara solo se puede ver en la web de su dueño.</p><a href="${esc(safeUrl(x[3]))}" target="_blank" rel="noopener">Abrir ${esc(x[1])} ↗</a></div></div>`;
  }
 }
+// el tiempo de las próximas 5 horas, debajo de la cámara (de noche, luna en vez de sol)
+function next5(c,w){const H=w?.hh;if(!H)return"";const k=madNow().slice(0,13),i0=H.ti.indexOf(k);if(i0<0)return"";
+ const L=[];for(let i=i0;i<Math.min(i0+5,H.ti.length);i++){const hh=+H.ti[i].slice(11,13),[txt,ic0]=WMO(H.wc[i]),
+  night=sunAlt(c.lat,c.lon,Date.now()+(i-i0)*36e5)<-1,ic=night&&ic0==="sun"?"moon":night&&ic0==="part"?"mcloud":ic0,pp=H.pp[i]??0;
+  L.push(`<li><span class="h">${i===i0?"Ahora":String(hh).padStart(2,"0")+":00"}</span>${icon(ic)}<span class="vh">${txt},</span><b>${Math.round(H.tp[i])}°</b><span class="pp${pp>=20?" on":""}"><span class="vh">lluvia </span>${pp} %</span><span class="w"><span class="vh">viento </span>${Math.round(H.ws[i])} km/h</span></li>`)}
+ return`<h3>Próximas 5 horas <small>· temperatura, lluvia y viento</small></h3><ol>${L.join("")}</ol>`}
+// línea del tiempo y próximas horas del visor; se repite cuando llega o se renueva la previsión
+function vwx(){if(!cur)return;const w=WX[cur.id];$("dw").textContent=cur.t+(w?` · ${Math.round(w.t)}° · ${wxLine(w)}`:"");$("vhr").innerHTML=next5(cur,w)}
 function openViewer(id,i,push=true){
  const c=byId(id);if(!c)return;cur=c;
  const w=WX[cur.id];
  $("dt").textContent=cur.n;
- $("dw").textContent=cur.t+(w?` · ${Math.round(w.t)}° · ${wxLine(w)}`:"");
+ vwx();
  tabs.innerHTML=cur.s.map((x,j)=>`<button type="button" data-i="${j}">${isVid(x[0])?"● ":""}${esc(x[1])}${x[0]==="link"?" ↗":""}</button>`).join("");
  tabs.hidden=cur.s.length<2;
  // debajo de la cámara: «Ir» (abre las apps de mapas), «Aparcamientos» y «Surf»
