@@ -983,6 +983,42 @@ dialog::backdrop{background:#002d55a6}
 .cmp .row b{color:var(--navy)}.cmp .row .best{color:var(--mute)}
 .cmp .lnk{color:var(--navy);text-decoration-color:#002d5566}.cmp .lnk:hover{text-decoration-color:var(--navy)}
 @media(max-width:820px){.hero{padding-top:120px}.hin{padding-bottom:24px}}
+/* ===== referencias de vídeo: un protagonista, palabra gigante detrás, color de fondo por comunidad ===== */
+.hero{min-height:0;display:block;padding:clamp(32px,5vw,80px) 0 clamp(40px,5vw,88px);background:var(--navy)}
+.hero::after{display:none}
+.hin{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:40px clamp(32px,5vw,88px);padding:0 max(16px,3vw)}
+.htx .cmp{margin-top:32px}
+.hfig{position:relative;margin:0}
+.hfig>img{position:relative;z-index:1;display:block;width:84%;margin:0 auto;aspect-ratio:4/3;object-fit:cover;border-radius:16px;box-shadow:0 34px 70px #00102599;background:#0b3a66;opacity:1}
+.hword,.tword{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:Newsreader,Georgia,serif;font-weight:500;line-height:.8;white-space:nowrap;pointer-events:none;letter-spacing:-.03em;z-index:0}
+.hword{font-size:clamp(6rem,17vw,17rem);color:#ffffff1c}
+.hfig .hcap{left:calc(8% + 16px)}
+.hfig .hcap{top:auto;right:auto;bottom:14px;z-index:2;background:#002d55b3;padding:4px 10px;border-radius:99px;text-shadow:none;color:#fff}
+.tour{--tbg:#dcecf2;background:var(--tbg);transition:background-color .5s ease;color:var(--navy)}
+.tw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0 clamp(32px,5vw,88px);max-width:1440px;margin:0 auto;padding:0 max(16px,3vw)}
+.tintro{margin:0;padding-top:clamp(56px,8vw,120px);font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.tstep{min-height:88vh;display:flex;flex-direction:column;justify-content:center;padding:48px 0}
+.tstep .tk{margin:0 0 14px;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+.tstep h2{margin:0;font-family:Newsreader,Georgia,serif;font-weight:500;font-size:clamp(2.75rem,7vw,6.5rem);line-height:.98;letter-spacing:-.02em}
+.tstep .tsum{margin:20px 0 0;font-size:18px;line-height:1.55;max-width:34ch}
+.tstep .tnum{display:flex;gap:28px;margin:24px 0 28px;padding:0;list-style:none}
+.tstep .tnum b{display:block;font-family:Newsreader,Georgia,serif;font-weight:500;font-size:40px;line-height:1}
+.tstep .tnum span{font-size:13px}
+.tstep .tgo{align-self:flex-start;border:0;border-radius:99px;background:var(--navy);color:#fff;font:inherit;font-weight:600;padding:13px 22px;min-height:48px;cursor:pointer;transition:transform .15s ease}
+.tstep .tgo:hover{transform:translateY(-1px)}
+.tstick{position:sticky;top:calc(var(--th,65px) + 6vh);height:calc(88vh - var(--th,65px));display:grid;place-items:center;margin-top:clamp(56px,8vw,120px)}
+.tword{font-size:clamp(5rem,14vw,15rem);color:#002d5517;transition:opacity .3s ease}
+.tfig{position:relative;z-index:1;margin:0;width:100%;justify-self:stretch}
+.tfig img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;box-shadow:0 30px 60px #002d5533;background:#ffffff80;transition:opacity .35s ease,transform .5s ease}
+.tfig img.out{opacity:0;transform:scale(.97)}
+.tfig figcaption{position:absolute;left:16px;bottom:14px;background:#fffffff0;color:var(--navy);font-size:13px;font-weight:600;padding:5px 12px;border-radius:99px}
+.tfig figcaption:empty{display:none}
+@media(max-width:820px){
+ .hero{padding:20px 0 40px}.hin{grid-template-columns:minmax(0,1fr);gap:24px}.hfig{order:-1}.hfig>img{width:100%}.hfig .hcap{left:16px}.hword{font-size:32vw}
+ .tw{grid-template-columns:minmax(0,1fr)}.tstick{grid-row:1;top:0;height:auto;margin:0;padding:16px 0 8px;background:var(--tbg);transition:background-color .5s ease;z-index:2}
+ .tfig img{aspect-ratio:16/10}.tword{font-size:30vw}
+ .tintro{padding-top:8px}.tstep{min-height:70vh;padding:32px 0}.tstep .tsum{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.tour,.tstick,.tfig img,.tword,.tstep .tgo{transition:none}}
 /* filtros: fijos arriba al bajar por la lista, en píldoras */
 .col{padding-top:0}
 .flt{position:sticky;top:var(--th,65px);z-index:500;background:#fff;margin:0 calc(-1*max(16px,3vw)) 4px;padding:14px max(16px,3vw) 12px;border-bottom:1px solid var(--line)}
@@ -1036,10 +1072,17 @@ details{border-radius:var(--r)}
 </header>
 
 <main id="main">
-<section class="hero" id="hero"><img id="himg" alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" referrerpolicy="no-referrer" fetchpriority="high"><p class="hcap" id="hcap" aria-hidden="true"></p>
+<section class="hero" id="hero">
  <div class="hin">
-  <div><p id="vk">Webcams y tiempo de las playas del norte</p><h1 id="vt">Cargando el tiempo…</h1><p id="vs"></p><button class="cta" id="hgo" type="button" hidden><b></b>Ver la cámara</button></div>
-  <div class="cmp" id="cmp"></div>
+  <div class="htx"><p id="vk">Webcams y tiempo de las playas del norte</p><h1 id="vt">Cargando el tiempo…</h1><p id="vs"></p><button class="cta" id="hgo" type="button" hidden><b></b>Ver la cámara</button>
+   <div class="cmp" id="cmp"></div></div>
+  <figure class="hfig"><span class="hword" id="hword" aria-hidden="true"></span><img id="himg" alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" referrerpolicy="no-referrer" fetchpriority="high"><p class="hcap" id="hcap" aria-hidden="true"></p></figure>
+ </div>
+</section>
+<section class="tour" id="tour" aria-labelledby="tourh">
+ <div class="tw">
+  <div class="tsteps"><p class="tintro" id="tourh">La costa hoy, de oeste a este</p><div id="tsteps"></div></div>
+  <div class="tstick" aria-hidden="true"><span class="tword" id="tword"></span><figure class="tfig"><img id="timg" alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" referrerpolicy="no-referrer" loading="lazy"><figcaption id="tcap"></figcaption></figure></div>
  </div>
 </section>
 
@@ -1431,7 +1474,33 @@ function setHero(hc){
  hg.hidden=!hasLive(hc);hg.dataset.open=hc.id;hg.lastChild.textContent=`Ver ${hc.n} en directo`;
 }
 // sin datos del tiempo, la portada enseña igualmente la cámara en directo más cercana
-function heroNearest(){const l=all().filter(c=>geo(c)&&hasLive(c)).sort((a,b)=>dist(a)-dist(b)),hc=l.find(snapOf)||l[0];if(hc)setHero(hc)}
+function heroNearest(){const l=all().filter(c=>geo(c)&&hasLive(c)).sort((a,b)=>dist(a)-dist(b)),hc=l.find(snapOf)||l[0];if(hc){setHero(hc);$("hword").textContent=RN[hc.r]}}
+/* recorrido por la costa: al bajar, el fondo cambia de color y la cámara pasa a la mejor de cada comunidad */
+const TBG={gal:"#dcecf2",ast:"#e1eedf",can:"#efe8dc",eus:"#f2e2dd"},TK={gal:"Oeste",ast:"",can:"",eus:"Este"};
+let tourPick={},tourOn="gal";
+function tourPic(r){const l=all().filter(c=>c.r===r&&geo(c)),sc=c=>scoreOf(WX[c.id])??-1;
+ l.sort((a,b)=>sc(b)-sc(a));const top=l[0];if(!top)return null;
+ const live=l.filter(c=>hasLive(c)&&snapOf(c)),c=lit(top)?live.find(x=>sc(x)>=sc(top)-12)||live[0]||top:top,snap=lit(c)?snapOf(c):"";
+ return{c,src:snap?bust(snap):heroAer(c),cap:snap?`En directo · ${c.n}`:`${c.n} · foto aérea`,top}}
+function tour(){const box=$("tsteps");if(!box)return;const keys=Object.keys(RN);
+ if(!box.children.length)box.innerHTML=keys.map((r,i)=>`<article class="tstep" data-r="${r}"><p class="tk">0${i+1}${TK[r]?" · "+TK[r]:""}</p><h2>${esc(RN[r])}</h2><p class="tsum"></p><ul class="tnum"></ul><button class="tgo" type="button" data-reg="${r}">Ver las playas de ${esc(RN[r])}</button></article>`).join("");
+ for(const r of keys){const el=box.querySelector(`[data-r="${r}"]`),l=all().filter(c=>c.r===r),wx=l.filter(c=>scoreOf(WX[c.id])!=null);
+  const live=l.filter(hasLive).length,p=tourPic(r);tourPick[r]=p;
+  if(!wx.length){el.querySelector(".tsum").textContent=`${l.length} playas con cámara.`;el.querySelector(".tnum").innerHTML=`<li><b>${live}</b><span>en directo</span></li>`;continue}
+  const avg=Math.round(wx.reduce((s,c)=>s+scoreOf(WX[c.id]),0)/wx.length),t=p.top,b=WX[t.id],d=geo(t)?Math.round(dist(t)):null;
+  const nota=avg>=70?"Buen día en casi toda la costa":avg>=45?"Día regular, mejor elegir playa":"Día flojo para ir a la playa";
+  el.querySelector(".tsum").textContent=`${nota}. La mejor es ${t.n}: ${Math.round(b.t)}°, ${WMO(b.wc)[0].toLowerCase()}${d!=null?`, a ${d} km de ${origin[0]}`:""}.`;
+  el.querySelector(".tnum").innerHTML=`<li><b>${avg}</b><span>de 100</span></li><li><b>${Math.round(b.t)}°</b><span>en ${esc(t.n)}</span></li><li><b>${live}</b><span>en directo</span></li>`}
+ tourShow(tourOn,true)}
+function tourShow(r,force){if(r===tourOn&&!force)return;tourOn=r;const T=$("tour"),p=tourPick[r],im=$("timg");
+ T.style.setProperty("--tbg",TBG[r]);$("tword").textContent=RN[r];if(!p)return;
+ if(im.dataset.src===p.src)return;im.dataset.src=p.src;im.classList.add("out");
+ const go=()=>{im.onerror=()=>{im.onerror=null;im.src=heroAer(p.c)};im.src=p.src;$("tcap").textContent=p.cap;im.onload=()=>im.classList.remove("out")};
+ matchMedia("(prefers-reduced-motion:reduce)").matches?go():setTimeout(go,180)}
+tour();
+if("IntersectionObserver"in window){const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)tourShow(e.target.dataset.r)},{rootMargin:"-45% 0px -45% 0px"});
+ for(const s of document.querySelectorAll(".tstep"))io.observe(s)}
+$("tsteps").addEventListener("click",e=>{const b=e.target.closest("[data-reg]");if(!b)return;reg=b.dataset.reg;store.set("wn-reg",reg);render();$("ctl").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});track("recorrido",reg)});
 function verdict(){if(dlg.open)vwx();
  const vt=$("vt"),vs=$("vs"),vk=$("vk"),cmp=$("cmp"),hg=$("hgo");
  vk.textContent=`Desde ${origin[0]} · ${radius<9000?"a "+radius+" km":"toda la costa"}`;
@@ -1453,7 +1522,7 @@ function verdict(){if(dlg.open)vwx();
  vs.textContent=when==="mañana"
   ?`Hoy ya es tarde para ir a la playa. Mañana la mejor será ${top.n}, a ${d} km: hasta ${Math.round(tmaxOf(bw))}°, ${skyOf(bw).toLowerCase()} y viento de unos ${Math.round(dayWin(bw).hrs.reduce((s,x)=>s+x.ws,0)/dayWin(bw).hrs.length)} km/h${bh?"; "+bh:""}.`
   :`La mejor ahora es ${top.n}, a ${d} km: ${Math.round(bw.t)}°, ${WMO(bw.wc)[0].toLowerCase()} y viento de ${Math.round(bw.ws)} km/h${bh?"; "+bh:""}.`;
- setHero(hc);
+ setHero(hc);$("hword").textContent=RN[w.r];tour();
  cmp.innerHTML=`<h2>Valoración de 0 a 100${when==="mañana"?" para mañana":""} · datos de las ${esc(hora)}</h2>`+rows.map((x,i)=>{const b=WX[x.best.id];
   return`<div class="row${i===0&&two&&!close?" win":""}"><span class="rn">${esc(RN[x.r])}</span><span class="bar"><i style="width:${Math.max(3,x.avg)}%"></i></span><b>${x.avg}</b>
   <span class="best">${x.l.length} ${x.l.length===1?"playa":"playas"} · mejor <button class="lnk" data-go="${esc(x.best.id)}">${esc(x.best.n)}</button>, ${when==="mañana"?"hasta "+Math.round(tmaxOf(b)):Math.round(b.t)}°</span></div>`}).join("");
