@@ -1095,23 +1095,8 @@ dialog::backdrop{background:#002d55a6}
  #list .grid:not(:first-of-type)>.cam .tag,#list .grid>.cam:not(:first-child) .tag{left:6px;right:6px;top:auto;bottom:6px;padding:2px 8px;font-size:11px;line-height:1.3;gap:5px;justify-content:center;text-align:center}
  .nm button,.nm a{background:none;border:0;padding:0;text-align:left;font:500 22px/1.15 Newsreader,Georgia,serif;color:var(--navy);text-decoration:none;cursor:pointer}.nm small{font-size:13px;color:#34485c}
 }
-/* cartel, pasaporte y equipo */
-.cop.cp{grid-template-columns:200px minmax(0,1fr) auto 104px}
-.copo{border:0;padding:0;background:none;cursor:pointer;display:grid;gap:4px;justify-items:center;color:var(--navy);font-weight:600;font-size:14px;transition:transform .2s}.copo canvas{width:100%;height:auto;display:block;border-radius:4px;box-shadow:0 3px 12px #002d5540;transform:rotate(2deg);transition:transform .2s}.copo:hover canvas{transform:rotate(0) scale(1.040)}.copo span{text-decoration:underline;text-underline-offset:3px}
-.copa{margin-top:14px;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px 0 14px;border:1px solid #add2ff80;border-radius:999px;background:none;color:#fff;font-size:15px;cursor:pointer}.copa:hover{background:#ffffff14}.copa svg{width:24px;height:24px;fill:none;stroke:#add2ff;stroke-width:1.700;stroke-linecap:round}
-#cartel{width:min(860px,96vw)}#cartel .dh,#pasa .dh{background:#add2ff;align-items:center}#cartel h2,#pasa h2{font:500 28px/1.1 Newsreader,Georgia,serif;color:var(--navy)}
-.cab{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:26px;padding:22px;align-items:center;background:#eaf3ff}.cab canvas{display:block;width:auto;max-width:100%;height:auto;max-height:calc(94vh - 130px);margin:0 auto;box-shadow:0 10px 34px #002d5540}
-.cac{display:grid;gap:12px}.cac p{margin:0;color:#34485c;font-size:15px}.luz{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cac button{min-height:46px;border-radius:999px;border:1px solid var(--navy);background:#fff;color:var(--navy);font-weight:600;font-size:15px;cursor:pointer;padding:0 14px}.cac button[aria-pressed=true]{background:#add2ff}.cac #cas{background:var(--navy);color:#fff}.cac button:disabled{opacity:.5}
-#pasa{width:min(760px,96vw)}#pab{padding:20px 22px 24px}.pah{display:flex;gap:20px;align-items:center}#pab .pan{margin:0;flex:none;color:var(--navy);font-weight:600;white-space:nowrap}.pan b{font:500 68px/1 Newsreader,Georgia,serif}#pab h3{font:500 25px/1.15 Newsreader,Georgia,serif;color:var(--navy);margin:0}#pab p{color:#34485c;margin:4px 0}
-.pareg{display:grid;grid-template-columns:1fr 1fr;gap:6px 26px;margin:16px 0 8px;font-size:14px;color:var(--navy)}.pareg div{display:grid;grid-template-columns:74px 1fr 40px;gap:8px;align-items:center}.pareg i{height:8px;border-radius:9px;background:#dbe9fa;overflow:hidden}.pareg u{display:block;height:100%;background:var(--navy);border-radius:9px}.pareg span:last-child{text-align:right}
-.stps{list-style:none;padding:14px;margin:14px 0 24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;background:#eaf3ff;border-radius:14px}.stp{border:0;background:none;padding:0;width:100%;cursor:pointer;transform:rotate(var(--a));mix-blend-mode:multiply;opacity:.9}.stp svg{display:block;width:100%;max-width:136px;margin:auto;font-family:'Hanken Grotesk',sans-serif}.stp.new{animation:sello .38s cubic-bezier(.2,1.400,.4,1)}@keyframes sello{from{transform:rotate(var(--a)) scale(1.900);opacity:0}}
-.pchips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.pchip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--navy);background:#fff;color:var(--navy);font-weight:600;font-size:15px;cursor:pointer}.pchip:hover{background:#add2ff}#pab .pafoot{font-size:13px;margin-top:16px}#pas{margin-right:4px;border-color:var(--navy)}
+/* qué llevar */
 .kit{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.kit li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:14px;align-items:center;background:#eaf3ff;border:2px solid #add2ff;border-radius:14px;padding:12px 14px}.kit svg{height:78px;width:46px}.kit div{display:grid;gap:2px}.kit small{color:#34485c;font-size:13px}.kit b{color:var(--navy);font-size:17px;line-height:1.2}.kit span{font-size:14px;line-height:1.35;color:#34485c}
-.btn[data-been][aria-pressed=true]{background:#add2ff}
-@media(prefers-reduced-motion:reduce){.stp.new{animation:none}}
-@media(max-width:999px){.cop.cp{grid-template-columns:150px minmax(0,1fr) auto 92px}}
-@media(max-width:699px){.cop.cp{grid-template-columns:104px minmax(0,1fr)}.cop.cp .cobt{grid-column:2;grid-template-columns:1fr;align-content:center}.cop.cp .cobt>*{grid-column:1!important}.cop.cp .copo{grid-column:1;grid-row:2}.copa{width:100%;justify-content:center}
- .cab{grid-template-columns:1fr;padding:16px;gap:16px}.cab canvas{max-height:58vh}.luz{grid-template-columns:repeat(4,1fr);gap:6px}.cac .luz button{padding:0;font-size:14px}.cac p{display:none}.pareg{grid-template-columns:1fr}.stps{grid-template-columns:repeat(3,1fr);padding:10px}.pan b{font-size:56px}}
 /* ventanas y botones, con las mismas esquinas */
 dialog{border-radius:14px}
 .btn,.vgo .vb,.go-b .btn,.navo,.parks a,.parks button.pkgo,form button,#vtabs button,#vstage .msg a{border-radius:999px}
@@ -1147,11 +1132,9 @@ details{border-radius:var(--r)}
    <div class="mdt" role="group" aria-label="Qué nota se enseña"><button type="button" data-mode="playa" aria-pressed="true">Playa</button><button type="button" data-mode="surf" aria-pressed="false">Surf</button></div></div>
   <div class="cobx" id="cobx"><canvas id="cocv" aria-hidden="true"></canvas><input id="cor" type="range" min="0" max="1" value="0" step="1" aria-label="Playa de la costa, de oeste a este"></div>
   <p class="cole">Cuanto más alta la ola, mejor <span id="cocol">nota de playa</span>. Raya de abajo: playas dentro de tus kilómetros.</p>
-  <div class="cop cp"><figure><img id="coi" alt="" referrerpolicy="no-referrer"><figcaption id="coc"></figcaption></figure>
+  <div class="cop"><figure><img id="coi" alt="" referrerpolicy="no-referrer"><figcaption id="coc"></figcaption></figure>
    <div class="cotx"><h3 id="con"></h3><p id="cot"></p><div class="nts" id="cov"></div><p id="cow"></p></div>
-   <div class="cobt"><button type="button" id="coo">Ver la cámara</button><a id="cof" href="#" data-surf="">Ver la ficha</a><button type="button" id="col">Verla en la lista</button></div>
-   <button type="button" class="copo" id="copo" data-cartel=""><canvas id="copc" width="312" height="468" aria-hidden="true"></canvas><span>Su cartel</span></button></div>
-  <button type="button" class="copa" id="copa"></button>
+   <div class="cobt"><button type="button" id="coo">Ver la cámara</button><a id="cof" href="#" data-surf="">Ver la ficha</a><button type="button" id="col">Verla en la lista</button></div></div>
  </div>
 </section>
 <div class="app">
@@ -1197,17 +1180,6 @@ details{border-radius:var(--r)}
 
 <button id="ml" type="button" hidden>Ver el mapa</button>
 
-<dialog id="cartel" aria-labelledby="cat">
- <div class="dh"><h2 id="cat"></h2><button class="x" id="cax" type="button" aria-label="Cerrar" title="Cerrar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
- <div class="cab"><canvas id="cacv" width="1080" height="1620" role="img"></canvas>
-  <div class="cac"><p>Cada playa tiene su cartel. La ola crece con el oleaje del día. Es una ilustración, no un mapa de la playa.</p>
-   <div class="luz" role="group" aria-label="Luz del cartel"><button type="button" data-luz="alba">Amanecer</button><button type="button" data-luz="dia">Día</button><button type="button" data-luz="tarde">Atardecer</button><button type="button" data-luz="noche">Noche</button></div>
-   <button type="button" id="cap" aria-pressed="false">Poner la nota del día</button><button type="button" id="cas">Compartir</button><button type="button" id="cad">Descargar</button></div></div>
-</dialog>
-<dialog id="pasa" aria-labelledby="pat">
- <div class="dh"><h2 id="pat">Pasaporte de playas</h2><button class="btn" id="pas" type="button">Compartir</button><button class="x" id="pax" type="button" aria-label="Cerrar" title="Cerrar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
- <div id="pab"></div>
-</dialog>
 <dialog id="legal" aria-labelledby="lt">
  <div class="dh"><h2 id="lt">Aviso legal y privacidad</h2><button class="x" id="lc" type="button" aria-label="Cerrar" title="Cerrar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
  <div class="lb" tabindex="0">
@@ -1219,7 +1191,7 @@ details{border-radius:var(--r)}
   <section id="leg-priv"><h3>Privacidad</h3>
    <p>Esta web no pide registro, no tiene formularios que envíen datos a sus servidores y no recoge datos personales.</p>
    <p>Si pulsas «Mi ubicación», el navegador te pide permiso y tu posición se usa solo dentro de tu dispositivo para calcular distancias; no se envía a ningún servidor ni se guarda fuera de tu navegador.</p>
-   <p>Tus preferencias (punto de salida, distancia, favoritas, playas en las que has estado y cámaras añadidas por ti) se guardan en el almacenamiento local de tu navegador. Puedes borrarlas cuando quieras desde los ajustes del navegador.</p>
+   <p>Tus preferencias (punto de salida, distancia, favoritas y cámaras añadidas por ti) se guardan en el almacenamiento local de tu navegador. Puedes borrarlas cuando quieras desde los ajustes del navegador.</p>
    <p>Para mostrar el contenido, tu navegador se conecta directamente a terceros, que reciben tu dirección IP como en cualquier visita web: Open-Meteo (tiempo, olas y el pueblo o ciudad que escribes en «Salgo desde»), el Instituto Geográfico Nacional (mapa y fotos aéreas), OpenStreetMap a través de los servidores públicos de Overpass (aparcamientos, al abrir la pestaña de una playa) y los titulares de cada cámara al cargar su imagen o vídeo. Los botones «Ir con Mapas», «Ir con Google Maps» e «Ir con Waze» solo abren esas aplicaciones si los pulsas, y «Compartir» usa el menú de compartir de tu propio móvil.</p>
    <p id="leg-stats" hidden>Para saber cuántas personas usan la web y qué playas se miran más, se cuentan las visitas de forma anónima con GoatCounter: sin cookies, sin guardar tu dirección IP y sin datos personales.</p>
   </section>
@@ -1609,14 +1581,11 @@ function coastSel(id){
  $("cov").innerHTML=`<span class="nt" style="--c:${lvlCol[l]}"><i></i>Playa <b>${n10(scoreOf(w)??0)}</b>/10</span>${s?surfNt(s.rate):""}`;
  $("cow").textContent=`${dayWin(w).when==="mañana"?"Mañana":"Hoy"}, hasta ${Math.round(tmaxOf(w))}° y olas de hasta ${n1(waveOf(c))} m en mar abierto`;
  const r=$("cor");if(i>=0)r.value=i;r.setAttribute("aria-valuetext",`${c.n}, ${n10(scoreOf(w)??0)} sobre 10${s?`, surf ${s.rate} sobre 10`:""}`);
- $("copo").dataset.cartel=id;$("copo").setAttribute("aria-label",`Ver el cartel de ${c.n}`);
  const o=$("coo");o.dataset.open=id;o.hidden=!hasLive(c);const f=$("cof");f.dataset.surf=id;f.href="#playa/"+id;
  if(chg){clearTimeout(CO.t);CO.t=setTimeout(()=>{const im=$("coi"),a=aerial(c),sn=lit(c)?snapOf(c):"",cap=$("coc");
   const air=()=>{im.onerror=null;im.onload=null;im.src=a;cap.textContent="Foto aérea"};im.alt="";
   if(sn){cap.textContent="En directo";im.onerror=air;im.onload=()=>{if(deadImg(im))air()};im.src=bust(sn)}else air()},CO.im?220:0);CO.im=true}
- if(chg)coastPoster(c);
  coastDraw()}
-let cpR=0;function coastPoster(c){cancelAnimationFrame(cpR);cpR=requestAnimationFrame(()=>{fontsOk.then(()=>{if(CO.cur===c.id)poster($("copc"),c,312,luzOf(c),false)})})}
 function coastDraw(){if(!CO.raf)CO.raf=requestAnimationFrame(coastPaint)}
 function coastPaint(t){
  CO.raf=0;const cv=$("cocv"),W=cv.clientWidth,H=cv.clientHeight,n=CO.L.length;if(!W||n<2)return;
@@ -1936,7 +1905,7 @@ function go(id){
 function all3(fit){drawMap(fit);verdict();render()}
 
 /* ventanas e historial: el botón «atrás» del móvil cierra la ventana abierta en vez de salir de la web */
-const MODAL_RE=/^#(playa|camara|legal|cartel|pasaporte)(\/|$)/;
+const MODAL_RE=/^#(playa|camara|legal)(\/|$)/;
 // el «atrás» del navegador tarda un poco: si mientras tanto se abre otra ficha, su dirección se pone al terminar
 let navPend=0,navNext="";
 function navDone(){clearTimeout(navPend);navPend=0;if(navNext){const h=navNext;navNext="";history.pushState({cn:1},"",h)}}
@@ -2138,7 +2107,7 @@ function loadS(c){
  return plL}
 function renderSurf(){
  const c=plC,S=plS,x=S.H[plI],live=hasLive(c);
- const cams=(live?`<button class="btn" type="button" data-open="${esc(c.id)}">Ver la cámara</button>`:(safeUrl(c.s[0]?.[3])?`<a class="btn" href="${esc(c.s[0][3])}" target="_blank" rel="noopener">Cámara en su web ↗</a>`:""))+`<button class="btn" type="button" data-share>Compartir</button><button class="btn" type="button" data-cartel="${esc(c.id)}">Su cartel</button>${c.mine?"":`<button class="btn" type="button" data-been="${esc(c.id)}" aria-pressed="${!!been[c.id]}">${been[c.id]?"✓ He estado aquí":"He estado aquí"}</button>`}`;
+ const cams=(live?`<button class="btn" type="button" data-open="${esc(c.id)}">Ver la cámara</button>`:(safeUrl(c.s[0]?.[3])?`<a class="btn" href="${esc(c.s[0][3])}" target="_blank" rel="noopener">Cámara en su web ↗</a>`:""))+`<button class="btn" type="button" data-share>Compartir</button>`;
  const byDay={};S.H.forEach((h,i)=>{if(i<nowIdx(S)||h.h%3)return;(byDay[h.day]??=[]).push([h,i])});
  const tidesDay={};S.tides.forEach(t=>{const h=S.H[t.i];(tidesDay[h.day]??=[]).push(`${t.hi?"Pleamar":"Bajamar"} ${h.t.slice(11,16)}`)});
  $("pls1").innerHTML=`
@@ -2481,7 +2450,7 @@ pl.addEventListener("click",e=>{
  if(e.target.closest("[data-retry]")&&plC){loadS(plC);return}
  const tb=e.target.closest(".pltabs [role=tab]");if(tb&&plC){if(tb.dataset.sec!==plSec)showSec(tb.dataset.sec);return}
 });
-/* ---------- dibujos: surfista, cartel de cada playa, equipo y pasaporte ---------- */
+/* ---------- dibujos: surfista, sombrilla y equipo ---------- */
 // persona sobre la tabla; el punto (x,y) es donde la tabla toca el agua
 function surfer(g,x,y,s,rot,o){
  const {suit="#002d55",skin="#e8a87c",board="#fff",line="#e4572e",flip=1,t=0}=o||{};
@@ -2498,129 +2467,6 @@ function parasol(g,x,y,s,rot,a="#fff",b="#e4572e"){
  g.save();g.translate(x,y);g.rotate(rot);g.scale(s,s);g.strokeStyle="#fff";g.lineWidth=6;g.lineCap="round";g.beginPath();g.moveTo(0,0);g.lineTo(0,-128);g.stroke();
  for(let i=0;i<6;i++){g.fillStyle=i%2?a:b;g.beginPath();g.moveTo(0,-148);g.quadraticCurveTo(-88+i*30,-142,-90+i*30,-82);g.quadraticCurveTo(-75+i*30,-94,-60+i*30,-82);g.quadraticCurveTo(-58+i*30,-142,0,-148);g.fill()}
  g.restore()}
-const LUZ={
- dia:{n:"Día",sky:["#4c9fe6","#74b8f0","#9bcdf6","#c3e2fb","#e4f3ff"],sun:"#ffd34f",h:["#8fb8c4","#5e9490"],grass:"#5f9f4b",rock:"#7d6552",sea:["#0a4a80","#1f78ba","#79c0ec"],sand:"#f2d99c",acc:"#e4572e"},
- tarde:{n:"Atardecer",sky:["#2f3177","#74407f","#c2547a","#f07f59","#ffbe63"],sun:"#ffe9a3",h:["#7b4a7d","#4a3467"],grass:"#36545a",rock:"#3b2b48",sea:["#14265c","#374f94","#f09a7e"],sand:"#e0a274",acc:"#ffd15c"},
- alba:{n:"Amanecer",sky:["#6fabd3","#a5cadf","#dcd9dc","#f9cdb9","#ffb59b"],sun:"#ff7657",h:["#93acc2","#5f829d"],grass:"#6f9f79",rock:"#786a74",sea:["#1a5a7d","#3d91ad","#a8d9dd"],sand:"#f5dfc3",acc:"#e5484d"},
- noche:{n:"Noche",sky:["#03112a","#072048","#0d3164","#184a83","#2866a5"],sun:"#f6f1d3",h:["#143766","#0b274e"],grass:"#15424b",rock:"#0a1d38",sea:["#041838","#0d3a6e","#5b9bd8"],sand:"#4a6b92",acc:"#ffd15c"}};
-const seedOf=id=>{let h=2166136261;for(const x of id){h^=x.charCodeAt(0);h=Math.imul(h,16777619)}return()=>{h^=h<<13;h^=h>>>17;h^=h<<5;return(h>>>0)/4294967296}};
-const luzOf=c=>["dia","tarde","alba"][Math.floor(seedOf(c.id+"luz")()*3)];
-const TIPICO={gal:["faro","horreo","faro"],ast:["horreo","vaca","furgo"],can:["vaca","faro","furgo"],eus:["caserio","faro","furgo"]};
-function tipico(g,k,p,night){
- const R=(c,x,y,w,h)=>{g.fillStyle=c;g.fillRect(x,y,w,h)},T=(c,...q)=>{g.fillStyle=c;g.beginPath();q.forEach((a,i)=>i?g.lineTo(...a):g.moveTo(...a));g.closePath();g.fill()},O=(c,x,y,r)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()},luz=night?"#ffd76a":"#24405e";
- if(k==="faro"){if(night){g.save();g.globalAlpha=.28;T("#fff3b0",[0,-196],[-520,-300],[-520,-120]);T("#fff3b0",[0,-196],[420,-260],[420,-150]);g.restore()}
-  T("#fff",[-26,0],[-17,-170],[17,-170],[26,0]);T(p.acc,[-23.5,-46],[-20.900,-96],[20.900,-96],[23.5,-46]);R("#24405e",-24,-178,48,9);R(night?"#ffe48a":"#cfe6f7",-13,-206,26,28);T(p.acc,[-19,-206],[0,-230],[19,-206]);R("#24405e",-7,-30,14,30);R("#fff",26,-40,56,40);T(p.acc,[20,-40],[54,-66],[88,-40])}
- if(k==="horreo"){for(const x of[-62,-22,18,56]){T("#d8cfc0",[x-5,0],[x-3,-40],[x+7,-40],[x+9,0]);R("#b9ae9c",x-9,-46,22,7)}R("#8a5a34",-76,-104,150,58);g.strokeStyle="#6b4224";g.lineWidth=3;for(let x=-64;x<74;x+=13){g.beginPath();g.moveTo(x,-103);g.lineTo(x,-47);g.stroke()}R("#5d381d",-84,-60,166,6);T("#c0512f",[-96,-102],[-44,-152],[42,-152],[94,-102]);R(luz,-10,-92,20,34)}
- if(k==="caserio"){R("#fff",-80,-84,160,84);T("#b8452b",[-100,-80],[0,-146],[100,-80]);g.strokeStyle="#a23b26";g.lineWidth=6;for(const x of[-54,-18,18,54]){g.beginPath();g.moveTo(x,-84);g.lineTo(x,-44);g.stroke()}g.beginPath();g.moveTo(-80,-44);g.lineTo(80,-44);g.stroke();R(luz,-12,-32,24,32);R(luz,-62,-34,24,20);R(luz,38,-34,24,20)}
- if(k==="vaca"){const m="#b9693b",d="#7b4120";for(const x of[-46,-30,22,38]){R(d,x,-34,9,34)}g.fillStyle=m;g.beginPath();g.moveTo(-56,-80);g.quadraticCurveTo(0,-90,46,-80);g.quadraticCurveTo(58,-50,42,-30);g.quadraticCurveTo(0,-20,-46,-30);g.quadraticCurveTo(-62,-50,-56,-80);g.fill();
-  g.beginPath();g.moveTo(38,-82);g.lineTo(66,-104);g.lineTo(88,-84);g.lineTo(98,-66);g.lineTo(84,-58);g.lineTo(48,-52);g.fill();O("#f3dcc4",92,-64,9);O("#2b1a10",76,-86,3.500);g.strokeStyle="#f7efe0";g.lineWidth=5;g.lineCap="round";g.beginPath();g.moveTo(60,-102);g.quadraticCurveTo(50,-124,64,-128);g.moveTo(72,-100);g.quadraticCurveTo(84,-116,80,-128);g.stroke();g.strokeStyle=d;g.lineWidth=4;g.beginPath();g.moveTo(-56,-76);g.quadraticCurveTo(-72,-56,-66,-30);g.stroke();O("#ffd15c",58,-46,7)}
- if(k==="furgo"){g.fillStyle="#fff";g.beginPath();g.moveTo(-92,-20);g.lineTo(-92,-82);g.quadraticCurveTo(-90,-98,-72,-98);g.lineTo(58,-98);g.quadraticCurveTo(80,-96,90,-58);g.lineTo(92,-20);g.closePath();g.fill();g.fillStyle=p.acc;g.beginPath();g.moveTo(-94,-14);g.lineTo(-94,-52);g.lineTo(91,-52);g.quadraticCurveTo(98,-30,94,-14);g.closePath();g.fill();
-  for(const x of[-80,-38,4])R(night?"#ffe48a":"#bfe0f7",x,-88,34,28);T(night?"#ffe48a":"#bfe0f7",[48,-88],[62,-88],[76,-60],[48,-60]);O("#1c2c3f",-54,-12,17);O("#1c2c3f",54,-12,17);O("#dfe8f0",-54,-12,7);O("#dfe8f0",54,-12,7);O("#fff3b0",88,-38,6);
-  R("#24405e",-60,-106,5,8);R("#24405e",36,-106,5,8);for(const[y,c]of[[-111,"#ffd15c"],[-121,"#58b0e8"]]){g.fillStyle=c;g.beginPath();g.ellipse(-8,y,84,6,0,0,7);g.fill()}}}
-/* cartel de una playa: el dibujo sale de su nombre (siempre el mismo para cada playa) y la ola, del oleaje del día */
-function poster(cv,c,W,luz,parte){
- const H=W*1.5;if(cv.width!==W){cv.width=W;cv.height=H}
- const g=cv.getContext("2d"),k=W/1080,p=LUZ[luz],night=luz==="noche",rnd=seedOf(c.id),rs=seedOf(c.id+"cielo"),w=WX[c.id],sf=SURFB.has(c.id),wv=w?waveOf(c):1.2,F="'Hanken Grotesk',sans-serif",N="Newsreader,Georgia,serif";
- g.setTransform(k,0,0,k,0,0);g.fillStyle="#f4f8fd";g.fillRect(0,0,1080,1620);
- g.save();g.beginPath();g.rect(54,54,972,1176);g.clip();
- const side=rnd()<.5?-1:1,hy=690,sx=540-side*(170+rnd()*90),sy=hy-150-rnd()*150;
- // cielo en anillos alrededor del sol
- g.fillStyle=p.sky[0];g.fillRect(0,0,1080,1300);
- for(let i=1;i<5;i++){g.fillStyle=p.sky[i];g.beginPath();g.arc(sx,sy,[0,560,420,295,190][i],0,7);g.fill()}
- if(night)for(let i=0;i<70;i++){g.fillStyle="#fff";g.globalAlpha=.4+rs()*.6;g.beginPath();g.arc(54+rs()*972,54+rs()*430,1.500+rs()*2.500,0,7);g.fill()}g.globalAlpha=1;
- g.fillStyle=p.sun;g.beginPath();g.arc(sx,sy,98,0,7);g.fill();if(night){g.fillStyle=p.sky[4];g.beginPath();g.arc(sx+38,sy-22,86,0,7);g.fill()}
- // nubes alargadas y gaviotas
- if(!night){g.fillStyle="#ffffffb8";for(let i=0;i<3;i++){const x=120+rs()*760,y=130+i*90+rs()*40,l=150+rs()*130;g.beginPath();g.roundRect(x,y,l,20,10);g.roundRect(x+38,y-18,l*.55,20,10);g.fill()}}
- g.strokeStyle=night?"#cfe0f2":"#24405e";g.lineWidth=5;g.lineCap="round";for(let i=0;i<4;i++){const x=540-side*(60+i*62)+rnd()*30,y=250+rnd()*120+i*18,s=13+rnd()*9;g.beginPath();g.moveTo(x-s*1.800,y-s*.5);g.quadraticCurveTo(x-s*.7,y-s,x,y);g.quadraticCurveTo(x+s*.7,y-s,x+s*1.800,y-s*.5);g.stroke()}
- // montañas detrás de la costa
- for(let j=0;j<2;j++){g.fillStyle=p.h[j];g.beginPath();g.moveTo(0,hy+4);const n=j?7:6;for(let i=0;i<=n;i++){const x=i*1080/n,f=(side>0?x:1080-x)/1080;g.lineTo(x,hy-(j?26:70)-rnd()*(j?95:190)*(.35+f)*(i%2?1:.45))}g.lineTo(1080,hy+4);g.closePath();g.fill()}
- // mar
- g.fillStyle=p.sea[1];g.fillRect(0,hy,1080,620);
- g.fillStyle=p.sun;g.globalAlpha=.75;for(let i=0;i<7;i++){const l=150-i*17+rnd()*30;g.beginPath();g.roundRect(sx-l/2+(rnd()-.5)*26,hy+14+i*22,l,8,4);g.fill()}g.globalAlpha=1;
- g.strokeStyle=p.sea[2];g.lineWidth=5;for(let i=0;i<10;i++){const x=60+rnd()*880,y=hy+30+rnd()*150,l=50+rnd()*90;g.beginPath();g.moveTo(x,y);g.lineTo(x+l,y);g.stroke()}
- // acantilado con algo típico de la zona encima
- g.save();if(side>0){g.translate(1080,0);g.scale(-1,1)}
- g.fillStyle=p.rock;g.beginPath();g.moveTo(0,hy-150);g.lineTo(330,hy-138);g.lineTo(372,hy-96);g.lineTo(362,hy-52);g.lineTo(410,hy-10);g.lineTo(436,hy+34);g.lineTo(0,hy+60);g.closePath();g.fill();
- g.strokeStyle="#ffffff2e";g.lineWidth=6;for(const[x,y]of[[120,60],[210,82],[300,70]]){g.beginPath();g.moveTo(x,hy-y);g.lineTo(x+34,hy-y+44);g.lineTo(x+22,hy-y+82);g.stroke()}
- g.fillStyle=p.grass;g.beginPath();g.moveTo(0,hy-196);g.quadraticCurveTo(170,hy-196,300,hy-160);g.quadraticCurveTo(366,hy-146,380,hy-92);g.quadraticCurveTo(330,hy-128,270,hy-112);g.quadraticCurveTo(200,hy-90,140,hy-118);g.quadraticCurveTo(70,hy-96,0,hy-112);g.closePath();g.fill();
- g.strokeStyle="#fff";g.lineWidth=9;g.beginPath();g.moveTo(54,hy+62);g.quadraticCurveTo(230,hy+44,452,hy+38);g.stroke();g.restore();
- {const L=TIPICO[c.r]||["faro","furgo"];g.save();g.translate(side>0?862:218,hy-178);g.scale(side>0?-1.080:1.080,1.080);tipico(g,L[Math.floor(rnd()*L.length)],p,night);g.restore()}
- if(sf){ // ola que rompe, más alta cuanto más oleaje
-  const h=Math.max(210,Math.min(430,190+wv*78)),b=1130;g.save();if(side<0){g.translate(1080,0);g.scale(-1,1)}
-  const body=()=>{g.beginPath();g.moveTo(-10,1300);g.lineTo(-10,b-h*.42);g.bezierCurveTo(130,b-h*.66,250,b-h*1.030,440,b-h);g.bezierCurveTo(560,b-h*.98,650,b-h*.82,668,b-h*.5);g.bezierCurveTo(610,b-h*.7,520,b-h*.74,470,b-h*.58);g.bezierCurveTo(392,b-h*.34,470,b-h*.02,660,b-h*.04);g.bezierCurveTo(800,b-h*.06,930,b-h*.16,1100,b-h*.2);g.lineTo(1100,1300);g.closePath()};
-  body();g.fillStyle=p.sea[0];g.fill();g.save();body();g.clip();
-  g.strokeStyle=p.sea[1];g.lineWidth=15;for(let i=0;i<7;i++){const o=i*44;g.beginPath();g.moveTo(400-o*1.050,b-h*1.050+o*.5);g.bezierCurveTo(330-o*.9,b-h*.5+o*.35,390-o*.7,b+30+o*.55,690-o*.2,b+16+o*.62);g.bezierCurveTo(850,b+8+o*.6,960,b-h*.08+o*.6,1100,b-h*.12+o*.6);g.stroke()}
-  g.strokeStyle=p.sea[2];g.lineWidth=7;for(let i=0;i<4;i++){const o=i*62+22;g.beginPath();g.moveTo(410-o*1.050,b-h*1.040+o*.5);g.bezierCurveTo(340-o*.9,b-h*.5+o*.35,400-o*.7,b+30+o*.55,700,b+18+o*.6);g.stroke()}
-  g.restore();
-  // espuma del labio y salpicaduras
-  g.fillStyle="#fff";const bz=(t,a,b1,c1,d)=>(1-t)**3*a+3*(1-t)**2*t*b1+3*(1-t)*t*t*c1+t**3*d;
-  for(let i=0;i<=22;i++){const t=i/22,x=bz(t,440,560,650,668),y=bz(t,b-h,b-h*.98,b-h*.82,b-h*.5);g.beginPath();g.arc(x,y,10+t*20+rnd()*9,0,7);g.fill()}
-  for(let i=0;i<=16;i++){const t=.45+i/29,x=bz(t,-10,130,250,440),y=bz(t,b-h*.42,b-h*.66,b-h*1.030,b-h);g.beginPath();g.arc(x,y,5+(t-.4)*14,0,7);g.fill()}
-  for(let i=0;i<16;i++){g.beginPath();g.arc(560+rnd()*190,b-h*1.080+rnd()*h*.5,3+rnd()*7,0,7);g.fill()}
-  for(let i=0;i<15;i++){g.beginPath();g.arc(560+i*15,b-h*.03-Math.sin(i/14*3.140)*16+rnd()*12,13+Math.sin(i/14*3.140)*17,0,7);g.fill()}
-  g.strokeStyle="#fff";g.lineWidth=8;g.beginPath();g.moveTo(600,b+16);g.quadraticCurveTo(720,b+22,842,b-h*.09+8);g.stroke();
-  surfer(g,858,b-h*.1-4,1.500,-.12,{suit:night?"#02101f":"#0b2440",board:"#fff",line:p.acc});g.restore();
- }else{ // cala tranquila: orilla, arena, sombrilla y tumbona de rayas
-  const Z=(y,c1,a)=>{g.fillStyle=c1;g.beginPath();g.moveTo(0,y);for(let i=0;i<=6;i++)g.quadraticCurveTo(i*180+45,y-a,i*180+90,y),g.quadraticCurveTo(i*180+135,y+a,i*180+180,y);g.lineTo(1300,1300);g.lineTo(0,1300);g.closePath();g.fill()};
-  Z(hy+150,p.sea[0],14);Z(hy+222,p.sea[2],16);Z(hy+246,"#ffffff",18);Z(hy+268,p.sand,18);
-  g.fillStyle="#00000014";for(let i=0;i<60;i++){g.beginPath();g.arc(rnd()*1080,1000+rnd()*230,2+rnd()*3,0,7);g.fill()}
-  const x=540+side*-170;g.fillStyle="#0000001f";g.beginPath();g.ellipse(x+60,1150,230,24,0,0,7);g.fill();
-  g.save();g.translate(x+70,1120);g.transform(1,0,-.5,1,0,0);for(let i=0;i<8;i++){g.fillStyle=i%2?"#fff":p.acc;g.fillRect(-20+i*28,0,28,74)}g.restore();
-  parasol(g,x,1150,2.350,-.14*side,"#fff",p.acc);
-  const fx=540+side*250;g.save();g.translate(fx,1168);g.rotate(side*.1);g.fillStyle="#fff";g.beginPath();g.ellipse(0,-150,40,152,0,0,7);g.fill();g.fillStyle=p.acc;g.fillRect(-4,-292,8,284);g.beginPath();g.ellipse(0,-150,40,152,0,.35,2.790);g.fill();g.restore();
-  // velero al fondo
-  const vx=540-side*30;g.fillStyle="#fff";g.beginPath();g.moveTo(vx,hy-52);g.lineTo(vx,hy+18);g.lineTo(vx+44,hy+18);g.closePath();g.fill();g.beginPath();g.moveTo(vx-6,hy-34);g.lineTo(vx-6,hy+18);g.lineTo(vx-34,hy+18);g.closePath();g.fill();g.fillStyle=p.acc;g.beginPath();g.moveTo(vx-40,hy+24);g.lineTo(vx+50,hy+24);g.lineTo(vx+32,hy+40);g.lineTo(vx-26,hy+40);g.closePath();g.fill()}
- if(parte&&w){ // chapa con el parte
-  const s=surfDay(c),n=s?s.rate:n10(scoreOf(w)??0),x=side>0?196:884;g.save();g.translate(x,196);g.rotate(-.1);g.fillStyle="#002d55";g.beginPath();g.arc(0,0,116,0,7);g.fill();g.strokeStyle="#fff";g.lineWidth=5;g.beginPath();g.arc(0,0,102,0,7);g.stroke();
-  g.fillStyle="#fff";g.textAlign="center";g.font=`600 30px ${F}`;g.fillText(s?"SURF":"PLAYA",0,-48);g.font=`500 74px ${N}`;g.fillText(n+"/10",0,24);g.font=`600 28px ${F}`;const d=dayWin(w).hrs[0]?.d;g.fillText(d?`${+d.slice(8)} ${MESES[+d.slice(5,7)-1]}`:"",0,68);g.restore()}
- g.restore();
- // título
- g.fillStyle="#002d55";g.textAlign="center";let fs=150;const lines=(()=>{g.font=`500 ${fs}px ${N}`;if(g.measureText(c.n).width<960)return[c.n];const ws=c.n.split(" ");let best=null;for(let i=1;i<ws.length;i++){const a=ws.slice(0,i).join(" "),b=ws.slice(i).join(" "),m=Math.max(g.measureText(a).width,g.measureText(b).width);if(!best||m<best.m)best={m,l:[a,b]}}return best?best.l:[c.n]})();
- const mx=Math.max(...lines.map(l=>g.measureText(l).width));fs=Math.min(lines.length>1?112:150,Math.floor(fs*960/mx));g.font=`500 ${fs}px ${N}`;
- const y0=lines.length>1?1230+fs*.98:1230+100+fs*.36;lines.forEach((l,i)=>g.fillText(l,540,y0+i*fs*.98));
- g.font=`600 34px ${F}`;try{g.letterSpacing="7px"}catch{}g.fillText([c.t!==c.n?c.t:"",RN[c.r]||""].filter(Boolean).join(" · ").toUpperCase(),540,1522);
- g.font=`600 23px ${F}`;try{g.letterSpacing="3px"}catch{}g.fillStyle="#3f76b3";const gm=(v,a,b)=>`${Math.abs(v).toFixed(2).replace(".",",")}° ${v>=0?a:b}`;g.fillText(`${gm(c.lat,"N","S")}  ·  ${gm(c.lon,"E","O")}  ·  COSTA NORTE`,540,1572);try{g.letterSpacing="0px"}catch{}}
-const MESES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
-const fontsOk=Promise.all([document.fonts?.load("500 100px Newsreader"),document.fonts?.load("600 30px 'Hanken Grotesk'")]).catch(()=>{});
-/* ventana del cartel */
-const ca=$("cartel");let caC=null,caL="dia",caP=false;
-function caDraw(){if(!caC)return;poster($("cacv"),caC,1080,caL,caP);$("cacv").setAttribute("aria-label",`Cartel ilustrado de ${caC.n}, ${LUZ[caL].n.toLowerCase()}`);
- for(const b of ca.querySelectorAll("[data-luz]"))b.setAttribute("aria-pressed",b.dataset.luz===caL);$("cap").setAttribute("aria-pressed",caP)}
-async function openCartel(id,push=true){const c=byId(id);if(!c||!geo(c))return;caC=c;caL=luzOf(c);if(push)navOpen("#cartel/"+id);track("cartel/"+id,c.n);$("cat").textContent=c.n;$("cap").disabled=!WX[id];
- if(!ca.open){try{ca.showModal()}catch{ca.setAttribute("open","")}}caDraw();await fontsOk;if(caC===c)caDraw()}
-const caBlob=()=>new Promise(r=>$("cacv").toBlob(r,"image/png")),caName=()=>`Cartel ${caC.n}.png`;
-function caSave(b){const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=caName();document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),9000)}
-$("cax").addEventListener("click",()=>ca.close());ca.addEventListener("close",()=>{if(!ca.open)navClose("#cartel/")});
-ca.addEventListener("click",async e=>{const l=e.target.closest("[data-luz]");if(l){caL=l.dataset.luz;caDraw();return}
- if(e.target.closest("#cap")){caP=!caP;caDraw();return}
- if(e.target.closest("#cad")){caSave(await caBlob());track("cartel-guardar/"+caC.id);return}
- const s=e.target.closest("#cas");if(s){const b=await caBlob(),f=new File([b],caName(),{type:"image/png"});track("cartel-compartir/"+caC.id);
-  if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f],text:`${caC.n} · ${location.href.split("#")[0]}#cartel/${caC.id}`})}catch{}}else share(`Cartel de ${caC.n} · Costa Norte`,"#cartel/"+caC.id,s)}});
-/* pasaporte: las playas en las que has estado, guardadas en este navegador */
-let been=store.get("wn-been",{});const pa=$("pasa");if(!been||typeof been!=="object"||Array.isArray(been))been={};
-const beenN=()=>CAMS.filter(c=>been[c.id]).length;
-const RANGO=[[0,"Pasaporte sin estrenar"],[1,"Pies en remojo"],[5,"Bañista del norte"],[12,"Cazaplayas"],[25,"Curtido en salitre"],[45,"Lobo de mar"],[70,"Medio Cantábrico"],[CAMS.length,"Leyenda del norte"]];
-function beenUpd(){const n=beenN();$("copa").innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.500" width="14" height="19" rx="2"/><circle cx="12" cy="10" r="3.600"/><path d="M8.500 17.500h7"/></svg><span>${n?`Mi pasaporte: <b>${n}</b> de ${CAMS.length} playas`:"Estrena tu pasaporte de playas"}</span>`;
- for(const b of document.querySelectorAll("[data-been]")){const y=!!been[b.dataset.been];b.setAttribute("aria-pressed",y);if(!b.classList.contains("pchip"))b.textContent=y?"✓ He estado aquí":"He estado aquí"}}
-function toggleBeen(id){if(been[id])delete been[id];else{been[id]=madNow().slice(0,10);track("sello/"+id);navigator.vibrate?.(18)}store.set("wn-been",been);beenUpd();if(pa.open)paDraw(id)}
-function stamp(c,fresh){const r=seedOf(c.id+"s"),a=Math.round((r()-.5)*26),col={gal:"#1f5fa8",ast:"#b23a2e",can:"#1c7a63",eus:"#7a3b8f"}[c.r]||"#002d55",d=been[c.id]||"",sf=SURFB.has(c.id);
- const ws=c.n.split(" ");let L=[c.n];if(c.n.length>11&&ws.length>1){let k=1,m=99;for(let i=1;i<ws.length;i++){const x=Math.max(ws.slice(0,i).join(" ").length,ws.slice(i).join(" ").length);if(x<m){m=x;k=i}}L=[ws.slice(0,k).join(" "),ws.slice(k).join(" ")]}
- const fs=Math.min(17,Math.floor(150/Math.max(...L.map(x=>x.length))));
- return`<li><button type="button" class="stp${fresh?" new":""}" data-go-pl="${esc(c.id)}" style="--a:${a}deg;color:${col}" aria-label="${esc(c.n)}, abrir ficha"><svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor"><circle cx="60" cy="60" r="55" stroke-width="3"/><circle cx="60" cy="60" r="49" stroke-width="1.200" stroke-dasharray="${sf?"none":"3 3"}"/><path d="${sf?"M36 38c6-14 22-18 32-8-8-1-12 4-9 10 3 5 14 5 25 0":"M60 40V22M44 32a16 12 0 0 1 32 0z"}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><g fill="currentColor" text-anchor="middle" font-weight="600">${L.map((x,i)=>`<text x="60" y="${(L.length>1?59:67)+i*fs*1.050}" font-size="${fs}">${esc(x)}</text>`).join("")}<text x="60" y="95" font-size="10">${d?`${+d.slice(8)} ${MESES[+d.slice(5,7)-1]} ${d.slice(0,4)}`:""}</text></g></svg></button></li>`}
-function paDraw(fresh=""){const n=beenN(),rg=[...RANGO].reverse().find(x=>n>=x[0])[1],nx=RANGO.find(x=>x[0]>n),got=CAMS.filter(c=>been[c.id]).sort((a,b)=>been[b.id].localeCompare(been[a.id])),no=CAMS.filter(c=>!been[c.id]).sort((a,b)=>dist(a)-dist(b)).slice(0,12);
- $("pab").innerHTML=`<div class="pah"><p class="pan"><b>${n}</b> de ${CAMS.length}</p><div><h3>${esc(rg)}</h3><p>${nx?`Te ${nx[0]-n===1?"falta 1 playa":`faltan ${nx[0]-n} playas`} para «${esc(nx[1])}».`:"Las tienes todas."}</p></div></div>
- <div class="pareg">${Object.keys(RN).map(k=>{const t=CAMS.filter(c=>c.r===k),m=t.filter(c=>been[c.id]).length;return`<div><span>${RN[k]}</span><i><u style="width:${m/t.length*100}%"></u></i><span>${m}/${t.length}</span></div>`}).join("")}</div>
- ${got.length?`<ul class="stps">${got.map(c=>stamp(c,c.id===fresh)).join("")}</ul>`:""}
- ${no.length?`<h3>¿Has estado en alguna de estas?</h3><p>Toca para poner el sello. Son las que tienes más cerca; las demás se sellan desde su ficha.</p><div class="pchips">${no.map(c=>`<button type="button" class="pchip" data-been="${esc(c.id)}" aria-pressed="false">+ ${esc(c.n)}</button>`).join("")}</div>`:""}
- <p class="pafoot">Cada sello lleva la fecha en que lo pones. Se guardan solo en este navegador.</p>`;$("pas").hidden=!n}
-function openPasa(push=true){if(push)navOpen("#pasaporte");paDraw();if(!pa.open){try{pa.showModal()}catch{pa.setAttribute("open","")}}track("pasaporte")}
-$("pax").addEventListener("click",()=>pa.close());pa.addEventListener("close",()=>{if(!pa.open)navClose("#pasaporte")});
-$("copa").addEventListener("click",()=>openPasa());
-$("pas").addEventListener("click",e=>{const n=beenN();share(`Llevo ${n} de ${CAMS.length} playas del norte. ¿Y tú?`,"#pasaporte",e.currentTarget)});
-pa.addEventListener("click",e=>{const b=e.target.closest("[data-go-pl]");if(b){openSurf(b.dataset.goPl);pa.close()}});
-document.addEventListener("click",e=>{const b=e.target.closest("[data-been]");if(b){const ch=b.classList.contains("pchip");toggleBeen(b.dataset.been);if(ch)pa.querySelector(".pchip")?.focus({preventScroll:true});return}
- const p=e.target.closest("[data-cartel]");if(p){openCartel(p.dataset.cartel);if(pl.open)pl.close()}});
-beenUpd();
 /* qué llevar: neopreno por la temperatura del agua y tabla por la altura de la ola a la hora elegida */
 const SUIT=[[22,"Bañador","Agua templada: con una licra te vale."],[19,"Neopreno corto o 2 mm","Agua fresca, se aguanta bien."],[17,"Neopreno 3/2","Largo, de entretiempo."],[14.500,"Neopreno 4/3","Si eres de tener frío, con escarpines."],[12,"Neopreno 5/4 con escarpines","Y gorro si vas a estar un buen rato."],[-9,"Neopreno 5/4, escarpines, guantes y gorro","Agua muy fría."]];
 const BOARD=[[.3,"Ninguna","Está plato: día de paddle surf o de baño.","sup"],[.8,"Longboard o corcho","Ola pequeña: cuanto más flote, mejor. Buen día para aprender.","long"],[1.300,"Evolutiva o fish","Olas para disfrutar sin pelearse.","fish"],[2,"Tabla corta","Ola con fuerza: para quien ya sabe.","short"],[99,"Tabla para olas grandes","Solo gente con mucha experiencia. Si dudas, mejor mirar desde la arena.","gun"]];
@@ -2631,18 +2477,16 @@ function kitHtml(c,x){const L=[];
  if(isSurf(c)&&x.hb!=null){const s=BOARD.find(b=>x.hb<b[0]);L.push(`<li>${boardSvg(s[3])}<div><small>Olas de ${n1(x.hb)} m</small><b>${s[1]}</b><span>${s[2]}</span></div></li>`)}
  const v=x.wg>=45||x.ws>=28;L.push(`<li><svg viewBox="0 0 60 100" aria-hidden="true"><path d="M30 38v56" stroke="#002d55" stroke-width="4" stroke-linecap="round"/><path d="M4 44a26 26 0 0 1 52 0z" fill="#add2ff" stroke="#002d55" stroke-width="2.500"/><path d="M21 44c0-14 4-22 9-26 5 4 9 12 9 26z" fill="#e4572e"/></svg><div><small>Rachas de ${Math.round(x.wg)} km/h</small><b>${v?"Sombrilla, en casa":x.wg>=28?"Sombrilla bien clavada":"Sombrilla sin problema"}</b><span>${v?"Con este viento sale volando.":x.wg>=28?"Mejor con peso en la base.":"Viento flojo en la arena."}</span></div></li>`);
  return L.join("")}
-/* rutas: #cartel/id, #pasaporte, #playa/id[/llegar], #camara/id[/n], #legal[/apartado]. Sirven para compartir y para el botón «atrás». */
+/* rutas: #playa/id[/llegar], #camara/id[/n], #legal[/apartado]. Sirven para compartir y para el botón «atrás». */
 function route(){
  // un enlace a una playa o cámara que ya no existe se limpia sin dar error
- const m=location.hash.match(/^#(?:playa|camara|cartel)\/([^/]+)/);let ok=true;if(m){try{ok=!!byId(decodeURIComponent(m[1]))}catch{ok=false}}
+ const m=location.hash.match(/^#(?:playa|camara)\/([^/]+)/);let ok=true;if(m){try{ok=!!byId(decodeURIComponent(m[1]))}catch{ok=false}}
  if(!ok){history.replaceState(null,"",location.pathname+location.search);return route()}
  const h=location.hash,p=h.match(/^#playa\/([^/]+)(?:\/(\w+))?$/),v=h.match(/^#camara\/([^/]+)(?:\/(\d+))?$/),g=h.match(/^#legal(?:\/(\w+))?$/);
  if(p){const id=decodeURIComponent(p[1]);if(!(pl.open&&plC&&plC.id===id))openSurf(id,false,p[2]||"");else if((p[2]==="llegar"?"llegar":"")!==plSec)showSec(p[2]||"",false)}
  else if(pl.open)closeSurf();
  if(v){const id=decodeURIComponent(v[1]);if(!(dlg.open&&cur&&cur.id===id))openViewer(id,v[2]!=null?+v[2]:undefined,false)}
  else if(dlg.open)dlg.close();
- const k=h.match(/^#cartel\/([^/]+)$/);if(k){const id=decodeURIComponent(k[1]);if(!(ca.open&&caC?.id===id))openCartel(id,false)}else if(ca.open)ca.close();
- if(h==="#pasaporte"){if(!pa.open)openPasa(false)}else if(pa.open)pa.close();
  if(g)openLegal(g[1]||"",false);else if(lg.open)lg.close();
 }
 addEventListener("popstate",()=>{navDone();route()});addEventListener("hashchange",route);
