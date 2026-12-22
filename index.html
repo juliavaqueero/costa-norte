@@ -893,8 +893,7 @@ dialog::backdrop{background:#002d55a6}
 .pl-top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
 .pl-v .big{font:500 34px/1.1 Newsreader,Georgia,serif;margin:0;color:var(--navy);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .pl-v p{margin:4px 0 0;max-width:60ch}
-.stars{display:inline-flex;gap:4px}.stars i{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--navy)}.stars i.on{background:var(--navy)}
-.pl-v .big .stars i{width:14px;height:14px}
+.sn{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.sn>i{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
 .sim{border-radius:6px;overflow:hidden;background:#0a3a63}
 #simc{display:block;width:100%;aspect-ratio:16/9;min-height:240px}
 .simbar{display:flex;gap:12px;align-items:center;padding:10px 12px;background:var(--navy);color:#fff}
@@ -916,7 +915,6 @@ dialog::backdrop{background:#002d55a6}
 @media(max-width:360px){.pl-tab .tr{gap:6px;padding:8px 4px}}
 @media(max-width:600px){#pl{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;margin:0}
  .pl-tab .tr{grid-template-columns:3em 1.2fr .7fr 1.4fr 57px;font-size:14px}.pl-tab .tr>span:nth-child(5){display:none}
- .pl-tab .stars{gap:3px}.pl-tab .stars i{width:9px;height:9px}
  #simc{aspect-ratio:4/3}.pl-v .big{font-size:28px}#simt{min-width:6.5em;font-size:13px}}
 
 .pl-go{display:grid;gap:12px}.go-t{margin:0;color:var(--mute);max-width:60ch}
@@ -1049,7 +1047,7 @@ dialog::backdrop{background:#002d55a6}
 .cam{background:#eaf3ff;border:3px solid var(--rc);padding:7px 7px 16px}
 .cam.pick{background:var(--rc);border-color:var(--navy)}
 .nm,.sm{display:none}
-.nt{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.nt b{font-size:20px;line-height:1}.nt .stars{margin-left:3px}.nt i{flex:none}
+.nt{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.nt b{font-size:20px;line-height:1}.nt i{flex:none}
 .ok{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}.nt>i{width:9px;height:9px;border-radius:50%;background:var(--c)}
 .more{display:block;width:100%;min-height:52px;margin:32px 0 8px;border:2px solid var(--navy);border-radius:999px;background:#fff;color:var(--navy);font-weight:600;cursor:pointer}.more:hover{background:var(--navy);color:#fff}
 .spn a{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0}
@@ -1497,9 +1495,9 @@ L.control.layers({"Mapa":calles,"Satélite":sat},null,{position:"topright"}).add
 let tileErr=0;calles.on("tileerror",()=>{if(++tileErr===4){const m=$("mm");m.textContent=IN_CLAUDE?"El mapa de fondo no carga dentro del visor de Claude. Abierta desde su dirección web se ve completo.":"El mapa de fondo está tardando en cargar. Si no aparece, recarga la página.";m.style.display="block"}});
 calles.on("tileload",()=>{tileErr=-99;$("mm").style.display="none"});
 const pins={};let meM=null,radC=null;
-// lo que enseña cada punto del mapa: la nota de playa (0 a 10) o la de surf (0 a 5), según el botón «Playa / Surf»
+// lo que enseña cada punto del mapa: la nota de playa (0 a 10) o la de surf, las dos de 0 a 10, según el botón «Playa / Surf»
 function pinV(c){const w=WX[c.id];if(!w)return{l:"",n:""};
- if(mode==="surf"){const s=surfDay(c);return s?{l:s.rate>=3?"good":s.rate===2?"mid":"bad",n:s.rate}:{l:"",n:""}}
+ if(mode==="surf"){const s=surfDay(c);return s?{l:lvl(s.rate*10),n:s.rate}:{l:"",n:""}}
  const s=scoreOf(w);return s==null?{l:"",n:""}:{l:lvl(s),n:n10(s)}}
 function popHtml(c){const w=WX[c.id],im=snapOf(c)||aerial(c);
  return`<div class="pop">${im?`<img referrerpolicy="no-referrer" src="${esc(snapOf(c)?bust(im):im)}" alt="">`:""}<h4>${esc(c.n)}</h4><p>${esc(c.t)}${w?` · ${Math.round(w.t)}° ${esc(WMO(w.wc)[0].toLowerCase())}`:""}</p><button type="button" data-open="${esc(c.id)}">${hasLive(c)?"Ver la cámara":"Abrir su web"}</button><span class="plk"><a class="psurf" href="#playa/${esc(c.id)}/llegar" data-surf="${esc(c.id)}" data-sec="llegar">${BOAT[c.id]?"Cómo llegar":"Aparcamientos"} →</a><a class="psurf" href="#playa/${esc(c.id)}" data-surf="${esc(c.id)}">Surf →</a></span></div>`}
@@ -1508,7 +1506,7 @@ function drawMap(fit){
  for(const c of all().filter(geo)){
   const w=WX[c.id],{l,n}=pinV(c),live=hasLive(c),big=n!=="",html=String(n);
   const ic=L.divIcon({className:`pin${big?"":" dot"}${live?"":" dim"}`,html,iconSize:big?[28,24]:[12,12],iconAnchor:big?[14,12]:[6,6]});
-  const mk=L.marker([c.lat,c.lon],{icon:ic,title:`${c.n}${n===""?"":mode==="surf"?`: surf ${SURF_TXT[n].toLowerCase()}, ${n} de 5`:`: ${n} sobre 10, ${lvlTxt(l,dayWin(w).when).toLowerCase()}`}`,riseOnHover:true,zIndexOffset:live?100:0}).addTo(map);
+  const mk=L.marker([c.lat,c.lon],{icon:ic,title:`${c.n}${n===""?"":mode==="surf"?`: surf ${SURF_TXT[n].toLowerCase()}, ${n} sobre 10`:`: ${n} sobre 10, ${lvlTxt(l,dayWin(w).when).toLowerCase()}`}`,riseOnHover:true,zIndexOffset:live?100:0}).addTo(map);
   mk.getElement()?.style.setProperty("--c",lvlCol[l]);
   mk.on("add",()=>mk.getElement()?.style.setProperty("--c",lvlCol[l]));
   mk.bindPopup(()=>popHtml(c),{closeButton:true,minWidth:220,maxWidth:240});
@@ -1537,7 +1535,7 @@ function markSel(id){selId=id;hlPin();list.querySelector(".cam.pick")?.classList
 function picked(id){CO.touch=true;coastSel(id);
  const el=$("c-"+id);if(el&&desk&&$("mapw").getBoundingClientRect().top<90)el.scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"})}
 function setMode(m){mode=m;for(const b of document.querySelectorAll("[data-mode]"))b.setAttribute("aria-pressed",b.dataset.mode===m);
- $("lgd").firstChild.textContent=m==="surf"?"Surf, de 0 a 5:":"Playa, de 0 a 10:";drawMap(false);coastUpd()}
+ $("lgd").firstChild.textContent=m==="surf"?"Surf, de 0 a 10:":"Playa, de 0 a 10:";drawMap(false);coastUpd()}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-mode]");if(b&&b.dataset.mode!==mode)setMode(b.dataset.mode)});
 map.on("zoomend",declutter);
 function fitHome(){const nb=all().filter(c=>geo(c)&&dist(c)<=radius).map(c=>[c.lat,c.lon]);if(radC&&nb.length)map.fitBounds(L.latLngBounds([...nb,[origin[1],origin[2]]]),{padding:[40,40],maxZoom:12});else if(radC)map.fitBounds(radC.getBounds(),{padding:[10,10]});else map.fitBounds(L.latLngBounds(all().filter(geo).map(c=>[c.lat,c.lon])),{padding:[20,20]})}
@@ -1568,7 +1566,7 @@ const waveOf=c=>{const l=dayWin(WX[c.id]).hrs.map(x=>x.wh).filter(Number.isFinit
 function coastUpd(){
  CO.L=all().filter(c=>geo(c)&&WX[c.id]&&(mode!=="surf"||surfDay(c))).sort((a,b)=>a.lon-b.lon);$("costa").hidden=CO.L.length<2;if(CO.L.length<2)return;
  
- CO.v=CO.L.map(c=>mode==="surf"?(surfDay(c)?.rate??0)/5:(scoreOf(WX[c.id])??0)/100);
+ CO.v=CO.L.map(c=>mode==="surf"?(surfDay(c)?.rate??0)/10:(scoreOf(WX[c.id])??0)/100);
  CO.near=CO.L.map(c=>dist(c)<=radius);
  $("cor").max=CO.L.length-1;$("cocol").textContent=mode==="surf"?"nota de surf (solo salen las playas donde se surfea)":"nota de playa";
  // si la elegida no sale (en «Surf», una sin surf), se pasa a la más cercana de la franja
@@ -1578,9 +1576,9 @@ function coastSel(id){
  const i=CO.L.findIndex(c=>c.id===id),c=byId(id);if(!c||!geo(c)||!WX[id]){markSel(id);return}
  const w=WX[id],s=surfDay(c),l=lvl(scoreOf(w)),chg=CO.cur!==id;CO.i=i;CO.cur=id;markSel(id);
  $("con").textContent=c.n;$("cot").textContent=`${c.t} · ${Math.round(dist(c))} km`;
- $("cov").innerHTML=`<span class="nt" style="--c:${lvlCol[l]}"><i></i>Playa <b>${n10(scoreOf(w)??0)}</b>/10</span>${s?`<span class="nt">Surf ${stars(s.rate)}</span>`:""}`;
+ $("cov").innerHTML=`<span class="nt" style="--c:${lvlCol[l]}"><i></i>Playa <b>${n10(scoreOf(w)??0)}</b>/10</span>${s?surfNt(s.rate):""}`;
  $("cow").textContent=`${dayWin(w).when==="mañana"?"Mañana":"Hoy"}, hasta ${Math.round(tmaxOf(w))}° y olas de hasta ${n1(waveOf(c))} m en mar abierto`;
- const r=$("cor");if(i>=0)r.value=i;r.setAttribute("aria-valuetext",`${c.n}, ${n10(scoreOf(w)??0)} sobre 10${s?`, surf ${s.rate} de 5`:""}`);
+ const r=$("cor");if(i>=0)r.value=i;r.setAttribute("aria-valuetext",`${c.n}, ${n10(scoreOf(w)??0)} sobre 10${s?`, surf ${s.rate} sobre 10`:""}`);
  const o=$("coo");o.dataset.open=id;o.hidden=!hasLive(c);const f=$("cof");f.dataset.surf=id;f.href="#playa/"+id;
  if(chg){clearTimeout(CO.t);CO.t=setTimeout(()=>{const im=$("coi"),a=aerial(c),sn=lit(c)?snapOf(c):"",cap=$("coc");
   const air=()=>{im.onerror=null;im.onload=null;im.src=a;cap.textContent="Foto aérea"};im.alt="";
@@ -1596,7 +1594,7 @@ function coastPaint(t){
   g.beginPath();g.moveTo(0,B);g.lineTo(0,Y(0));g.lineTo(X(0),Y(0));for(let i=1;i<n;i++){const a=X(i-1),b=X(i),m=(a+b)/2,q=(b-a)/4,ya=Y(i-1),yb=Y(i),v=Math.max(ya,yb)+(B-Math.max(ya,yb))*dip;g.bezierCurveTo(a+q,ya,m-q,v,m,v);g.bezierCurveTo(m+q,v,b-q,yb,b,yb)}g.lineTo(W,Y(n-1));g.lineTo(W,B);g.closePath();return Y};
  // línea de la nota máxima, para ver cuánto falta
  g.strokeStyle="#ffffff30";g.lineWidth=1;g.setLineDash([3,5]);g.beginPath();g.moveTo(26,25.5);g.lineTo(W,25.5);g.stroke();g.setLineDash([]);
- g.font="600 12px 'Hanken Grotesk',sans-serif";g.textAlign="left";g.fillStyle="#d3e2f2";g.fillText(mode==="surf"?"5":"10",2,30);
+ g.font="600 12px 'Hanken Grotesk',sans-serif";g.textAlign="left";g.fillStyle="#d3e2f2";g.fillText("10",2,30);
  wave(0,2.1,1.1);g.fillStyle="#add2ff30";g.fill();
  const Y=wave(0,0,1),gr=g.createLinearGradient(0,20,0,B);
  gr.addColorStop(0,"#e3efff");gr.addColorStop(.4,"#add2ff");gr.addColorStop(1,"#2f66a3");g.fillStyle=gr;g.fill();
@@ -1664,9 +1662,9 @@ async function showSurf(cand,when,bad,top){
   const day2=when==="mañana"?S.H.find(x=>x.day>day)?.day:day,H=S.H.filter(x=>x.day===day2&&x.rate!=null&&x.h>=(when==="mañana"?8:h0)&&sunAlt(c.lat,c.lon,Date.now()+((x.day>day?24:0)+x.h-h0)*36e5)>0);
   const x=H.reduce((a,b)=>!a||b.rate>a.rate?b:a,null);return x&&{c,x}}catch{return null}}))).filter(Boolean).sort((a,b)=>b.x.rate-a.x.rate||dist(a.c)-dist(b.c));
  if(me!==nextN||!el.isConnected)return;
- const b=P[0];if(bad){const hc=b?.x.rate>=2?b.c:top;$("vt").textContent=hc.n;setHero(hc)}
+ const b=P[0];if(bad){const hc=b?.x.rate>=3?b.c:top;$("vt").textContent=hc.n;setHero(hc)}
  if(!b){el.remove();return}
- if(b.x.rate<2){el.textContent=`Para surfear, ${when} no hay buenas olas cerca.`;return}
+ if(b.x.rate<3){el.textContent=`Para surfear, ${when} no hay buenas olas cerca.`;return}
  el.innerHTML=`Para surfear, <a href="#playa/${esc(b.c.id)}" data-surf="${esc(b.c.id)}">${esc(b.c.n)}</a>, a ${Math.round(dist(b.c))} km: surf ${SURF_TXT[b.x.rate].toLowerCase()} ${when==="hoy"&&b.x.h===h0?"ahora":(when==="mañana"?"mañana ":"")+(b.x.h===1?"a la 1:00":`a las ${b.x.h}:00`)}, olas de ${n1(b.x.hb)} m (${bodyH(b.x.hb)}) y viento ${b.x.wrel}.${b.x.wg>=50?` Ojo: rachas de ${Math.round(b.x.wg)} km/h.`:""}`}
 /* color de cada comunidad: tarjetas, filtros y ventanas */
 const MAR="#add2ff"; // el azul del mar en el mapa del IGN: marco de las tarjetas y cabecera de las fichas
@@ -1810,7 +1808,7 @@ function card(c,pre=""){
  return`<article class="cam" id="${pre}c-${esc(c.id)}" data-id="${esc(c.id)}" style="--rc:${MAR}">
   ${pic(c)}
   <div class="nm">${hasLive(c)?`<button type="button" data-open="${esc(c.id)}">${esc(c.n)}</button>`:`<a href="${esc(safeUrl(c.s[0]?.[3]))}" target="_blank" rel="noopener">${esc(c.n)}</a>`}<small>${esc(c.t)}${Number.isFinite(dist(c))?` · ${Math.round(dist(c))} km`:""}${w?` · ${Math.round(w.t)}°`:""}</small></div>
-  ${w?`<div class="sub">${esc(wxShort(w,bh))}</div>${l?`<div class="ok" style="--c:${lvlCol[l]}"><span class="vh">${esc(lvlTxt(l,when))}. </span><span class="nt"><i></i>Playa <b>${n10(scoreOf(w))}</b>/10</span>${surfDay(c)?`<span class="nt">Surf ${stars(surfDay(c).rate)}</span>`:""}</div>`:""}`:""}
+  ${w?`<div class="sub">${esc(wxShort(w,bh))}</div>${l?`<div class="ok" style="--c:${lvlCol[l]}"><span class="vh">${esc(lvlTxt(l,when))}. </span><span class="nt"><i></i>Playa <b>${n10(scoreOf(w))}</b>/10</span>${surfDay(c)?surfNt(surfDay(c).rate):""}</div>`:""}`:""}
   ${geo(c)?`<div class="links"><a class="surfl" href="#playa/${esc(c.id)}/llegar" data-surf="${esc(c.id)}" data-sec="llegar"><span>Cómo llegar<span class="lg">${BOAT[c.id]?" en barco":" y aparcar"}</span></span><span aria-hidden="true">→</span></a><a class="surfl" href="#playa/${esc(c.id)}" data-surf="${esc(c.id)}">${isSurf(c)?'<span class="lg">Parte de surf</span><span class="sm">Surf</span>':'<span class="lg">Estado del mar</span><span class="sm">Mar</span>'}<span aria-hidden="true">→</span></a></div>`:""}
   ${spon(c)}
   ${c.mine?`<button class="del" type="button" data-del="${esc(c.id)}">Borrar esta cámara</button>`:""}
@@ -2031,7 +2029,7 @@ const R8=d=>["N","NE","E","SE","S","SO","O","NO"][Math.round(((d%360)+360)%360/4
 const RFULL={N:"norte",NE:"nordeste",E:"este",SE:"sudeste",S:"sur",SO:"suroeste",O:"oeste",NO:"noroeste"};
 const n1=x=>x==null?"–":x.toFixed(1).replace(".",",").replace(/^-(0,0)$/,"$1");
 const nSg=x=>(Math.round(x*10)>0?"+":"")+n1(x);
-const SURF_TXT=["Plato","Pobre","Regular","Bueno","Muy bueno","Excelente"];
+const SURF_TXT=["Plato","Pobre","Pobre","Flojo","Flojo","Regular","Regular","Bueno","Bueno","Muy bueno","Excelente"]; // por nota, de 0 a 10
 
 const surfCache={};
 async function loadSurf(c){
@@ -2061,10 +2059,11 @@ function surfRate(x,face){
  const w=angD(x.wd,face),rel=x.ws<8?"flojo":w>=120?"terral":w<=60?"de mar":"cruzado";
  if(rel==="flojo")s+=.5;else if(rel==="terral")s+=x.ws<30?.5:-.5;else if(rel==="de mar")s-=x.ws>20?2:x.ws>12?1:.5;else s-=x.ws>25?1:.5;
  if(hb<.3)s=0;
- return{hb,rate:Math.max(0,Math.min(5,Math.round(s))),wrel:rel};
+ return{hb,rate:Math.max(0,Math.min(10,Math.round(s*2))),wrel:rel};
 }
 const bodyH=h=>h==null?"":h<.3?"plato":h<.5?"a la rodilla":h<.8?"a la cintura":h<1.2?"al pecho":h<1.6?"a la cabeza":h<2.5?"por encima de la cabeza":"grandes, solo para expertos";
-const stars=r=>r==null?"":`<span class="stars" role="img" aria-label="${r} de 5">${"<i class=on></i>".repeat(r)}${"<i></i>".repeat(5-r)}</span>`;
+const surfN=r=>r==null?"":`<span class="sn" style="--c:${lvlCol[lvl(r*10)]}"><i></i><b>${r}</b>/10</span>`;
+const surfNt=r=>`<span class="nt" style="--c:${lvlCol[lvl(r*10)]}"><i></i>Surf <b>${r}</b>/10</span>`;
 const arr=(deg,cls="")=>deg==null?"":`<svg class="ar ${cls}" viewBox="0 0 24 24" style="transform:rotate(${Math.round(deg)}deg)" aria-hidden="true"><path d="M12 3v18M12 21l-5-5M12 21l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 function tideNow(S,i){const v=S.H[i].sl,n=S.H[Math.min(i+1,S.H.length-1)].sl;if(v==null)return"";
  const nx=S.tides.find(t=>t.i>i);return `${n>v?"subiendo":"bajando"}${nx?`, ${nx.hi?"pleamar":"bajamar"} a las ${S.H[nx.i].t.slice(11,16)}`:""}`}
@@ -2125,7 +2124,7 @@ function renderSurf(){
   <div class="tr th" aria-hidden="true"><span>Hora</span><span>Olas</span><span>Periodo</span><span>Viento</span><span>Marea</span><span>Surf</span></div>
   ${Object.entries(byDay).map(([d,l])=>`<div class="td-day">${dayName(d)}${tidesDay[d]?`<small>${tidesDay[d].join(" · ")}</small>`:""}</div>`+l.map(([h,i])=>`<button type="button" class="tr${i===plI?" on":""}" data-hi="${i}">
    <span><span class="vh">${dayName(d)} a las </span>${h.t.slice(11,16)}<span class="vh">:</span></span><span><span class="vh">olas de </span>${n1(h.hb)} m ${arr(h.sd??h.wdir)}</span><span>${h.sp!=null?`<span class="vh">cada </span>${Math.round(h.sp)} s`:`<span aria-hidden="true">–</span>`}</span>
-   <span><span class="vh">, viento </span>${Math.round(h.ws)}<span class="vh"> km/h</span> ${arr(h.wd,h.wrel==="terral"?"good":h.wrel==="de mar"?"bad":"")}<small>${h.wrel}</small></span><span>${h.sl!=null?`<span class="vh">, marea </span>${nSg(h.sl)}<span class="vh"> m</span>`:`<span aria-hidden="true">–</span>`}</span><span>${h.rate!=null?`<span class="vh">, surf ${SURF_TXT[h.rate].toLowerCase()}</span>`:""}${stars(h.rate)}</span></button>`).join("")).join("")}
+   <span><span class="vh">, viento </span>${Math.round(h.ws)}<span class="vh"> km/h</span> ${arr(h.wd,h.wrel==="terral"?"good":h.wrel==="de mar"?"bad":"")}<small>${h.wrel}</small></span><span>${h.sl!=null?`<span class="vh">, marea </span>${nSg(h.sl)}<span class="vh"> m</span>`:`<span aria-hidden="true">–</span>`}</span><span>${h.rate!=null?`<span class="vh">, surf ${SURF_TXT[h.rate].toLowerCase()}</span>`:""}${surfN(h.rate)}</span></button>`).join("")).join("")}
  </div>
  <p class="pl-note">Previsión del modelo de Open-Meteo (datos de Copernicus y servicios meteorológicos), calculada para el mar abierto frente a la playa. La altura en la orilla, la orientación de la playa y la valoración son aproximadas. El modelo no ve el fondo, los bancos de arena ni las corrientes de resaca: báñate con bandera verde y donde haya socorristas.</p>`;
  updSurf();startSim();
@@ -2134,7 +2133,7 @@ function renderSurf(){
 function updSurf(){
  const S=plS,x=S.H[plI];if(!x)return;
  $("plh").textContent=`${dayName(x.day).toLowerCase()==="hoy"?"":dayName(x.day).toLowerCase()+" "}${x.t.slice(11,16)}`;
- $("plr").innerHTML=!isSurf(plC)?"Sin nota de surf":x.rate==null?"Sin datos de olas":`${SURF_TXT[x.rate]} ${stars(x.rate)}`;
+ $("plr").innerHTML=!isSurf(plC)?"Sin nota de surf":x.rate==null?"Sin datos de olas":`${SURF_TXT[x.rate]} ${surfN(x.rate)}`;
  $("plx").textContent=x.hb==null?"":(isSurf(plC)?"":"No es un sitio habitual para surfear. Mar abierto frente a esta costa: ")+`${isSurf(plC)?"Olas":"olas"} ${bodyH(x.hb)} (unos ${n1(x.hb)} m en la orilla), viento ${x.wrel}${x.wrel!=="flojo"?` de ${Math.round(x.ws)} km/h`:""}, marea ${tideNow(S,plI)}.`;
  const row=(t,v,s="")=>`<div><dt>${t}</dt><dd>${v}${s?`<small>${s}</small>`:""}</dd></div>`;
  $("plg").innerHTML=
