@@ -1621,8 +1621,8 @@ function render(){
  const pl=t&&!vis.length&&!onlyFav?qPlace(raw):null;qCur=Array.isArray(pl)?pl:null;
  const ff=vis.filter(c=>favs.has(c.id));
  let h="";
- // favoritas: después de las playas cercanas, para que al cambiar de sitio salga primero lo que hay cerca
- const fh=ff.length&&!onlyFav&&!t?sec("Tus favoritas",ff.length,ff.map(c=>card(c,"f")).join("")):"";
+ // las favoritas solo se ven en su pestaña («Favoritas»), no mezcladas en la lista
+ const fh="";
  if(sortBy==="dist"&&!t&&!onlyFav){
   const a=vis.filter(c=>dist(c)<=radius),b=vis.filter(c=>dist(c)>radius);
   if(a.length)h+=sec(`Cerca de ${origin[0]}`,a.length,a.map(c=>card(c)).join(""));
