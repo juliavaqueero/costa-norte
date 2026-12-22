@@ -41,4 +41,4 @@ Para actualizarlos (un par de veces al año basta, por ejemplo en primavera, ant
 
 Si añades una playa a la web, añádela también a `herramientas/playas.json`. Si en una playa falta un aparcamiento, lo mejor es añadirlo en openstreetmap.org: aparecerá la próxima vez que se pase la herramienta.
 
-Pendiente antes de tener ingresos: ver `LANZAMIENTO.md`.
+
