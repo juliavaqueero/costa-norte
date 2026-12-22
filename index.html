@@ -1074,7 +1074,7 @@ details{border-radius:var(--r)}
 
 <div class="app">
  <div id="mapw"><div id="map" role="region" aria-label="Mapa de las playas"></div>
-  <div class="lgd" aria-hidden="true">Toalla:<span><i style="--c:var(--good)"></i>bien</span><span><i style="--c:var(--mid)"></i>regular</span><span><i style="--c:var(--bad)"></i>mal</span></div>
+  <div class="lgd" aria-hidden="true">Día de playa:<span><i style="--c:var(--good)"></i>bien</span><span><i style="--c:var(--mid)"></i>regular</span><span><i style="--c:var(--bad)"></i>mal</span></div>
   <div class="msgmap" id="mm"></div><div class="mhint" id="mh" aria-hidden="true">Usa dos dedos para mover el mapa</div>
  </div>
  <div class="col">
@@ -1361,14 +1361,18 @@ function dayWin(w){
 }
 const tmaxOf=w=>{const t=dayWin(w).hrs.map(x=>x.tp).filter(Number.isFinite);return t.length?Math.max(...t):w.t};
 function scoreOf(w){if(!w)return null;const{hrs}=dayWin(w);return hrs.length?scoreHrs(hrs,tmaxOf(w)):null}
+/* Nota de un día de playa. Cada cosa (cielo, lluvia, viento y calor) quita un tanto por ciento de lo que queda, en vez de restar
+   puntos fijos: así un mal día no se hunde a 0 en todas partes y se sigue viendo qué playa está mejor.
+   Por dentro va de 0 a 100 para ordenar con detalle; en pantalla sale de 0 a 10 (n10). */
 function scoreHrs(hrs,t){
- const avg=k=>hrs.reduce((s,x)=>s+(x[k]??0),0)/hrs.length;
- const s=100-avg("cc")*.55-avg("pp")*.6-Math.max(0,avg("ws")-18)*1.6-(t<16?(16-t)*2:0);
- return Math.round(Math.max(0,Math.min(100,s)));
+ const avg=k=>hrs.reduce((s,x)=>s+(x[k]??0),0)/hrs.length,f=x=>Math.max(0,Math.min(1,x));
+ const s=(1-.45*f(avg("cc")/100))*(1-.5*f(avg("pp")/100))*(1-.5*f((avg("ws")-15)/35))*(.25+.75*f((t-8)/14));
+ return Math.round(100*s**.85);
 }
-const lvl=s=>s==null?"":s>=65?"good":s>=40?"mid":"bad";
+const n10=s=>Math.round(s/10);
+const lvl=s=>s==null?"":s>=65?"good":s>=45?"mid":"bad";
 const lvlCol={good:"var(--good)",mid:"var(--mid)",bad:"var(--bad)","":"var(--line)"};
-const LVL={good:"buen día de toalla",mid:"día de toalla regular",bad:"mal día de toalla"};
+const LVL={good:"buen día de playa",mid:"día de playa regular",bad:"mal día de playa"};
 const lvlTxt=(l,when)=>!l?"":when==="mañana"?"Mañana, "+LVL[l]:LVL[l][0].toUpperCase()+LVL[l].slice(1);
 function bestHours(w){
  const{when,hrs}=dayWin(w);if(hrs.length<2)return"";
@@ -1496,10 +1500,10 @@ function nextDays(near,after){
 async function showNext(near,when){
  const me=nextN,el=$("vs").querySelector(".vt"),day=madNow().slice(0,10),after=when==="mañana"?new Date(Date.parse(day+"T12:00Z")+864e5).toISOString().slice(0,10):day;
  try{const L=await nextDays(near,after);if(me!==nextN||!el.isConnected)return;
-  const g=L.find(x=>x.s>=65)||L.find(x=>x.s>=40),b=g||[...L].sort((x,y)=>y.s-x.s)[0];if(!b){el.remove();return}
+  const g=L.find(x=>x.s>=65)||L.find(x=>x.s>=45),b=g||[...L].sort((x,y)=>y.s-x.s)[0];if(!b){el.remove();return}
   const D=new Intl.DateTimeFormat("es-ES",{weekday:"long",day:"numeric",timeZone:"UTC"}).format(new Date(b.d+"T12:00Z")).replace(","," ").replace(/\s+/g," ");
-  el.innerHTML=g?`Para la toalla, mejor el <b>${esc(D)}</b>: ${b.s} sobre 100 en ${esc(b.c.n)}.`:`Para la toalla no se ve un día bueno esta semana. El mejor, el <b>${esc(D)}</b>: ${b.s} sobre 100.`;
- }catch{if(me===nextN)el.textContent="Para la toalla, hoy no acompaña el tiempo."}}
+  el.innerHTML=g?`Para ir a la playa, mejor el <b>${esc(D)}</b>: un ${n10(b.s)} sobre 10 en ${esc(b.c.n)}.`:`Esta semana no se ve un buen día de playa. El mejor, el <b>${esc(D)}</b>: un ${n10(b.s)} sobre 10 en ${esc(b.c.n)}.`;
+ }catch{if(me===nextN)el.textContent="Para día de playa, no acompaña el tiempo."}}
 /* Surf en la portada: solo playas donde se surfea de verdad (no puertos ni rías). Con el tiempo ya cargado se eligen las
    cuatro que mejor pintan y de esas se pide el parte completo, el mismo que sale en la ficha. */
 const SURFB=new Set("corrubedo razo coruna pantin foz penarronda serantes tapia frejulfe navia salinas xago xivares sanlorenzo espana rodiles espasa vega ribadesella sanantolin andrin sanvicente oyambre comillas cobreces suances liencres sjcanal sardinero somo arnuero berria laredo laarena sopelana bakio mundaka laga deba zumaia zarautz orio zurriola hondarribia".split(" "));
@@ -1525,20 +1529,20 @@ function verdict(){if(dlg.open)vwx();
  near.sort((a,b)=>scoreOf(WX[b.id])-scoreOf(WX[a.id])||dist(a)-dist(b));
  const any=Object.values(WX)[0],hora=any?any.time.slice(11,16):"",when=dayWin(any).when;
  if(!near.length){vt.textContent="Ninguna playa tan cerca";vs.textContent=`No hay cámaras a menos de ${radius} km de ${origin[0]}. Escribe más kilómetros arriba o deja la casilla vacía para ver toda la costa.`;cmp.innerHTML="";hg.hidden=true;return}
- // en grande va siempre una playa: la mejor para la toalla o, si ninguna llega a «regular», la mejor para surfear
- const top=near[0],bs=scoreOf(WX[top.id]),bad=bs<40;nextN++;
+ // en grande va siempre una playa: la mejor para día de playa o, si ninguna llega a «regular», la mejor para surfear
+ const top=near[0],bs=scoreOf(WX[top.id]),bad=bs<45;nextN++;
  const surf=near.filter(c=>SURFB.has(c.id)&&WX[c.id].wave!=null).map(c=>({c,g:surfGuess(c)})).sort((a,b)=>b.g-a.g||dist(a.c)-dist(b.c));
  const hc=bad&&surf[0]?.g>=2?surf[0].c:top;vt.textContent=hc.n;
  if(when==="mañana")vk.textContent="Para mañana · "+vk.textContent;
  const bw=WX[top.id],bh=bestHours(bw),d=Math.round(dist(top));
  const sol=when==="mañana"
-  ?`Hoy ya es tarde para ir a la playa. Mañana, para la toalla, la mejor será ${top.n}, a ${d} km: hasta ${Math.round(tmaxOf(bw))}°, ${skyOf(bw).toLowerCase()} y viento de unos ${Math.round(dayWin(bw).hrs.reduce((s,x)=>s+x.ws,0)/dayWin(bw).hrs.length)} km/h${bh?"; "+bh:""}.`
-  :`Para la toalla, la mejor ahora es ${top.n}, a ${d} km: ${Math.round(bw.t)}°, ${WMO(bw.wc)[0].toLowerCase()} y viento de ${Math.round(bw.ws)} km/h${bh?"; "+bh:""}.`;
- const L=[`<span class="vn vw">Mirando las olas…</span>`,`<span class="vn vt">${bad?"Buscando el mejor día de toalla…":esc(sol)}</span>`];
+  ?`Hoy ya es tarde para ir a la playa. La mejor mañana será ${top.n}, a ${d} km: hasta ${Math.round(tmaxOf(bw))}°, ${skyOf(bw).toLowerCase()} y viento de unos ${Math.round(dayWin(bw).hrs.reduce((s,x)=>s+x.ws,0)/dayWin(bw).hrs.length)} km/h${bh?"; "+bh:""}.`
+  :`Para ir a la playa, la mejor ahora es ${top.n}, a ${d} km: ${Math.round(bw.t)}°, ${WMO(bw.wc)[0].toLowerCase()} y viento de ${Math.round(bw.ws)} km/h${bh?"; "+bh:""}.`;
+ const L=[`<span class="vn vw">Mirando las olas…</span>`,`<span class="vn vt">${bad?"Buscando el mejor día de playa…":esc(sol)}</span>`];
  vs.innerHTML=(bad?L:L.reverse()).join("");
  setHero(hc);if(bad)showNext(near,when);showSurf(surf.map(x=>x.c),when,bad,top);
- cmp.innerHTML=`<h2>Mejores playas para la toalla, de 0 a 100${when==="mañana"?" para mañana":""} · datos de las ${esc(hora)}</h2>`+near.slice(0,4).map((c,i)=>{const b=WX[c.id],s=scoreOf(b);
-  return`<div class="row${!i&&!bad?" win":""}"><span class="rn"><button class="lnk" data-go="${esc(c.id)}">${esc(c.n)}</button></span><span class="bar"><i style="width:${Math.max(3,s)}%"></i></span><b>${s}</b>
+ cmp.innerHTML=`<h2>Mejores playas ${when==="mañana"?"mañana":"hoy"}, de 0 a 10 · datos de las ${esc(hora)}</h2>`+near.slice(0,4).map((c,i)=>{const b=WX[c.id],s=scoreOf(b);
+  return`<div class="row${!i&&!bad?" win":""}"><span class="rn"><button class="lnk" data-go="${esc(c.id)}">${esc(c.n)}</button></span><span class="bar"><i style="width:${Math.max(3,s)}%"></i></span><b>${n10(s)}</b>
   <span class="best">${esc(c.t)} · ${Math.round(dist(c))} km · ${when==="mañana"?"hasta "+Math.round(tmaxOf(b)):Math.round(b.t)}°</span></div>`}).join("");
 }
 $("hgo").addEventListener("click",e=>openViewer(e.currentTarget.dataset.open));
