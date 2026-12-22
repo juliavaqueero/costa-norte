@@ -691,7 +691,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
 :root{color-scheme:light;
 --bg:#ffffff;--panel:#ffffff;--soft:#f1f5f9;--ink:#0d1f33;--mute:#5d6b7a;--line:#dfe5ec;
---navy:#002d55;--sea:#7fb8dc;--red:#d93a3a;--good:#2f7fc1;--mid:#9aa8b6;--bad:#5b6b7c;--land:#eef1f3}
+--navy:#002d55;--sea:#7fb8dc;--red:#d93a3a;--good:#2f7fc1;--mid:#e5a100;--bad:#c8402f;--land:#eef1f3}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -788,7 +788,7 @@ h1,h2,h3{margin:0;font-weight:500;line-height:1.08}
 .cap .t svg{width:24px;height:24px}
 .tag{position:absolute;left:12px;top:12px;z-index:1;background:#002d55b8;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;font-size:13px;font-weight:600;padding:4px 10px;border-radius:3px;display:flex;gap:7px;align-items:center}
 .tag b{width:7px;height:7px;border-radius:50%;background:var(--red)}
-.aer{position:absolute;right:12px;top:52px;z-index:1;font-size:12px;color:#ffffffcc}
+.aer{position:absolute;right:12px;top:54px;z-index:1;font-size:12px;line-height:1.4;color:#fff;background:#002d55cc;padding:2px 9px;border-radius:999px}
 .play{position:absolute;left:50%;top:42%;z-index:1;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;border:1.5px solid #ffffffb3;background:#0000004d;display:grid;place-items:center;transition:background .2s}
 .pic:hover .play{background:#fff}.pic:hover .play path{fill:#000}
 .play svg{width:20px;height:20px;margin-left:3px}
@@ -802,6 +802,7 @@ h1,h2,h3{margin:0;font-weight:500;line-height:1.08}
 .src button,.src a{min-height:36px;padding:0 11px;border-radius:4px;border:1px solid var(--line);background:none;font-size:14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:7px;color:var(--ink)}
 .src button:hover,.src a:hover{border-color:var(--navy);color:var(--navy)}
 .spn{border-top:1px solid var(--line);padding-top:8px;margin-top:2px;display:grid;gap:2px}.spn small{color:var(--mute);font-size:12px;letter-spacing:.04em;text-transform:uppercase}.spn a{display:flex;gap:8px;align-items:baseline;min-height:32px;font-size:14px;color:var(--ink);text-decoration:none}.spn a i{font-style:normal;color:var(--mute);width:6.4em;flex:none}.spn a span{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.spn a:hover b{text-decoration:underline}
+@media(max-width:560px){.spn{gap:8px}.spn a{flex-wrap:wrap;gap:0 8px;padding:4px 0}.spn a b{flex:1}.spn a span{flex:0 0 100%;padding-left:calc(6.4em + 8px);white-space:normal}}
 .src b{width:6px;height:6px;border-radius:50%;background:var(--red)}
 .del{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;font-size:14px;padding:0;align-self:start;min-height:36px}
 #empty{color:var(--mute);padding:30px 0;display:none}
@@ -814,7 +815,7 @@ h1,h2,h3{margin:0;font-weight:500;line-height:1.08}
 .pin.dot{border-radius:50%;background:var(--c);border-color:#fff}
 .pin.dim{opacity:.8}
 .pin.hl{background:var(--navy);color:#fff;border-color:var(--navy);z-index:9999!important}
-.me{background:var(--red);border:3px solid #fff;border-radius:50%;box-shadow:0 1px 6px #0008}
+.me{background:var(--navy);border:3px solid #fff;border-radius:50%;box-shadow:0 1px 6px #0008}
 .leaflet-popup-content-wrapper{border-radius:6px}
 .pop{width:220px}
 .pop img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;display:block;background:var(--soft)}
@@ -879,7 +880,7 @@ dialog::backdrop{background:#002d55a6}
 
 .surfl{display:inline-flex;gap:6px;align-items:center;min-height:36px;font-size:15px;font-weight:600;color:var(--navy);text-decoration:none}.surfl:hover{text-decoration:underline;text-underline-offset:3px}
 .pop .psurf{display:block;margin-top:8px;font-weight:600;color:var(--navy);font-size:14px}
-#pl{width:min(1000px,96vw);height:94vh;max-height:94vh}
+#pl{width:min(1000px,96vw);height:94vh;max-height:94vh;overflow:hidden}
 #pl .plw{height:100%;overflow:auto;overscroll-behavior:contain}
 #pl .dh{position:sticky;top:0;background:#fff;z-index:2;border-bottom:1px solid var(--line)}
 #pl .k{margin:0 0 2px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
@@ -974,12 +975,13 @@ dialog::backdrop{background:#002d55a6}
 /* portada: más baja, titular grande y la comparación en una tarjeta blanca */
 .hero{min-height:clamp(380px,54vh,560px)}
 #vk{font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#e6edf3}
-#vt{font-size:clamp(2.75rem,7vw,6.5rem);line-height:.98;letter-spacing:-.02em}
+#vt{font-size:clamp(2.5rem,5.6vw,5.25rem);line-height:1;text-wrap:balance;overflow-wrap:break-word;letter-spacing:-.02em}
 #vs{color:#e6edf3}
+#vs .vn{display:block}#vs .vn+.vn{margin-top:10px}#vs .vn b,#vs .vn a{color:#fff;font-weight:600}
 .cta{border-radius:999px}
 .cmp{background:#fff;color:var(--ink);border:0;border-radius:var(--r);box-shadow:0 20px 44px #001e3a38;-webkit-backdrop-filter:none;backdrop-filter:none;padding:20px 22px}
 .cmp h2{color:var(--mute);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
-.cmp .row .rn{color:var(--navy)}
+.cmp .row{grid-template-columns:minmax(0,1fr) 5.5em 2.2em}.cmp .row .best{grid-column:1/-1}.cmp .row .rn{color:var(--navy)}
 .cmp .row .bar{background:var(--soft)}.cmp .row .bar i{background:#b3bfcb}.cmp .row.win .bar i{background:var(--navy)}
 .cmp .row b{color:var(--navy)}.cmp .row .best{color:var(--mute)}
 .cmp .lnk{color:var(--navy);text-decoration-color:#002d5566}.cmp .lnk:hover{text-decoration-color:var(--navy)}
@@ -1072,7 +1074,7 @@ details{border-radius:var(--r)}
 
 <div class="app">
  <div id="mapw"><div id="map" role="region" aria-label="Mapa de las playas"></div>
-  <div class="lgd" aria-hidden="true"><span><i style="--c:var(--good)"></i>Buen día</span><span><i style="--c:var(--mid)"></i>Regular</span><span><i style="--c:var(--bad)"></i>Mal día</span></div>
+  <div class="lgd" aria-hidden="true">Toalla:<span><i style="--c:var(--good)"></i>bien</span><span><i style="--c:var(--mid)"></i>regular</span><span><i style="--c:var(--bad)"></i>mal</span></div>
   <div class="msgmap" id="mm"></div><div class="mhint" id="mh" aria-hidden="true">Usa dos dedos para mover el mapa</div>
  </div>
  <div class="col">
@@ -1104,7 +1106,7 @@ details{border-radius:var(--r)}
    </form>
   </details>
 
-  <footer><svg aria-hidden="true" viewBox="-20 -830 8751 960"><g transform="translate(0,-790) scale(0.9713)"><path fill="currentColor" transform="translate(0,906) scale(0.100000,-0.100000)" d="M15200 7260 c-118 -4 -249 -12 -290 -18 -41 -6 -140 -18 -220 -27 -204 -22 -439 -58 -595 -91 -38 -8 -101 -22 -140 -30 -96 -20 -167 -39 -330 -89 -77 -24 -167 -50 -200 -60 -114 -32 -160 -47 -272 -89 -21 -8 -78 -29 -128 -46 -115 -42 -311 -117 -350 -134 -16 -8 -55 -24 -85 -36 -85 -35 -148 -64 -385 -181 -218 -108 -441 -224 -515 -269 -8 -5 -100 -60 -205 -121 -104 -62 -235 -143 -290 -179 -114 -76 -221 -145 -280 -180 -22 -13 -78 -53 -125 -89 -46 -36 -97 -74 -113 -84 -95 -59 -731 -546 -852 -653 -38 -33 -101 -85 -140 -114 -88 -67 -280 -226 -365 -303 -36 -33 -101 -87 -145 -120 -97 -73 -242 -194 -310 -258 -80 -75 -281 -238 -355 -289 -19 -13 -67 -55 -106 -92 -39 -37 -95 -87 -126 -110 -87 -68 -258 -203 -411 -327 -78 -63 -191 -151 -252 -196 -60 -46 -137 -106 -170 -133 -33 -28 -94 -74 -135 -103 -41 -29 -154 -112 -250 -184 -168 -126 -314 -227 -448 -311 -35 -21 -100 -65 -144 -98 -88 -63 -132 -91 -333 -214 -135 -83 -393 -232 -401 -232 -2 0 -22 -11 -44 -25 -22 -14 -124 -68 -227 -121 -104 -53 -206 -107 -228 -119 -22 -12 -83 -41 -135 -64 -52 -24 -119 -54 -148 -67 -29 -13 -56 -24 -60 -24 -5 0 -60 -22 -123 -48 -299 -127 -361 -150 -659 -247 -183 -60 -234 -74 -365 -106 -44 -11 -105 -26 -135 -34 -82 -22 -330 -71 -450 -89 -58 -9 -145 -23 -195 -31 -100 -16 -294 -38 -490 -57 -365 -33 -999 -5 -1373 61 -31 6 -116 20 -187 31 -115 18 -273 54 -455 104 -30 8 -116 35 -190 60 -230 78 -209 54 78 -90 219 -109 544 -242 752 -307 230 -73 572 -151 800 -183 58 -8 139 -19 180 -25 635 -88 1557 -55 2205 80 61 13 359 79 435 96 278 63 904 259 1280 399 25 10 56 21 70 26 35 12 98 37 315 124 105 43 206 83 225 90 65 24 244 98 300 123 30 13 69 30 85 37 17 8 71 31 120 51 50 21 113 48 140 60 28 12 86 37 130 56 44 18 85 36 90 39 6 4 48 23 95 43 47 19 184 76 305 127 121 50 236 98 255 105 125 46 187 70 245 93 77 31 310 117 410 151 76 27 184 63 605 203 19 6 51 15 70 19 19 4 105 25 190 47 232 59 360 89 508 117 74 14 137 27 141 29 29 18 564 66 746 66 229 0 556 -30 720 -67 234 -52 272 -61 420 -105 361 -107 654 -241 1250 -573 28 -15 150 -88 272 -161 122 -74 224 -134 227 -134 2 0 72 -40 155 -90 83 -49 153 -90 156 -90 3 0 74 -40 159 -90 85 -49 156 -90 158 -90 3 0 65 -33 139 -73 139 -77 270 -141 449 -222 58 -26 152 -70 210 -97 58 -27 132 -61 165 -74 33 -14 79 -34 102 -44 41 -19 60 -26 328 -122 921 -329 1770 -477 2880 -504 506 -12 1213 40 1780 131 388 63 564 96 900 169 66 15 152 33 190 42 39 8 95 21 125 29 30 8 118 31 195 50 201 50 395 102 462 123 32 10 87 27 123 37 160 44 386 113 645 196 154 49 305 97 335 106 30 8 89 28 130 43 41 15 163 55 270 89 107 34 211 68 230 75 19 7 62 21 95 31 33 9 76 23 95 31 32 12 279 91 515 164 50 15 142 42 205 60 105 29 242 70 360 106 25 7 77 20 115 29 78 18 156 38 243 60 31 8 116 29 187 45 72 17 146 34 165 40 195 52 831 153 1145 182 187 17 993 17 1215 0 754 -58 1458 -239 2268 -583 164 -70 441 -209 560 -281 94 -57 95 -42 6 44 -382 369 -928 720 -1559 1003 -34 15 -172 70 -225 90 -19 7 -71 27 -115 45 -44 18 -96 38 -115 45 -42 16 -420 124 -470 135 -19 4 -78 17 -130 30 -154 35 -214 48 -307 65 -49 8 -124 22 -168 30 -454 84 -1210 113 -1725 66 -376 -35 -453 -43 -540 -57 -52 -8 -142 -21 -200 -30 -58 -9 -123 -19 -145 -24 -22 -5 -98 -18 -170 -30 -169 -27 -285 -47 -365 -64 -36 -8 -101 -21 -145 -30 -204 -40 -277 -56 -370 -79 -55 -14 -152 -37 -215 -52 -314 -74 -586 -141 -835 -206 -155 -40 -604 -151 -765 -189 -74 -17 -207 -49 -295 -70 -88 -21 -176 -41 -195 -45 -19 -3 -64 -12 -100 -20 -36 -8 -105 -21 -155 -30 -49 -9 -121 -22 -160 -30 -38 -7 -110 -21 -160 -30 -985 -178 -1983 -220 -2740 -114 -342 48 -627 100 -845 156 -52 14 -111 28 -130 32 -19 4 -62 17 -95 28 -33 12 -118 40 -190 63 -335 107 -680 262 -965 433 -499 301 -859 641 -1100 1042 -58 96 -117 211 -130 254 -5 14 -18 51 -30 81 -136 348 -155 776 -47 1085 138 397 342 650 722 897 544 353 1505 366 2270 32 55 -24 103 -44 108 -44 17 0 271 -132 383 -199 65 -39 126 -76 134 -81 145 -87 265 -176 535 -399 149 -123 449 -441 558 -592 79 -109 55 39 -52 328 -16 45 -34 90 -40 100 -5 10 -50 101 -100 203 -252 517 -722 1043 -1244 1396 -127 85 -204 135 -247 159 -25 14 -52 30 -60 35 -117 75 -419 226 -650 325 -152 65 -509 184 -715 238 -151 40 -298 70 -590 122 -356 63 -854 92 -1305 75z"/></g><path fill="currentColor" transform="translate(3268,0)" d="M398.25 10.5Q320.75 10.5 254.75 -17.0Q188.75 -44.5 139.5 -94.125Q90.25 -143.75 63.375 -209.75Q36.5 -275.75 36.5 -351.75Q36.5 -428.0 63.375 -493.875Q90.25 -559.75 139.375 -608.75Q188.5 -657.75 254.375 -685.625Q320.25 -713.5 397.75 -713.5Q482.25 -713.5 546.0 -686.0Q609.75 -658.5 658.5 -611.0L566.75 -519.0Q537.5 -551.0 495.5 -569.0Q453.5 -587.0 397.75 -587.0Q348.75 -587.0 308.125 -570.25Q267.5 -553.5 237.875 -522.125Q208.25 -490.75 192.125 -447.375Q176 -404 176.0 -351.75Q176.0 -299.25 192.125 -255.875Q208.25 -212.5 237.875 -181.125Q267.5 -149.75 308.125 -132.875Q348.75 -116.0 397.75 -116.0Q457 -116 499.25 -134.125Q541.5 -152.25 571.25 -184.5L663.25 -92.5Q614.0 -44.25 548.75 -16.875Q483.5 10.5 398.25 10.5ZM962.5 10.5Q889.75 10.5 831.125 -23.0Q772.5 -56.5 738.25 -114.0Q704.0 -171.5 704.0 -242.5Q704.0 -313.5 738.125 -370.0Q772.25 -426.5 830.875 -460.0Q889.5 -493.5 962.25 -493.5Q1035.75 -493.5 1094.25 -460.375Q1152.75 -427.25 1187.0 -370.375Q1221.25 -313.5 1221.25 -242.5Q1221.25 -171.5 1187.125 -114.0Q1153.0 -56.5 1094.5 -23.0Q1036.0 10.5 962.5 10.5ZM962.25 -112.0Q999.25 -112.0 1027.5 -128.5Q1055.75 -145.0 1071.375 -174.625Q1087.0 -204.25 1087.0 -242.25Q1087.0 -280.25 1070.875 -309.125Q1054.75 -338.0 1027.0 -354.5Q999.25 -371.0 962.25 -371.0Q926.25 -371.0 898.0 -354.375Q869.75 -337.75 854.0 -308.875Q838.25 -280.0 838.25 -242.0Q838.25 -204.25 854.0 -174.625Q869.75 -145.0 898.0 -128.5Q926.25 -112.0 962.25 -112.0ZM1463.25 11.25Q1421.75 11.25 1382.5 0.375Q1343.25 -10.5 1310.125 -30.375Q1277.0 -50.25 1253 -78L1331.25 -157.0Q1356.0 -129.25 1388.75 -114.875Q1421.5 -100.5 1461.5 -100.5Q1493.5 -100.5 1510.125 -109.875Q1526.75 -119.25 1526.75 -137.0Q1526.75 -157.0 1509.125 -167.75Q1491.5 -178.5 1463.75 -186.375Q1436.0 -194.25 1405.25 -203.375Q1374.5 -212.5 1346.625 -228.25Q1318.75 -244.0 1301.25 -271.625Q1283.75 -299.25 1283.75 -343.0Q1283.75 -389.25 1306.5 -423.125Q1329.25 -457.0 1371.0 -475.875Q1412.75 -494.75 1470.0 -494.75Q1529.75 -494.75 1578.375 -473.875Q1627 -453 1658.5 -411.25L1580.0 -332.25Q1558.0 -358.75 1530.25 -370.875Q1502.5 -383.0 1471.25 -383.0Q1441.75 -383.0 1426.375 -374.125Q1411.0 -365.25 1411 -349Q1411.0 -331.25 1428.5 -321.25Q1446.0 -311.25 1473.75 -303.75Q1501.5 -296.25 1532.125 -286.625Q1562.75 -277.0 1590.5 -260.125Q1618.25 -243.25 1635.75 -215.25Q1653.25 -187.25 1653.25 -142.5Q1653.25 -71.75 1602.0 -30.25Q1550.75 11.25 1463.25 11.25ZM1803.5 0.0V-683.5H1935.0V0ZM1691 -368V-483H2047.5V-368.0ZM2315.5 10.0Q2249.5 10.0 2196.875 -23.0Q2144.25 -56.0 2113.875 -112.75Q2083.5 -169.5 2083.5 -240.75Q2083.5 -312.75 2113.875 -369.625Q2144.25 -426.5 2196.875 -459.75Q2249.5 -493.0 2315.5 -493.0Q2367.5 -493.0 2408.5 -471.75Q2449.5 -450.5 2474.375 -413.25Q2499.25 -376.0 2501.0 -328.5V-154.5Q2499.25 -107.0 2474.75 -69.75Q2450.25 -32.5 2408.875 -11.25Q2367.5 10.0 2315.5 10.0ZM2340 -111Q2395 -111 2428.75 -147.625Q2462.5 -184.25 2462.5 -241.5Q2462.5 -280.0 2447.25 -309.375Q2432.0 -338.75 2404.5 -355.375Q2377 -372 2340.25 -372.0Q2304.25 -372.0 2276.75 -355.375Q2249.25 -338.75 2233.375 -309.25Q2217.5 -279.75 2217.5 -241.5Q2217.5 -203.25 2233.25 -173.75Q2249.0 -144.25 2276.625 -127.625Q2304.25 -111.0 2340 -111ZM2455.75 0.0V-129.75L2476.75 -247.5L2455.75 -364.25V-483.0H2586V0ZM2894.75 0.0V-703.0H2989.75L3031.0 -566.5V0ZM3381 0 2963.5 -540.0 2989.75 -703.0 3407.25 -163.0ZM3381 0 3342.25 -131.75V-703.0H3478.5V0.0ZM3826.5 10.5Q3753.75 10.5 3695.125 -23.0Q3636.5 -56.5 3602.25 -114.0Q3568.0 -171.5 3568.0 -242.5Q3568.0 -313.5 3602.125 -370.0Q3636.25 -426.5 3694.875 -460.0Q3753.5 -493.5 3826.25 -493.5Q3899.75 -493.5 3958.25 -460.375Q4016.75 -427.25 4051.0 -370.375Q4085.25 -313.5 4085.25 -242.5Q4085.25 -171.5 4051.125 -114.0Q4017.0 -56.5 3958.5 -23.0Q3900.0 10.5 3826.5 10.5ZM3826.25 -112.0Q3863.25 -112.0 3891.5 -128.5Q3919.75 -145.0 3935.375 -174.625Q3951.0 -204.25 3951.0 -242.25Q3951.0 -280.25 3934.875 -309.125Q3918.75 -338.0 3891.0 -354.5Q3863.25 -371.0 3826.25 -371.0Q3790.25 -371.0 3762.0 -354.375Q3733.75 -337.75 3718.0 -308.875Q3702.25 -280.0 3702.25 -242.0Q3702.25 -204.25 3718.0 -174.625Q3733.75 -145.0 3762.0 -128.5Q3790.25 -112.0 3826.25 -112.0ZM4160.5 0.0V-483.0H4292V0ZM4292.0 -266.75 4240.75 -301.25Q4250.25 -389.5 4293.248466257668 -441.25Q4336.246932515337 -493.0 4416.75 -493.0Q4452.25 -493.0 4480.125 -481.25Q4508.0 -469.5 4530.5 -444.0L4449.0 -349.5Q4437.5 -362.0 4422.097222222223 -367.875Q4406.694444444444 -373.75 4386.5 -373.75Q4344.5 -373.75 4318.25 -347.562893081761Q4292.0 -321.37578616352204 4292.0 -266.75ZM4657.5 0.0V-683.5H4789.0V0ZM4545 -368V-483H4901.5V-368.0ZM5198.75 10.5Q5123.25 10.5 5063.875 -22.0Q5004.5 -54.5 4970.25 -111.875Q4936.0 -169.25 4936.0 -241.5Q4936.0 -313.5 4969.625 -370.375Q5003.25 -427.25 5061.125 -460.375Q5119.0 -493.5 5190.25 -493.5Q5259.75 -493.5 5313.125 -462.375Q5366.5 -431.25 5397.0 -376.75Q5427.5 -322.25 5427.5 -252.5Q5427.5 -239.75 5426.0 -226.25Q5424.5 -212.75 5421 -196L5014.5 -195.25V-292.75L5360.0 -293.5L5306.5 -253.25Q5305.0 -296.25 5291.375 -325.125Q5277.75 -354.0 5252.375 -369.25Q5227.0 -384.5 5189.75 -384.5Q5150.75 -384.5 5122.0 -367.25Q5093.25 -350.0 5077.625 -318.625Q5062.0 -287.25 5062.0 -243.5Q5062.0 -199.5 5078.625 -167.125Q5095.25 -134.75 5126.0 -117.375Q5156.75 -100.0 5198 -100Q5234.5 -100.0 5264.75 -112.625Q5295.0 -125.25 5317.0 -150.25L5394.0 -72.75Q5358.5 -31.5 5308.0 -10.5Q5257.5 10.5 5198.75 10.5Z"/></svg><p>Cámaras: MeteoGalicia, Puertos de Cantabria, Autoridad Portuaria de Santander, Diputación Foral de Gipuzkoa, Ayuntamiento de Gijón, <a href="https://www.webcamsdeasturias.com/">Webcams de Asturias</a>, <a href="https://www.hispacams.com/">Hispacams</a>, <a href="https://www.webcamsencantabria.com/">Webcams en Cantabria</a> y Tend Networks (CC BY 4.0) y otros; cada cámara es de su dueño y enlaza a su web. Tiempo y olas: <a href="https://open-meteo.com/">Open-Meteo</a>. Mapa y fotos aéreas: © Instituto Geográfico Nacional (PNOA), CC BY 4.0. La valoración junta nubes, lluvia, viento y temperatura de las próximas 6 horas; las distancias son aproximadas por carretera.</p><div class="leg"><a href="anunciate.html">Anúnciate en Costa Norte</a><button type="button" data-leg="aviso">Aviso legal</button><button type="button" data-leg="priv">Privacidad</button><button type="button" data-leg="cook">Cookies</button><button type="button" data-leg="cams">Cámaras y retirada</button></div></footer>
+  <footer><svg aria-hidden="true" viewBox="-20 -830 8751 960"><g transform="translate(0,-790) scale(0.9713)"><path fill="currentColor" transform="translate(0,906) scale(0.100000,-0.100000)" d="M15200 7260 c-118 -4 -249 -12 -290 -18 -41 -6 -140 -18 -220 -27 -204 -22 -439 -58 -595 -91 -38 -8 -101 -22 -140 -30 -96 -20 -167 -39 -330 -89 -77 -24 -167 -50 -200 -60 -114 -32 -160 -47 -272 -89 -21 -8 -78 -29 -128 -46 -115 -42 -311 -117 -350 -134 -16 -8 -55 -24 -85 -36 -85 -35 -148 -64 -385 -181 -218 -108 -441 -224 -515 -269 -8 -5 -100 -60 -205 -121 -104 -62 -235 -143 -290 -179 -114 -76 -221 -145 -280 -180 -22 -13 -78 -53 -125 -89 -46 -36 -97 -74 -113 -84 -95 -59 -731 -546 -852 -653 -38 -33 -101 -85 -140 -114 -88 -67 -280 -226 -365 -303 -36 -33 -101 -87 -145 -120 -97 -73 -242 -194 -310 -258 -80 -75 -281 -238 -355 -289 -19 -13 -67 -55 -106 -92 -39 -37 -95 -87 -126 -110 -87 -68 -258 -203 -411 -327 -78 -63 -191 -151 -252 -196 -60 -46 -137 -106 -170 -133 -33 -28 -94 -74 -135 -103 -41 -29 -154 -112 -250 -184 -168 -126 -314 -227 -448 -311 -35 -21 -100 -65 -144 -98 -88 -63 -132 -91 -333 -214 -135 -83 -393 -232 -401 -232 -2 0 -22 -11 -44 -25 -22 -14 -124 -68 -227 -121 -104 -53 -206 -107 -228 -119 -22 -12 -83 -41 -135 -64 -52 -24 -119 -54 -148 -67 -29 -13 -56 -24 -60 -24 -5 0 -60 -22 -123 -48 -299 -127 -361 -150 -659 -247 -183 -60 -234 -74 -365 -106 -44 -11 -105 -26 -135 -34 -82 -22 -330 -71 -450 -89 -58 -9 -145 -23 -195 -31 -100 -16 -294 -38 -490 -57 -365 -33 -999 -5 -1373 61 -31 6 -116 20 -187 31 -115 18 -273 54 -455 104 -30 8 -116 35 -190 60 -230 78 -209 54 78 -90 219 -109 544 -242 752 -307 230 -73 572 -151 800 -183 58 -8 139 -19 180 -25 635 -88 1557 -55 2205 80 61 13 359 79 435 96 278 63 904 259 1280 399 25 10 56 21 70 26 35 12 98 37 315 124 105 43 206 83 225 90 65 24 244 98 300 123 30 13 69 30 85 37 17 8 71 31 120 51 50 21 113 48 140 60 28 12 86 37 130 56 44 18 85 36 90 39 6 4 48 23 95 43 47 19 184 76 305 127 121 50 236 98 255 105 125 46 187 70 245 93 77 31 310 117 410 151 76 27 184 63 605 203 19 6 51 15 70 19 19 4 105 25 190 47 232 59 360 89 508 117 74 14 137 27 141 29 29 18 564 66 746 66 229 0 556 -30 720 -67 234 -52 272 -61 420 -105 361 -107 654 -241 1250 -573 28 -15 150 -88 272 -161 122 -74 224 -134 227 -134 2 0 72 -40 155 -90 83 -49 153 -90 156 -90 3 0 74 -40 159 -90 85 -49 156 -90 158 -90 3 0 65 -33 139 -73 139 -77 270 -141 449 -222 58 -26 152 -70 210 -97 58 -27 132 -61 165 -74 33 -14 79 -34 102 -44 41 -19 60 -26 328 -122 921 -329 1770 -477 2880 -504 506 -12 1213 40 1780 131 388 63 564 96 900 169 66 15 152 33 190 42 39 8 95 21 125 29 30 8 118 31 195 50 201 50 395 102 462 123 32 10 87 27 123 37 160 44 386 113 645 196 154 49 305 97 335 106 30 8 89 28 130 43 41 15 163 55 270 89 107 34 211 68 230 75 19 7 62 21 95 31 33 9 76 23 95 31 32 12 279 91 515 164 50 15 142 42 205 60 105 29 242 70 360 106 25 7 77 20 115 29 78 18 156 38 243 60 31 8 116 29 187 45 72 17 146 34 165 40 195 52 831 153 1145 182 187 17 993 17 1215 0 754 -58 1458 -239 2268 -583 164 -70 441 -209 560 -281 94 -57 95 -42 6 44 -382 369 -928 720 -1559 1003 -34 15 -172 70 -225 90 -19 7 -71 27 -115 45 -44 18 -96 38 -115 45 -42 16 -420 124 -470 135 -19 4 -78 17 -130 30 -154 35 -214 48 -307 65 -49 8 -124 22 -168 30 -454 84 -1210 113 -1725 66 -376 -35 -453 -43 -540 -57 -52 -8 -142 -21 -200 -30 -58 -9 -123 -19 -145 -24 -22 -5 -98 -18 -170 -30 -169 -27 -285 -47 -365 -64 -36 -8 -101 -21 -145 -30 -204 -40 -277 -56 -370 -79 -55 -14 -152 -37 -215 -52 -314 -74 -586 -141 -835 -206 -155 -40 -604 -151 -765 -189 -74 -17 -207 -49 -295 -70 -88 -21 -176 -41 -195 -45 -19 -3 -64 -12 -100 -20 -36 -8 -105 -21 -155 -30 -49 -9 -121 -22 -160 -30 -38 -7 -110 -21 -160 -30 -985 -178 -1983 -220 -2740 -114 -342 48 -627 100 -845 156 -52 14 -111 28 -130 32 -19 4 -62 17 -95 28 -33 12 -118 40 -190 63 -335 107 -680 262 -965 433 -499 301 -859 641 -1100 1042 -58 96 -117 211 -130 254 -5 14 -18 51 -30 81 -136 348 -155 776 -47 1085 138 397 342 650 722 897 544 353 1505 366 2270 32 55 -24 103 -44 108 -44 17 0 271 -132 383 -199 65 -39 126 -76 134 -81 145 -87 265 -176 535 -399 149 -123 449 -441 558 -592 79 -109 55 39 -52 328 -16 45 -34 90 -40 100 -5 10 -50 101 -100 203 -252 517 -722 1043 -1244 1396 -127 85 -204 135 -247 159 -25 14 -52 30 -60 35 -117 75 -419 226 -650 325 -152 65 -509 184 -715 238 -151 40 -298 70 -590 122 -356 63 -854 92 -1305 75z"/></g><path fill="currentColor" transform="translate(3268,0)" d="M398.25 10.5Q320.75 10.5 254.75 -17.0Q188.75 -44.5 139.5 -94.125Q90.25 -143.75 63.375 -209.75Q36.5 -275.75 36.5 -351.75Q36.5 -428.0 63.375 -493.875Q90.25 -559.75 139.375 -608.75Q188.5 -657.75 254.375 -685.625Q320.25 -713.5 397.75 -713.5Q482.25 -713.5 546.0 -686.0Q609.75 -658.5 658.5 -611.0L566.75 -519.0Q537.5 -551.0 495.5 -569.0Q453.5 -587.0 397.75 -587.0Q348.75 -587.0 308.125 -570.25Q267.5 -553.5 237.875 -522.125Q208.25 -490.75 192.125 -447.375Q176 -404 176.0 -351.75Q176.0 -299.25 192.125 -255.875Q208.25 -212.5 237.875 -181.125Q267.5 -149.75 308.125 -132.875Q348.75 -116.0 397.75 -116.0Q457 -116 499.25 -134.125Q541.5 -152.25 571.25 -184.5L663.25 -92.5Q614.0 -44.25 548.75 -16.875Q483.5 10.5 398.25 10.5ZM962.5 10.5Q889.75 10.5 831.125 -23.0Q772.5 -56.5 738.25 -114.0Q704.0 -171.5 704.0 -242.5Q704.0 -313.5 738.125 -370.0Q772.25 -426.5 830.875 -460.0Q889.5 -493.5 962.25 -493.5Q1035.75 -493.5 1094.25 -460.375Q1152.75 -427.25 1187.0 -370.375Q1221.25 -313.5 1221.25 -242.5Q1221.25 -171.5 1187.125 -114.0Q1153.0 -56.5 1094.5 -23.0Q1036.0 10.5 962.5 10.5ZM962.25 -112.0Q999.25 -112.0 1027.5 -128.5Q1055.75 -145.0 1071.375 -174.625Q1087.0 -204.25 1087.0 -242.25Q1087.0 -280.25 1070.875 -309.125Q1054.75 -338.0 1027.0 -354.5Q999.25 -371.0 962.25 -371.0Q926.25 -371.0 898.0 -354.375Q869.75 -337.75 854.0 -308.875Q838.25 -280.0 838.25 -242.0Q838.25 -204.25 854.0 -174.625Q869.75 -145.0 898.0 -128.5Q926.25 -112.0 962.25 -112.0ZM1463.25 11.25Q1421.75 11.25 1382.5 0.375Q1343.25 -10.5 1310.125 -30.375Q1277.0 -50.25 1253 -78L1331.25 -157.0Q1356.0 -129.25 1388.75 -114.875Q1421.5 -100.5 1461.5 -100.5Q1493.5 -100.5 1510.125 -109.875Q1526.75 -119.25 1526.75 -137.0Q1526.75 -157.0 1509.125 -167.75Q1491.5 -178.5 1463.75 -186.375Q1436.0 -194.25 1405.25 -203.375Q1374.5 -212.5 1346.625 -228.25Q1318.75 -244.0 1301.25 -271.625Q1283.75 -299.25 1283.75 -343.0Q1283.75 -389.25 1306.5 -423.125Q1329.25 -457.0 1371.0 -475.875Q1412.75 -494.75 1470.0 -494.75Q1529.75 -494.75 1578.375 -473.875Q1627 -453 1658.5 -411.25L1580.0 -332.25Q1558.0 -358.75 1530.25 -370.875Q1502.5 -383.0 1471.25 -383.0Q1441.75 -383.0 1426.375 -374.125Q1411.0 -365.25 1411 -349Q1411.0 -331.25 1428.5 -321.25Q1446.0 -311.25 1473.75 -303.75Q1501.5 -296.25 1532.125 -286.625Q1562.75 -277.0 1590.5 -260.125Q1618.25 -243.25 1635.75 -215.25Q1653.25 -187.25 1653.25 -142.5Q1653.25 -71.75 1602.0 -30.25Q1550.75 11.25 1463.25 11.25ZM1803.5 0.0V-683.5H1935.0V0ZM1691 -368V-483H2047.5V-368.0ZM2315.5 10.0Q2249.5 10.0 2196.875 -23.0Q2144.25 -56.0 2113.875 -112.75Q2083.5 -169.5 2083.5 -240.75Q2083.5 -312.75 2113.875 -369.625Q2144.25 -426.5 2196.875 -459.75Q2249.5 -493.0 2315.5 -493.0Q2367.5 -493.0 2408.5 -471.75Q2449.5 -450.5 2474.375 -413.25Q2499.25 -376.0 2501.0 -328.5V-154.5Q2499.25 -107.0 2474.75 -69.75Q2450.25 -32.5 2408.875 -11.25Q2367.5 10.0 2315.5 10.0ZM2340 -111Q2395 -111 2428.75 -147.625Q2462.5 -184.25 2462.5 -241.5Q2462.5 -280.0 2447.25 -309.375Q2432.0 -338.75 2404.5 -355.375Q2377 -372 2340.25 -372.0Q2304.25 -372.0 2276.75 -355.375Q2249.25 -338.75 2233.375 -309.25Q2217.5 -279.75 2217.5 -241.5Q2217.5 -203.25 2233.25 -173.75Q2249.0 -144.25 2276.625 -127.625Q2304.25 -111.0 2340 -111ZM2455.75 0.0V-129.75L2476.75 -247.5L2455.75 -364.25V-483.0H2586V0ZM2894.75 0.0V-703.0H2989.75L3031.0 -566.5V0ZM3381 0 2963.5 -540.0 2989.75 -703.0 3407.25 -163.0ZM3381 0 3342.25 -131.75V-703.0H3478.5V0.0ZM3826.5 10.5Q3753.75 10.5 3695.125 -23.0Q3636.5 -56.5 3602.25 -114.0Q3568.0 -171.5 3568.0 -242.5Q3568.0 -313.5 3602.125 -370.0Q3636.25 -426.5 3694.875 -460.0Q3753.5 -493.5 3826.25 -493.5Q3899.75 -493.5 3958.25 -460.375Q4016.75 -427.25 4051.0 -370.375Q4085.25 -313.5 4085.25 -242.5Q4085.25 -171.5 4051.125 -114.0Q4017.0 -56.5 3958.5 -23.0Q3900.0 10.5 3826.5 10.5ZM3826.25 -112.0Q3863.25 -112.0 3891.5 -128.5Q3919.75 -145.0 3935.375 -174.625Q3951.0 -204.25 3951.0 -242.25Q3951.0 -280.25 3934.875 -309.125Q3918.75 -338.0 3891.0 -354.5Q3863.25 -371.0 3826.25 -371.0Q3790.25 -371.0 3762.0 -354.375Q3733.75 -337.75 3718.0 -308.875Q3702.25 -280.0 3702.25 -242.0Q3702.25 -204.25 3718.0 -174.625Q3733.75 -145.0 3762.0 -128.5Q3790.25 -112.0 3826.25 -112.0ZM4160.5 0.0V-483.0H4292V0ZM4292.0 -266.75 4240.75 -301.25Q4250.25 -389.5 4293.248466257668 -441.25Q4336.246932515337 -493.0 4416.75 -493.0Q4452.25 -493.0 4480.125 -481.25Q4508.0 -469.5 4530.5 -444.0L4449.0 -349.5Q4437.5 -362.0 4422.097222222223 -367.875Q4406.694444444444 -373.75 4386.5 -373.75Q4344.5 -373.75 4318.25 -347.562893081761Q4292.0 -321.37578616352204 4292.0 -266.75ZM4657.5 0.0V-683.5H4789.0V0ZM4545 -368V-483H4901.5V-368.0ZM5198.75 10.5Q5123.25 10.5 5063.875 -22.0Q5004.5 -54.5 4970.25 -111.875Q4936.0 -169.25 4936.0 -241.5Q4936.0 -313.5 4969.625 -370.375Q5003.25 -427.25 5061.125 -460.375Q5119.0 -493.5 5190.25 -493.5Q5259.75 -493.5 5313.125 -462.375Q5366.5 -431.25 5397.0 -376.75Q5427.5 -322.25 5427.5 -252.5Q5427.5 -239.75 5426.0 -226.25Q5424.5 -212.75 5421 -196L5014.5 -195.25V-292.75L5360.0 -293.5L5306.5 -253.25Q5305.0 -296.25 5291.375 -325.125Q5277.75 -354.0 5252.375 -369.25Q5227.0 -384.5 5189.75 -384.5Q5150.75 -384.5 5122.0 -367.25Q5093.25 -350.0 5077.625 -318.625Q5062.0 -287.25 5062.0 -243.5Q5062.0 -199.5 5078.625 -167.125Q5095.25 -134.75 5126.0 -117.375Q5156.75 -100.0 5198 -100Q5234.5 -100.0 5264.75 -112.625Q5295.0 -125.25 5317.0 -150.25L5394.0 -72.75Q5358.5 -31.5 5308.0 -10.5Q5257.5 10.5 5198.75 10.5Z"/></svg><p>Cámaras: MeteoGalicia, Puertos de Cantabria, Autoridad Portuaria de Santander, Diputación Foral de Gipuzkoa, Ayuntamiento de Gijón, <a href="https://www.webcamsdeasturias.com/">Webcams de Asturias</a>, <a href="https://www.hispacams.com/">Hispacams</a>, <a href="https://www.webcamsencantabria.com/">Webcams en Cantabria</a> y Tend Networks (CC BY 4.0) y otros; cada cámara es de su dueño y enlaza a su web. Tiempo y olas: <a href="https://open-meteo.com/">Open-Meteo</a>. Mapa y fotos aéreas: © Instituto Geográfico Nacional (PNOA), CC BY 4.0. La valoración junta nubes, lluvia, viento y temperatura de las horas de playa que quedan hoy o, si ya es tarde, de mañana; las distancias son aproximadas por carretera.</p><div class="leg"><a href="anunciate.html">Anúnciate en Costa Norte</a><button type="button" data-leg="aviso">Aviso legal</button><button type="button" data-leg="priv">Privacidad</button><button type="button" data-leg="cook">Cookies</button><button type="button" data-leg="cams">Cámaras y retirada</button></div></footer>
  </div>
 </div>
 </main>
@@ -1213,7 +1215,7 @@ const CAMS=[
  ["frejulfe","Frejulfe","Navia","ast",43.5596,-6.6765,[WA("parque-historico-del-navia/navia/navia/playa-de-frejulfe-hd/98/","Frejulfe")]],
  ["navia","Navia","Navia","ast",43.5557,-6.7233,[WA("parque-historico-del-navia/navia/navia/playa-de-navia-hd/67/","Playa de Navia")]],
  ["ortiguera","Ortiguera","Coaña","ast",43.5611,-6.7432,[RT("H32f6Yyi","puerto-de-ortiguera","Puerto"),WA("occidente/coana/ortiguera/playa-de-arnielles-hd/29/","Arnielles")]],
- ["luarca","Luarca","Valdés","ast",43.547,-6.536,[WR("Nete9RKA","occidente/valdes/luarca/acantilados-de-luarca-valdes-hd/115/","Acantilados"),WA("comarca-vaqueira/valdes/luarca/panoramica-puerto-luarca-hd/193/","Puerto")]],
+ ["luarca","Luarca","Valdés","ast",43.547,-6.536,[WA("comarca-vaqueira/valdes/luarca/panoramica-puerto-luarca-hd/193/","Puerto"),WA("occidente/valdes/luarca/acantilados-de-luarca-valdes-hd/115/","Acantilados")]],
  ["cudillero","Cudillero","Cudillero","ast",43.5636,-6.1463,[HC("panoramica-de-cudillero","Panorámica"),WA("comarca-vaqueira/cudillero/cudillero/playa-san-pedro-de-la-ribera-hd/176/","San Pedro de la Ribera"),WA("comarca-vaqueira/cudillero/cudillero/plaza-de-la-marina-ayuntamiento/97/","Plaza de la Marina")]],
  ["artedo","Concha de Artedo","Cudillero","ast",43.5646,-6.1898,[WR("7ZD9SkQF","comarca-vaqueira/cudillero/lamuno/playa-de-la-concha-de-artedo/151/")]],
  ["aguilar","Aguilar","Muros de Nalón","ast",43.5551,-6.1168,[WA("bajo-nalon/muros-de-nalon/aguilar/playa-de-aguilar-ii-hd/205/","Aguilar"),WA("bajo-nalon/muros-de-nalon/aguilar/playas-de-campofrio-aguilar-hd/122/","Campofrío")]],
@@ -1291,7 +1293,7 @@ const RN={gal:"Galicia",ast:"Asturias",can:"Cantabria",eus:"Euskadi"};
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 // cachés de versiones anteriores (las playas se han recolocado: los aparcamientos guardados ya no valen)
 try{localStorage.removeItem("wn-wx4");for(const k of Object.keys(localStorage))if(/^wn-pk2?-/.test(k))localStorage.removeItem(k)}catch{}
-let favs=new Set(store.get("wn-favs",[])),mine=store.get("wn-mine",[]),reg="all",onlyFav=false,onlyLive=store.get("wn-live",true);
+let favs=new Set(store.get("wn-favs",[])),mine=store.get("wn-mine",[]),reg="all",onlyFav=false,onlyLive=store.get("wn-live",false);
 let origin=store.get("wn-org",ORIG[0]),radius=+store.get("wn-rad",70),sortBy=store.get("wn-sort","dist"),WX={};
 if(!RN[reg])reg="all";
 const $=id=>document.getElementById(id);
@@ -1303,6 +1305,8 @@ const geo=c=>Number.isFinite(c.lat)&&Number.isFinite(c.lon);
 const isVid=k=>/^(tend|rtsp|yt|gip|ipc|frame)$/.test(k);
 const hasLive=c=>c.s.some(x=>x[0]!=="link");
 const snapOf=c=>{const i=c.s.find(x=>x[0]==="img");if(i)return i[2];const t=c.s.find(x=>x[4]);return t?t[4]:""};
+// MeteoGalicia, cuando una cámara está parada, manda un cartel pequeño de «temporalmente inactiva» en vez de un error
+const deadImg=i=>/meteogalicia/.test(i.src)&&i.naturalWidth>0&&i.naturalWidth<=300;
 const bust=u=>u+(u.includes("?")?"&":"?")+"t="+Math.floor(Date.now()/60000);
 const aerial=(c,W=640,H=480,S=2450*W/640)=>{if(!geo(c))return"";const R=6378137,x=c.lon*Math.PI/180*R,y=Math.log(Math.tan(Math.PI/4+c.lat*Math.PI/360))*R,w=S,h=w*H/W;
  return`https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG:3857&BBOX=${Math.round(x-w/2)},${Math.round(y-h/2)},${Math.round(x+w/2)},${Math.round(y+h/2)}&WIDTH=${W}&HEIGHT=${H}&FORMAT=image/jpeg`};
@@ -1356,15 +1360,15 @@ function dayWin(w){
  winMemo.set(w,{k,v});return v;
 }
 const tmaxOf=w=>{const t=dayWin(w).hrs.map(x=>x.tp).filter(Number.isFinite);return t.length?Math.max(...t):w.t};
-function scoreOf(w){
- if(!w)return null;const{hrs}=dayWin(w);if(!hrs.length)return null;
- const avg=k=>hrs.reduce((s,x)=>s+(x[k]??0),0)/hrs.length,t=tmaxOf(w);
+function scoreOf(w){if(!w)return null;const{hrs}=dayWin(w);return hrs.length?scoreHrs(hrs,tmaxOf(w)):null}
+function scoreHrs(hrs,t){
+ const avg=k=>hrs.reduce((s,x)=>s+(x[k]??0),0)/hrs.length;
  const s=100-avg("cc")*.55-avg("pp")*.6-Math.max(0,avg("ws")-18)*1.6-(t<16?(16-t)*2:0);
  return Math.round(Math.max(0,Math.min(100,s)));
 }
 const lvl=s=>s==null?"":s>=65?"good":s>=40?"mid":"bad";
 const lvlCol={good:"var(--good)",mid:"var(--mid)",bad:"var(--bad)","":"var(--line)"};
-const LVL={good:"buen día de playa",mid:"día regular",bad:"mal día de playa"};
+const LVL={good:"buen día de toalla",mid:"día de toalla regular",bad:"mal día de toalla"};
 const lvlTxt=(l,when)=>!l?"":when==="mañana"?"Mañana, "+LVL[l]:LVL[l][0].toUpperCase()+LVL[l].slice(1);
 function bestHours(w){
  const{when,hrs}=dayWin(w);if(hrs.length<2)return"";
@@ -1433,13 +1437,23 @@ function drawMap(fit){
   mk.getElement()?.style.setProperty("--c",lvlCol[l]);
   mk.on("add",()=>mk.getElement()?.style.setProperty("--c",lvlCol[l]));
   mk.bindPopup(()=>popHtml(c),{closeButton:true,minWidth:220,maxWidth:240});
-  pins[c.id]=mk;
+  mk.big=!!big;pins[c.id]=mk;
  }
  meM?.remove();radC?.remove();
  meM=L.marker([origin[1],origin[2]],{icon:L.divIcon({className:"me",iconSize:[18,18],iconAnchor:[9,9]}),title:origin[0],zIndexOffset:2000,keyboard:false}).addTo(map);
  if(radius<9000)radC=L.circle([origin[1],origin[2]],{radius:radius/1.3*1000,color:"#002d55",weight:1.5,dashArray:"4 6",fillOpacity:.05,interactive:false}).addTo(map);
- if(fit){const nb=all().filter(c=>geo(c)&&dist(c)<=radius).map(c=>[c.lat,c.lon]);if(radC&&nb.length)map.fitBounds(L.latLngBounds([...nb,[origin[1],origin[2]]]),{padding:[40,40],maxZoom:12});else if(radC)map.fitBounds(radC.getBounds(),{padding:[10,10]});else map.fitBounds(L.latLngBounds(all().filter(geo).map(c=>[c.lat,c.lon])),{padding:[20,20]})}
-}
+ declutter();if(fit)fitHome()}
+// las temperaturas que se pisan pasan a ser un punto de color; al acercar el mapa vuelven a salir. Se queda la playa mejor valorada
+function declutter(){
+ const put=[map.project([origin[1],origin[2]])];
+ for(const c of all().filter(c=>pins[c.id]&&WX[c.id]&&hasLive(c)).sort((a,b)=>(scoreOf(WX[b.id])??0)-(scoreOf(WX[a.id])??0)||dist(a)-dist(b))){
+  const p=map.project([c.lat,c.lon]),ok=!put.some(o=>Math.abs(o.x-p.x)<40&&Math.abs(o.y-p.y)<25),mk=pins[c.id];if(ok)put.push(p);
+  if(mk.big===ok)continue;mk.big=ok;
+  mk.setIcon(L.divIcon({className:`pin${ok?"":" dot"}`,html:ok?`${Math.round(WX[c.id].t)}°`:"",iconSize:ok?[36,22]:[14,14],iconAnchor:ok?[18,11]:[7,7]}));
+  mk.setZIndexOffset(ok?200:100);mk.getElement()?.style.setProperty("--c",lvlCol[lvl(scoreOf(WX[c.id]))]);
+ }}
+map.on("zoomend",declutter);
+function fitHome(){const nb=all().filter(c=>geo(c)&&dist(c)<=radius).map(c=>[c.lat,c.lon]);if(radC&&nb.length)map.fitBounds(L.latLngBounds([...nb,[origin[1],origin[2]]]),{padding:[40,40],maxZoom:12});else if(radC)map.fitBounds(radC.getBounds(),{padding:[10,10]});else map.fitBounds(L.latLngBounds(all().filter(geo).map(c=>[c.lat,c.lon])),{padding:[20,20]})}
 $("map").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(!b)return;const c=byId(b.dataset.open);if(!c)return;
  if(hasLive(c))openViewer(c.id);else{const u=safeUrl(c.s[0]?.[3]);if(u)window.open(u,"_blank","noopener")}});
 
@@ -1454,7 +1468,10 @@ const lit=c=>sunAlt(c.lat,c.lon)>-2;
 const heroAer=c=>aerial(c,1600,900,3600);
 function setHero(hc){
  const hi=$("himg"),hg=$("hgo"),snap=lit(hc)?snapOf(hc):"",src=snap?bust(snap):heroAer(hc),cap=$("hcap"),aerCap=`${hc.n} · Foto aérea PNOA © IGN`;
- if(hi.dataset.src!==src){hi.dataset.src=src;hi.onerror=()=>{hi.onerror=null;hi.src=heroAer(hc);cap.textContent=aerCap};hi.src=src;hi.alt=`${snap?"Cámara en directo":"Foto aérea"} de ${hc.n}`;cap.textContent=snap?`En directo · ${hc.n}`:aerCap}
+ if(hi.dataset.src!==src){hi.dataset.src=src;hi.style.opacity=0;hi.onload=()=>{if(deadImg(hi)&&hi.onerror)hi.onerror();else hi.style.opacity=""};
+  // la foto aérea grande tarda en llegar: sale antes una pequeña del mismo encuadre y se cambia cuando la buena está lista
+  const air=()=>{hi.onerror=null;hi.src=aerial(hc,480,270,3600);cap.textContent=aerCap;hi.alt=`Foto aérea de ${hc.n}`;const b=new Image();b.referrerPolicy="no-referrer";b.onload=()=>{if(hi.dataset.src===src)hi.src=b.src};b.src=heroAer(hc)};
+  if(snap){hi.onerror=air;hi.src=src;hi.alt=`Cámara en directo de ${hc.n}`;cap.textContent=`En directo · ${hc.n}`}else air()}
  hg.hidden=!hasLive(hc);hg.dataset.open=hc.id;hg.lastChild.textContent=`Ver ${hc.n} en directo`;
 }
 // sin datos del tiempo, la portada enseña igualmente la cámara en directo más cercana
@@ -1462,33 +1479,67 @@ function heroNearest(){const l=all().filter(c=>geo(c)&&hasLive(c)).sort((a,b)=>d
 /* las tarjetas suben suavemente al aparecer; las que ya se ven, no */
 const riseIO="IntersectionObserver"in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches?new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add("in");riseIO.unobserve(e.target)}},{rootMargin:"0px 0px -8% 0px"}):null;
 function rise(){if(!riseIO)return;riseIO.disconnect();for(const c of list.querySelectorAll(".cam")){const r=c.getBoundingClientRect();if(r.top<innerHeight)continue;c.classList.add("rise");riseIO.observe(c)}}
+/* Cuando no compensa ir, se busca el mejor de los próximos días. Se pide solo entonces y para unas pocas playas repartidas
+   por la zona, con la misma valoración que el resto de la web (de 10:00 a 20:00). */
+const nextMemo=new Map();let nextN=0;
+function nextDays(near,after){
+ const a=[...near].sort((x,y)=>x.lon-y.lon),n=Math.min(8,a.length),pts=[...new Set(Array.from({length:n},(_,i)=>a[n<2?0:Math.round(i*(a.length-1)/(n-1))]))];
+ const k=pts.map(c=>c.id).join()+after+madNow().slice(0,13);if(nextMemo.has(k))return nextMemo.get(k);
+ const u="https://"+(OM_KEY?"customer-":"")+"api.open-meteo.com/v1/forecast?latitude="+pts.map(c=>c.lat.toFixed(3)).join()+"&longitude="+pts.map(c=>c.lon.toFixed(3)).join()+"&hourly=cloud_cover,precipitation_probability,wind_speed_10m,temperature_2m&timezone=Europe%2FMadrid&forecast_days=7"+(OM_KEY?"&apikey="+OM_KEY:"");
+ const p=fetch(u).then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{
+  const best={};
+  [].concat(j).forEach((x,i)=>{const H=x.hourly,by={};
+   H.time.forEach((t,q)=>{const d=t.slice(0,10),h=+t.slice(11,13);if(d>after&&h>=10&&h<20&&H.temperature_2m[q]!=null&&H.precipitation_probability[q]!=null)(by[d]??=[]).push({cc:H.cloud_cover[q],pp:H.precipitation_probability[q],ws:H.wind_speed_10m[q],tp:H.temperature_2m[q]})});
+   for(const d in by){if(by[d].length<8)continue;const s=scoreHrs(by[d],Math.max(...by[d].map(z=>z.tp)));if(!best[d]||s>best[d].s)best[d]={d,s,c:pts[i]}}});
+  return Object.values(best).sort((x,y)=>x.d<y.d?-1:1)});
+ nextMemo.set(k,p);p.catch(()=>nextMemo.delete(k));return p}
+async function showNext(near,when){
+ const me=nextN,el=$("vs").querySelector(".vt"),day=madNow().slice(0,10),after=when==="mañana"?new Date(Date.parse(day+"T12:00Z")+864e5).toISOString().slice(0,10):day;
+ try{const L=await nextDays(near,after);if(me!==nextN||!el.isConnected)return;
+  const g=L.find(x=>x.s>=65)||L.find(x=>x.s>=40),b=g||[...L].sort((x,y)=>y.s-x.s)[0];if(!b){el.remove();return}
+  const D=new Intl.DateTimeFormat("es-ES",{weekday:"long",day:"numeric",timeZone:"UTC"}).format(new Date(b.d+"T12:00Z")).replace(","," ").replace(/\s+/g," ");
+  el.innerHTML=g?`Para la toalla, mejor el <b>${esc(D)}</b>: ${b.s} sobre 100 en ${esc(b.c.n)}.`:`Para la toalla no se ve un día bueno esta semana. El mejor, el <b>${esc(D)}</b>: ${b.s} sobre 100.`;
+ }catch{if(me===nextN)el.textContent="Para la toalla, hoy no acompaña el tiempo."}}
+/* Surf en la portada: solo playas donde se surfea de verdad (no puertos ni rías). Con el tiempo ya cargado se eligen las
+   cuatro que mejor pintan y de esas se pide el parte completo, el mismo que sale en la ficha. */
+const SURFB=new Set("corrubedo razo coruna pantin foz penarronda serantes tapia frejulfe navia salinas xago xivares sanlorenzo espana rodiles espasa vega ribadesella sanantolin andrin sanvicente oyambre comillas cobreces suances liencres sjcanal sardinero somo arnuero berria laredo laarena sopelana bakio mundaka laga deba zumaia zarautz orio zurriola hondarribia".split(" "));
+const surfGuess=c=>{const w=WX[c.id];return surfRate({wh:w.wave,wp:w.wp,wdir:w.wdir,ws:w.ws,wd:w.wd},facing(c)).rate??0};
+async function showSurf(cand,when,bad,top){
+ const me=nextN,el=$("vs").querySelector(".vw");if(!cand.length){el.remove();return}
+ const now=madNow(),day=now.slice(0,10),h0=+now.slice(11,13);
+ const P=(await Promise.all(cand.slice(0,4).map(async c=>{try{const S=await loadSurf(c);
+  const day2=when==="mañana"?S.H.find(x=>x.day>day)?.day:day,H=S.H.filter(x=>x.day===day2&&x.rate!=null&&x.h>=(when==="mañana"?8:h0)&&sunAlt(c.lat,c.lon,Date.now()+((x.day>day?24:0)+x.h-h0)*36e5)>0);
+  const x=H.reduce((a,b)=>!a||b.rate>a.rate?b:a,null);return x&&{c,x}}catch{return null}}))).filter(Boolean).sort((a,b)=>b.x.rate-a.x.rate||dist(a.c)-dist(b.c));
+ if(me!==nextN||!el.isConnected)return;
+ const b=P[0];if(bad){const hc=b?.x.rate>=2?b.c:top;$("vt").textContent=hc.n;setHero(hc)}
+ if(!b){el.remove();return}
+ if(b.x.rate<2){el.textContent=`Para surfear, ${when} no hay buenas olas cerca.`;return}
+ el.innerHTML=`Para surfear, <a href="#playa/${esc(b.c.id)}" data-surf="${esc(b.c.id)}">${esc(b.c.n)}</a>, a ${Math.round(dist(b.c))} km: surf ${SURF_TXT[b.x.rate].toLowerCase()} ${when==="hoy"&&b.x.h===h0?"ahora":(when==="mañana"?"mañana ":"")+(b.x.h===1?"a la 1:00":`a las ${b.x.h}:00`)}, olas de ${n1(b.x.hb)} m (${bodyH(b.x.hb)}) y viento ${b.x.wrel}.${b.x.wg>=50?` Ojo: rachas de ${Math.round(b.x.wg)} km/h.`:""}`}
 /* color de cada comunidad: tarjetas, filtros y ventanas */
 const TBG={gal:"#dbeaf4",ast:"#e0efe2",can:"#d8eeea",eus:"#dfe5f1"};
 function verdict(){if(dlg.open)vwx();
  const vt=$("vt"),vs=$("vs"),vk=$("vk"),cmp=$("cmp"),hg=$("hgo");
  vk.textContent=`Desde ${origin[0]} · ${radius<9000?"a "+radius+" km":"toda la costa"}`;
  if(!Object.keys(WX).length){cmp.innerHTML="";return}
- const near=all().filter(c=>geo(c)&&dist(c)<=radius&&scoreOf(WX[c.id])!=null),by={};
- for(const c of near)(by[c.r]??=[]).push(c);
- const rows=Object.entries(by).map(([r,l])=>{l.sort((a,b)=>scoreOf(WX[b.id])-scoreOf(WX[a.id]));
-  return{r,l,best:l[0],avg:Math.round(l.reduce((s,c)=>s+scoreOf(WX[c.id]),0)/l.length)}}).sort((a,b)=>b.avg-a.avg);
- const any=Object.values(WX)[0],hora=any?any.time.slice(11,16):"",when=dayWin(any).when,Dia=when==="mañana"?"Mañana":"Hoy";
- if(!rows.length){vt.textContent="Ninguna playa tan cerca";vs.textContent=`No hay cámaras a menos de ${radius} km de ${origin[0]}. Escribe más kilómetros arriba o deja la casilla vacía para ver toda la costa.`;cmp.innerHTML="";hg.hidden=true;return}
- const w=rows[0],two=rows.length>1,close=two&&w.avg-rows[1].avg<8;
- // en grande, solo el sitio; «hoy» o «mañana» va en la línea de arriba y en el texto
- vt.textContent=close?`${RN[w.r]} o ${RN[rows[1].r]}`:RN[w.r];
+ const near=all().filter(c=>geo(c)&&dist(c)<=radius&&scoreOf(WX[c.id])!=null);
+ near.sort((a,b)=>scoreOf(WX[b.id])-scoreOf(WX[a.id])||dist(a)-dist(b));
+ const any=Object.values(WX)[0],hora=any?any.time.slice(11,16):"",when=dayWin(any).when;
+ if(!near.length){vt.textContent="Ninguna playa tan cerca";vs.textContent=`No hay cámaras a menos de ${radius} km de ${origin[0]}. Escribe más kilómetros arriba o deja la casilla vacía para ver toda la costa.`;cmp.innerHTML="";hg.hidden=true;return}
+ // en grande va siempre una playa: la mejor para la toalla o, si ninguna llega a «regular», la mejor para surfear
+ const top=near[0],bs=scoreOf(WX[top.id]),bad=bs<40;nextN++;
+ const surf=near.filter(c=>SURFB.has(c.id)&&WX[c.id].wave!=null).map(c=>({c,g:surfGuess(c)})).sort((a,b)=>b.g-a.g||dist(a.c)-dist(b.c));
+ const hc=bad&&surf[0]?.g>=2?surf[0].c:top;vt.textContent=hc.n;
  if(when==="mañana")vk.textContent="Para mañana · "+vk.textContent;
- const top=w.best,bs=scoreOf(WX[top.id]);
- // de día, la foto de la portada es una cámara en directo de la zona ganadora; de noche, la foto aérea de la mejor playa
- const snapC=w.l.filter(c=>hasLive(c)&&snapOf(c)),hc=!lit(top)?top:snapC.find(c=>scoreOf(WX[c.id])>=bs-12)||snapC[0]||top;
  const bw=WX[top.id],bh=bestHours(bw),d=Math.round(dist(top));
- vs.textContent=when==="mañana"
-  ?`Hoy ya es tarde para ir a la playa. Mañana la mejor será ${top.n}, a ${d} km: hasta ${Math.round(tmaxOf(bw))}°, ${skyOf(bw).toLowerCase()} y viento de unos ${Math.round(dayWin(bw).hrs.reduce((s,x)=>s+x.ws,0)/dayWin(bw).hrs.length)} km/h${bh?"; "+bh:""}.`
-  :`La mejor ahora es ${top.n}, a ${d} km: ${Math.round(bw.t)}°, ${WMO(bw.wc)[0].toLowerCase()} y viento de ${Math.round(bw.ws)} km/h${bh?"; "+bh:""}.`;
- setHero(hc);
- cmp.innerHTML=`<h2>Valoración de 0 a 100${when==="mañana"?" para mañana":""} · datos de las ${esc(hora)}</h2>`+rows.map((x,i)=>{const b=WX[x.best.id];
-  return`<div class="row${i===0&&two&&!close?" win":""}"><span class="rn">${esc(RN[x.r])}</span><span class="bar"><i style="width:${Math.max(3,x.avg)}%"></i></span><b>${x.avg}</b>
-  <span class="best">${x.l.length} ${x.l.length===1?"playa":"playas"} · mejor <button class="lnk" data-go="${esc(x.best.id)}">${esc(x.best.n)}</button>, ${when==="mañana"?"hasta "+Math.round(tmaxOf(b)):Math.round(b.t)}°</span></div>`}).join("");
+ const sol=when==="mañana"
+  ?`Hoy ya es tarde para ir a la playa. Mañana, para la toalla, la mejor será ${top.n}, a ${d} km: hasta ${Math.round(tmaxOf(bw))}°, ${skyOf(bw).toLowerCase()} y viento de unos ${Math.round(dayWin(bw).hrs.reduce((s,x)=>s+x.ws,0)/dayWin(bw).hrs.length)} km/h${bh?"; "+bh:""}.`
+  :`Para la toalla, la mejor ahora es ${top.n}, a ${d} km: ${Math.round(bw.t)}°, ${WMO(bw.wc)[0].toLowerCase()} y viento de ${Math.round(bw.ws)} km/h${bh?"; "+bh:""}.`;
+ const L=[`<span class="vn vw">Mirando las olas…</span>`,`<span class="vn vt">${bad?"Buscando el mejor día de toalla…":esc(sol)}</span>`];
+ vs.innerHTML=(bad?L:L.reverse()).join("");
+ setHero(hc);if(bad)showNext(near,when);showSurf(surf.map(x=>x.c),when,bad,top);
+ cmp.innerHTML=`<h2>Mejores playas para la toalla, de 0 a 100${when==="mañana"?" para mañana":""} · datos de las ${esc(hora)}</h2>`+near.slice(0,4).map((c,i)=>{const b=WX[c.id],s=scoreOf(b);
+  return`<div class="row${!i&&!bad?" win":""}"><span class="rn"><button class="lnk" data-go="${esc(c.id)}">${esc(c.n)}</button></span><span class="bar"><i style="width:${Math.max(3,s)}%"></i></span><b>${s}</b>
+  <span class="best">${esc(c.t)} · ${Math.round(dist(c))} km · ${when==="mañana"?"hasta "+Math.round(tmaxOf(b)):Math.round(b.t)}°</span></div>`}).join("");
 }
 $("hgo").addEventListener("click",e=>openViewer(e.currentTarget.dataset.open));
 $("cmp").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(b.dataset.go)});
@@ -1499,12 +1550,22 @@ seg.innerHTML=[["all","Todas"],...Object.entries(RN)].map(([k,n])=>`<button type
 seg.addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;reg=b.dataset.k;store.set("wn-reg",reg);render()});
 $("live").addEventListener("click",()=>{onlyLive=!onlyLive;store.set("wn-live",onlyLive);render()});
 $("favs").addEventListener("click",()=>{onlyFav=!onlyFav;render()});
-let qT;q.addEventListener("input",()=>{clearTimeout(qT);qT=setTimeout(render,150)});
+let qT;q.addEventListener("input",()=>{clearTimeout(qT);qT=setTimeout(seek,200)});
+// al buscar, los resultados se ponen a la vista y el mapa va hasta ellos; al borrar la búsqueda, el mapa vuelve a tu zona
+let shown=[],sought=false;
+function seek(){
+ render();const n=norm(q.value.trim()).length;
+ if(!n){if(sought){sought=false;fitHome()}return}
+ if(n<3)return;
+ const f=$("ctl"),off=(parseFloat(getComputedStyle(f).top)||0)+f.offsetHeight+14,y=list.getBoundingClientRect().top;
+ if(y<off-8||y>innerHeight*.6)scrollTo({top:y+scrollY-off,behavior:reduce?"auto":"smooth"});
+ const p=shown.filter(geo).map(c=>[c.lat,c.lon]);if(p.length){sought=true;map.fitBounds(L.latLngBounds(p),{padding:[50,50],maxZoom:12,animate:!reduce})}
+}
 sortSel.value=sortBy;sortSel.addEventListener("change",()=>{sortBy=sortSel.value;store.set("wn-sort",sortBy);render()});
 
 /* «Salgo desde»: se escribe cualquier pueblo o ciudad. Primero se buscan los de la lista y los de las playas,
    y luego el buscador de lugares de Open-Meteo (de España) */
-const org=$("org"),orgl=$("orgl"),rad=$("rad");let orgS=[],orgA=-1,orgT=0,orgN=0;
+const org=$("org"),orgl=$("orgl"),rad=$("rad");let orgS=[],orgA=-1,orgT=0,orgN=0,orgQ=null;
 const orgName=()=>origin[0]==="tu ubicación"?"Tu ubicación":origin[0];
 function fillOrg(){org.value=orgName()}
 fillOrg();rad.value=radius<9000?String(radius):"";
@@ -1521,34 +1582,43 @@ async function orgRemote(q){
  try{const r=await fetch(u,{signal:ac.signal});if(!r.ok)return fail;const j=await r.json();
   return(j.results||[]).filter(x=>Number.isFinite(x.latitude)&&Number.isFinite(x.longitude)).map(x=>[x.name,+x.latitude.toFixed(4),+x.longitude.toFixed(4),[x.admin2,x.admin1].filter((v,i,a)=>v&&a.indexOf(v)===i).join(", ")])}
  catch{return fail}finally{clearTimeout(t)}}
-function orgShow(list,msg){orgS=list;orgA=list.length?0:-1;
+function orgShow(list,msg,first=0){orgS=list;orgA=list.length?first:-1;
  orgl.innerHTML=list.map((s,i)=>`<li role="option" id="orgo${i}" aria-selected="${i===orgA}" data-i="${i}">${esc(s[0])}${s[3]?`<small>${esc(s[3])}</small>`:""}</li>`).join("")+(msg?`<li class="orgm" aria-disabled="true">${msg}</li>`:"");
  orgl.hidden=!orgl.innerHTML;org.setAttribute("aria-expanded",!orgl.hidden);
  if(orgA>=0)org.setAttribute("aria-activedescendant","orgo0");else org.removeAttribute("aria-activedescendant")}
 function orgClose(){orgl.hidden=true;orgl.innerHTML="";orgS=[];orgA=-1;org.setAttribute("aria-expanded","false");org.removeAttribute("aria-activedescendant")}
 function orgPick(s){orgClose();origin=[s[0],s[1],s[2]];store.set("wn-org",origin);reg="all";store.set("wn-reg",reg);fillOrg();org.blur();all3(true);track("origen",s[0])}
-async function orgSearch(){const q=org.value.trim(),n=++orgN,loc=orgLocal(q);
+async function orgSearch(){const q=orgQ=org.value.trim(),n=++orgN,loc=orgLocal(q);
  if(q.length<3){orgShow(loc,q&&!loc.length?"Escribe un poco más":"");return}
  orgShow(loc,"Buscando…");const rem=await orgRemote(q);if(n!==orgN)return;
  const seen=new Set(loc.map(s=>norm(s[0])+"|"));const all2=[...loc];
  rem.forEach(s=>{const k=norm(s[0])+"|"+(loc.some(l=>norm(l[0])===norm(s[0]))?"":norm(s[3]));if(!seen.has(k)&&!seen.has(norm(s[0])+"|")){seen.add(k);all2.push(s)}});
  orgShow(all2.slice(0,8),all2.length?"":rem.failed?(IN_CLAUDE?"Dentro de Claude no se pueden buscar pueblos. Abre la web en el navegador.":"No he podido buscar ahora. Revisa la conexión y prueba otra vez."):`No encuentro «${esc(q)}». Prueba con otro nombre.`)}
-org.addEventListener("focus",()=>{org.select();orgShow(orgLocal(""),"")});
+org.addEventListener("focus",()=>{org.select();orgQ=org.value.trim();orgShow(orgLocal(""),"",-1)});
 org.addEventListener("input",()=>{clearTimeout(orgT);orgT=setTimeout(orgSearch,org.value.trim().length<3?0:300)});
 org.addEventListener("keydown",async e=>{
- if(e.key==="ArrowDown"||e.key==="ArrowUp"){if(!orgS.length)return;e.preventDefault();orgA=(orgA+(e.key==="ArrowDown"?1:-1)+orgS.length)%orgS.length;
+ if(e.key==="ArrowDown"||e.key==="ArrowUp"){if(!orgS.length)return;e.preventDefault();orgA=orgA<0?(e.key==="ArrowDown"?0:orgS.length-1):(orgA+(e.key==="ArrowDown"?1:-1)+orgS.length)%orgS.length;
   orgl.querySelectorAll("[role=option]").forEach((li,i)=>li.setAttribute("aria-selected",i===orgA));org.setAttribute("aria-activedescendant","orgo"+orgA);$("orgo"+orgA)?.scrollIntoView({block:"nearest"})}
- else if(e.key==="Enter"){e.preventDefault();clearTimeout(orgT);if(!orgS.length||orgl.querySelector(".orgm")?.textContent==="Buscando…")await orgSearch();if(orgS[orgA>=0?orgA:0])orgPick(orgS[orgA>=0?orgA:0])}
+ // Intro busca siempre lo que hay escrito: si se teclea deprisa, la lista todavía es la de antes
+ else if(e.key==="Enter"){e.preventDefault();clearTimeout(orgT);if(orgA<0&&org.value.trim()===orgName()){org.blur();return}
+  const ex=orgQ!==org.value.trim()&&orgLocal(org.value).find(s=>norm(s[0])===norm(org.value.trim()));if(ex){orgN++;orgPick(ex);return}
+  if(orgQ!==org.value.trim()||!orgS.length||orgl.querySelector(".orgm")?.textContent==="Buscando…")await orgSearch();if(orgS[orgA>=0?orgA:0])orgPick(orgS[orgA>=0?orgA:0])}
  else if(e.key==="Escape"&&!orgl.hidden){e.preventDefault();e.stopPropagation();orgClose();fillOrg()}});
 orgl.addEventListener("mousedown",e=>e.preventDefault());
 orgl.addEventListener("click",e=>{const li=e.target.closest("[data-i]");if(li)orgPick(orgS[+li.dataset.i])});
 $("vgo").addEventListener("click",e=>{const b=e.target.closest("#vir");if(!b)return;const a=$("vapps"),o=a.hidden;a.hidden=!o;b.setAttribute("aria-expanded",o);if(o)track("ir/"+cur.id,cur.n)});
-org.addEventListener("blur",()=>{orgN++;clearTimeout(orgT);orgClose();fillOrg()});
+// al salir de la casilla vale lo escrito, sin tener que pulsar Intro ni elegir de la lista (en el móvil, casi nadie lo hace)
+org.addEventListener("blur",async()=>{const n=++orgN,v=org.value.trim();clearTimeout(orgT);orgClose();
+ if(v.length<3||norm(v)===norm(orgName())){fillOrg();return}
+ const l=orgLocal(v),s=l.find(x=>norm(x[0])===norm(v))||l[0]||(await orgRemote(v))[0];if(n!==orgN)return;if(s)orgPick(s);else fillOrg()});
 let radT;
-function setRad(){const v=rad.value.trim(),n=Math.round(+v);const r=v===""||!(n>0)?9999:Math.min(999,n);
+function setRad(end){const v=rad.value.trim(),n=Math.round(+v);rad.setCustomValidity("");
+ // un valor que no vale se avisa y, al salir de la casilla, vuelve el de antes
+ if(rad.validity.badInput||v!==""&&!(n>0)){if(end)rad.value=radius<9000?String(radius):"";else{rad.setCustomValidity("Escribe un número de 1 a 999, o deja la casilla vacía para ver toda la costa.");rad.reportValidity()}return}
+ const r=v===""?9999:Math.min(999,n);
  if(r<9000&&String(r)!==v)rad.value=r;if(r===radius)return;radius=r;store.set("wn-rad",radius);all3(true)}
 rad.addEventListener("input",()=>{clearTimeout(radT);radT=setTimeout(setRad,600)});
-rad.addEventListener("change",()=>{clearTimeout(radT);setRad()});
+rad.addEventListener("change",()=>{clearTimeout(radT);setRad(true)});
 rad.addEventListener("keydown",e=>{if(e.key==="Enter")rad.blur()});
 $("geo").addEventListener("click",()=>{
  if(!navigator.geolocation){$("vs").textContent="Este navegador no da la ubicación.";return}
@@ -1607,7 +1677,7 @@ function qPlace(raw){const k=norm(raw);
  if(ex){qPl.set(k,ex);return ex}
  if(k.length<3)return null;
  qPend=k;qPl.set(k,"…");clearTimeout(qPT);
- qPT=setTimeout(async()=>{const r=await orgRemote(raw);if(r.failed){qPl.set(k,null);qFailK=k;qFailT=Date.now()}else qPl.set(k,r[0]||null);if(qPend===k)qPend=null;if(norm(q.value.trim())===k)render()},250);
+ qPT=setTimeout(async()=>{const r=await orgRemote(raw);if(r.failed){qPl.set(k,null);qFailK=k;qFailT=Date.now()}else qPl.set(k,r[0]||null);if(qPend===k)qPend=null;if(norm(q.value.trim())===k)seek()},250);
  return"…"}
 list.addEventListener("click",e=>{if(!e.target.closest("[data-qfrom]")||!qCur)return;
  origin=[qCur[0],qCur[1],qCur[2]];store.set("wn-org",origin);reg="all";store.set("wn-reg",reg);fillOrg();q.value="";all3(true);track("origen",qCur[0]);org.scrollIntoView?.({block:"nearest"})});
@@ -1619,10 +1689,13 @@ function render(){
  $("live").setAttribute("aria-pressed",onlyLive);$("favs").setAttribute("aria-pressed",onlyFav);
  const raw=q.value.trim(),t=norm(raw),ws=qWords(raw);
  const base=all().filter(c=>(reg==="all"||c.r===reg)&&(!onlyFav||favs.has(c.id))&&(!onlyLive||hasLive(c)||t));
- const vis=base.filter(c=>!t||qMatch(c,ws)).sort(sorter);
+ // si alguna playa tiene una palabra que empieza por lo buscado, sobran las que solo lo llevan en medio («razo» no es Brazomar)
+ let vis=base.filter(c=>!t||qMatch(c,ws));
+ if(t){const st=vis.filter(c=>{const h=" "+norm(c.n+" "+c.t+" "+(RN[c.r]||"")).replace(/[^a-z0-9]+/g," ");return ws.every(w=>h.includes(" "+w))});if(st.length)vis=st}
+ vis.sort(sorter);
  // si lo buscado no es una playa, se busca como pueblo y salen las playas más cercanas a él
  const pl=t&&!vis.length&&!onlyFav?qPlace(raw):null;qCur=Array.isArray(pl)?pl:null;
- const ff=vis.filter(c=>favs.has(c.id));
+ shown=vis;
  let h="";
  // las favoritas solo se ven en su pestaña («Favoritas»), no mezcladas en la lista
  const fh="";
@@ -1634,7 +1707,7 @@ function render(){
  }else if(h+=fh,sortBy==="score"||t||onlyFav)h+=vis.length?sec(t?"Resultados":sortBy==="score"?"Mejor tiempo primero":"Favoritas",vis.length,vis.map(c=>card(c)).join("")):"";
  else for(const k of Object.keys(RN)){const g=vis.filter(c=>c.r===k);if(g.length)h+=sec(RN[k],g.length,g.map(c=>card(c)).join(""))}
  if(pl==="…")h=`<p class="qpl">Buscando playas cerca de «${esc(raw)}»…</p>`;
- else if(qCur){distPt=qCur;const g=base.filter(c=>geo(c)&&(!onlyLive||hasLive(c))).sort((a,b)=>dist(a)-dist(b)),r=radius<9000?g.filter(c=>dist(c)<=radius):[],sh=r.length?r:g.slice(0,8);
+ else if(qCur){distPt=qCur;const g=base.filter(c=>geo(c)&&(!onlyLive||hasLive(c))).sort((a,b)=>dist(a)-dist(b)),r=radius<9000?g.filter(c=>dist(c)<=radius):[],sh=r.length?r:g.slice(0,8);shown=sh;
   h=sec(`${r.length?"Cerca de":"Lo más cerca de"} ${qCur[0]}`,sh.length,sh.map(c=>card(c)).join(""))
    .replace("</h2>",`</h2><p class="qpl">Distancias desde ${esc(qCur[0])}${qCur[3]?` (${esc(qCur[3])})`:""}. <button class="lnkb" type="button" data-qfrom>Salir desde ${esc(qCur[0])}</button></p>`);
   distPt=null}
@@ -1644,7 +1717,7 @@ function render(){
  $("empty").textContent=pl===null&&t&&qFailK===t?(IN_CLAUDE?"Dentro de Claude no se pueden buscar pueblos. Abre la web en el navegador para buscar cualquier pueblo.":"No he podido buscar ese pueblo ahora. Revisa la conexión y prueba otra vez."):pl===null&&t?`No encuentro «${raw}» ni como playa ni como pueblo. Prueba con otro nombre.`:"Ninguna playa coincide con la búsqueda.";
  io?.disconnect();seen.clear();
  list.innerHTML=h;rise();
- for(const i of list.querySelectorAll(".pic img[data-live]")){io?.observe(i);i.addEventListener("error",()=>{const a=i.dataset.aer;i.removeAttribute("data-live");seen.delete(i);if(a){i.src=a;i.insertAdjacentHTML("afterend",'<span class="aer">Foto aérea · cámara sin imagen</span>')}},{once:true})}
+ for(const i of list.querySelectorAll(".pic img[data-live]")){io?.observe(i);i.addEventListener("load",()=>{if(i.dataset.live&&deadImg(i))i.dispatchEvent(new Event("error"))});i.addEventListener("error",()=>{const a=i.dataset.aer;i.removeAttribute("data-live");seen.delete(i);if(a){i.src=a;i.insertAdjacentHTML("afterend",'<span class="aer">Foto aérea · cámara sin imagen</span>')}},{once:true})}
  $("empty").style.display=vis.length||pl==="…"||qCur?"none":"block";
 }
 list.addEventListener("mouseover",e=>{const a=e.target.closest(".cam");document.querySelector(".pin.hl")?.classList.remove("hl");if(a)pins[a.dataset.id]?.getElement()?.classList.add("hl")});
@@ -1681,7 +1754,7 @@ function show(i){
  if(x[0]==="img"){
   stage.innerHTML=`<img referrerpolicy="no-referrer" alt="Cámara de ${esc(cur.n)}: ${esc(x[1])}" src="${esc(bust(x[2]))}"><div class="msg" hidden><div>La imagen no carga ahora. Prueba con «Abrir en su web».</div></div>`;
   const im=stage.querySelector("img");im.addEventListener("error",()=>{im.hidden=true;const m=stage.querySelector(".msg");if(m)m.hidden=false});
-  im.addEventListener("load",()=>{im.hidden=false;stage.querySelector(".msg").hidden=true});
+  im.addEventListener("load",()=>{if(deadImg(im)){im.dispatchEvent(new Event("error"));return}im.hidden=false;stage.querySelector(".msg").hidden=true});
   stageTimer=setInterval(()=>{if(!document.hidden)im.src=x[2]+(x[2].includes("?")?"&":"?")+"t="+Date.now()},30000);
  }else if(isVid(x[0])&&safeUrl(x[2])){
   stage.innerHTML=`<iframe src="${esc(x[2])}" title="Cámara de ${esc(cur.n)}: ${esc(x[1])}" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
