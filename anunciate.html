@@ -70,6 +70,15 @@ h2{font-size:clamp(30px,4vw,40px);margin-bottom:12px}
 .spn{border-top:1px solid var(--line);padding-top:8px;font-size:14px}
 .spn small{color:var(--mute);font-size:12px;letter-spacing:.04em;text-transform:uppercase;display:block;margin-bottom:4px}.spn .r{display:flex;gap:8px;align-items:baseline;padding:3px 0}.spn .r i{font-style:normal;color:var(--mute);width:6.4em;flex:none}.spn .r span{color:var(--mute)}
 @media(max-width:560px){.spn .r{flex-wrap:wrap;gap:0 8px}.spn .r b{flex:1}.spn .r span{flex:0 0 100%;padding-left:calc(6.4em + 8px)}}
+.ad{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;color:var(--ink)}.ad+.ad{border-top:1px solid var(--line)}
+.ad .ft{width:72px;height:72px;border-radius:12px;background:#add2ff;color:var(--navy);display:grid;place-items:center;font-size:13px;font-weight:600}
+.ad .st{display:grid;line-height:1.35}.ad i{font-style:normal;font-size:13px;color:#34485c}.ad b{font-size:17px;color:var(--navy)}.ad .st span{font-size:14px;color:#34485c}
+.ad u{text-decoration:none;background:var(--navy);color:#fff;font-weight:600;font-size:14px;border-radius:999px;padding:8px 14px;white-space:nowrap}
+@media(max-width:480px){.ad{grid-template-columns:60px minmax(0,1fr)}.ad .ft{width:60px;height:60px}.ad u{grid-column:2;justify-self:start}}
+.lead{font:500 clamp(23px,3vw,28px)/1.2 Newsreader,Georgia,serif;color:var(--navy);margin:0 0 10px}
+.cats{list-style:none;padding:0;margin:0 0 36px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.cats li{background:#eaf3ff;border:2px solid #add2ff;border-radius:14px;padding:16px;display:grid;gap:2px;align-content:start}.cats svg{width:30px;height:30px;fill:none;stroke:var(--navy);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-bottom:6px}.cats b{color:var(--navy)}.cats span{font-size:14px;line-height:1.4;color:#34485c}
+@media(max-width:480px){.cats{gap:8px}.cats li{grid-template-columns:30px 1fr;column-gap:14px;padding:12px 14px}.cats svg{grid-row:1/3;margin:4px 0 0}}
 ol.steps{padding-left:20px;max-width:62ch} ol.steps li{margin:8px 0}
 .gap{background:#fdf3d1;padding:1px 6px;border-radius:3px}
 .c{background:var(--navy);color:#fff;border-radius:6px;padding:32px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
@@ -89,28 +98,36 @@ footer{color:var(--mute);font-size:14px;padding:32px 0 48px}
 </div>
 <figure class="demo"><div class="card"><div class="ph"><img src="playa-tipo.jpg" alt="Vista aérea de una playa del norte"><b>Tu playa</b></div>
  <div class="in"><p class="s">Poco nuboso · 22° · olas 1,2 m cada 11 s · agua 19°</p>
- <div class="spn"><small>Publicidad · cerca de aquí</small><div class="r"><i>Surf</i><b>Tu escuela de surf</b></div><div class="r"><i>Comer</i><b>Tu restaurante</b></div></div></div></div>
+ <div class="spn"><small>Publicidad · cerca de aquí</small><div class="ad"><span class="ft">Tu foto</span><div class="st"><i>Surf · a 150 m</i><b>Tu escuela de surf</b><span>Clases para empezar, todos los días</span></div><u>Reservar</u></div><div class="ad"><span class="ft">Tu foto</span><div class="st"><i>Comer · a 300 m</i><b>Tu restaurante</b><span>Menú del día con vistas al mar</span></div><u>Cómo llegar</u></div></div></div></div>
  <figcaption>Ejemplo de ficha. Foto aérea PNOA © IGN</figcaption></figure>
 </div></div>
 
 <section id="precios"><div class="w">
  <h2>Para negocios de la costa</h2>
- <p class="intro">Cada playa tiene cinco huecos, uno por categoría: <b>Chiringuito</b> (el que está en la misma arena), <b>Surf</b> (tiendas, escuelas, alquiler de material), <b>Comer</b> (restaurantes y bares cercanos), <b>Dormir</b> (hoteles, casas rurales, apartamentos, campings) y <b>Aparcar</b> (parkings privados y fincas que alquilan plazas cerca de la arena). Tu anuncio sale también en la pestaña de la playa, junto al mapa de cómo llegar y dónde aparcar. Solo un negocio por categoría en cada playa: si eres el restaurante de esa playa, no compartes sitio con la competencia. Sin vídeos que saltan, sin ventanas emergentes y sin cookies de seguimiento.</p>
+ <p class="lead">Un solo negocio por categoría en cada playa.</p>
+ <p class="intro">Si eres el restaurante de esa playa, no compartes sitio con la competencia. Sales en la ficha de la playa y también junto al mapa de cómo llegar y dónde aparcar. Sin ventanas emergentes ni cookies de seguimiento.</p>
+ <ul class="cats">
+  <li><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 0 1 18 0zM12 2v2M12 11v10M8 21h8"/></svg><b>Chiringuito</b><span>El que está en la misma arena</span></li>
+  <li><svg viewBox="0 0 24 24"><path d="M17 3c-6 2-11 8-12 17 7-2 12-8 12-17zM5 20 15 7"/></svg><b>Surf</b><span>Escuelas, tiendas y alquiler</span></li>
+  <li><svg viewBox="0 0 24 24"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-3 1-4 5-4 9h4"/></svg><b>Comer</b><span>Restaurantes y bares cercanos</span></li>
+  <li><svg viewBox="0 0 24 24"><path d="M3 19V6M3 16h18v3M21 16v-3a3 3 0 0 0-3-3h-7v6M7 12.5a1.8 1.8 0 1 0 0-3.600 1.8 1.8 0 0 0 0 3.600z"/></svg><b>Dormir</b><span>Hoteles, casas rurales y campings</span></li>
+  <li><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM10 17V8h3a2.700 2.700 0 0 1 0 5.400h-3"/></svg><b>Aparcar</b><span>Parkings y fincas junto a la arena</span></li>
+ </ul>
  <div class="g">
   <div class="p"><h3>Tu playa</h3><p class="pr">desde <b>25 €</b> al mes</p>
    <ul><li>Tu negocio en la ficha de la playa que tienes al lado</li><li>El único de tu categoría en esa playa</li><li>Enlace directo a tu web o a tu Instagram</li><li>Lo cambias cuando quieras: clases, ofertas, temporada</li></ul></div>
   <div class="p"><h3>Tu comarca</h3><p class="pr">desde <b>60 €</b> al mes</p>
    <ul><li>Todas las playas de tu zona, por ejemplo el oriente de Asturias</li><li>El único de tu categoría en toda la zona</li><li>Un solo anuncio y un solo enlace para todas</li></ul></div>
-  <div class="p"><h3>Temporada</h3><p class="pr">de junio a septiembre, <b>precio cerrado</b></p>
-   <ul><li>Cuatro meses al precio de tres</li><li>Pensado para chiringuitos, escuelas de surf y alojamientos de verano</li><li>Empieza el día que digas</li></ul></div>
+  <div class="p"><h3>Temporada</h3><p class="pr"><b>75 €</b> por playa, de junio a septiembre</p>
+   <ul><li>Cuatro meses al precio de tres de «Tu playa»</li><li>Pensado para chiringuitos, escuelas de surf y alojamientos de verano</li><li>Empieza el día que digas</li></ul></div>
  </div>
 </div></section>
 
 <section><div class="w">
  <h2>Así se ve</h2>
- <p class="intro">Unos renglones discretos dentro de la ficha de la playa, marcados como publicidad, como exige la ley.</p>
+ <p class="intro">Tu foto, a qué distancia estás de la arena y un botón que lleva a tu web, a tus reservas o a cómo llegar. Siempre con el rótulo «Publicidad», como exige la ley.</p>
  <div class="ex"><div class="card"><div class="t">Playa de Ejemplo</div><div class="s">Nublado · viento 13 km/h del NO · olas 1,6 m cada 11 s del NO · agua 16°</div>
-  <div class="spn"><small>Publicidad · cerca de aquí</small><div class="r"><i>Chiringuito</i><b>Tu chiringuito</b><span>En la arena, abierto hasta el atardecer</span></div><div class="r"><i>Surf</i><b>Tu escuela de surf</b><span>Clases de iniciación todos los días</span></div><div class="r"><i>Comer</i><b>Tu restaurante</b><span>Menú del día con vistas al mar</span></div><div class="r"><i>Dormir</i><b>Tu hotel</b><span>A 300 m de la arena</span></div><div class="r"><i>Aparcar</i><b>Tu parking</b><span>Plazas libres todo el día, a 2 min andando</span></div></div></div></div>
+  <div class="spn"><small>Publicidad · cerca de aquí</small><div class="ad"><span class="ft">Tu foto</span><div class="st"><i>Chiringuito · en la arena</i><b>Tu chiringuito</b><span>Abierto hasta el atardecer</span></div><u>Ver carta</u></div><div class="ad"><span class="ft">Tu foto</span><div class="st"><i>Surf · a 150 m</i><b>Tu escuela de surf</b><span>Clases para empezar, todos los días</span></div><u>Reservar</u></div><div class="ad"><span class="ft">Tu foto</span><div class="st"><i>Comer · a 300 m</i><b>Tu restaurante</b><span>Menú del día con vistas al mar</span></div><u>Cómo llegar</u></div><div class="ad"><span class="ft">Tu foto</span><div class="st"><i>Dormir · a 300 m</i><b>Tu hotel</b><span>Habitaciones con vistas a la playa</span></div><u>Reservar</u></div><div class="ad"><span class="ft">Tu foto</span><div class="st"><i>Aparcar · a 2 min andando</i><b>Tu parking</b><span>Plazas todo el día</span></div><u>Cómo llegar</u></div></div></div></div>
 </div></section>
 
 <section><div class="w">
