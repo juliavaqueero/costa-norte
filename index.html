@@ -1290,7 +1290,7 @@ const RN={gal:"Galicia",ast:"Asturias",can:"Cantabria",eus:"Euskadi"};
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 // cachés de versiones anteriores (las playas se han recolocado: los aparcamientos guardados ya no valen)
 try{localStorage.removeItem("wn-wx4");for(const k of Object.keys(localStorage))if(/^wn-pk2?-/.test(k))localStorage.removeItem(k)}catch{}
-let favs=new Set(store.get("wn-favs",[])),mine=store.get("wn-mine",[]),reg=store.get("wn-reg","all"),onlyFav=false,onlyLive=store.get("wn-live",true);
+let favs=new Set(store.get("wn-favs",[])),mine=store.get("wn-mine",[]),reg="all",onlyFav=false,onlyLive=store.get("wn-live",true);
 let origin=store.get("wn-org",ORIG[0]),radius=+store.get("wn-rad",70),sortBy=store.get("wn-sort","dist"),WX={};
 if(!RN[reg])reg="all";
 const $=id=>document.getElementById(id);
@@ -1524,7 +1524,7 @@ function orgShow(list,msg){orgS=list;orgA=list.length?0:-1;
  orgl.hidden=!orgl.innerHTML;org.setAttribute("aria-expanded",!orgl.hidden);
  if(orgA>=0)org.setAttribute("aria-activedescendant","orgo0");else org.removeAttribute("aria-activedescendant")}
 function orgClose(){orgl.hidden=true;orgl.innerHTML="";orgS=[];orgA=-1;org.setAttribute("aria-expanded","false");org.removeAttribute("aria-activedescendant")}
-function orgPick(s){orgClose();origin=[s[0],s[1],s[2]];store.set("wn-org",origin);fillOrg();org.blur();all3(true);track("origen",s[0])}
+function orgPick(s){orgClose();origin=[s[0],s[1],s[2]];store.set("wn-org",origin);reg="all";store.set("wn-reg",reg);fillOrg();org.blur();all3(true);track("origen",s[0])}
 async function orgSearch(){const q=org.value.trim(),n=++orgN,loc=orgLocal(q);
  if(q.length<3||loc.length>=6){orgShow(loc,q&&!loc.length?"Escribe un poco más":"");return}
  orgShow(loc,"Buscando…");const rem=await orgRemote(q);if(n!==orgN)return;
@@ -1550,7 +1550,7 @@ rad.addEventListener("change",()=>{clearTimeout(radT);setRad()});
 rad.addEventListener("keydown",e=>{if(e.key==="Enter")rad.blur()});
 $("geo").addEventListener("click",()=>{
  if(!navigator.geolocation){$("vs").textContent="Este navegador no da la ubicación.";return}
- navigator.geolocation.getCurrentPosition(p=>{origin=["tu ubicación",p.coords.latitude,p.coords.longitude];store.set("wn-org",origin);fillOrg();all3(true)},
+ navigator.geolocation.getCurrentPosition(p=>{origin=["tu ubicación",p.coords.latitude,p.coords.longitude];store.set("wn-org",origin);reg="all";store.set("wn-reg",reg);fillOrg();all3(true)},
   ()=>{$("vs").textContent="No se pudo usar tu ubicación. Escribe arriba desde dónde sales."},{timeout:10000});
 });
 
@@ -1607,7 +1607,7 @@ function qPlace(raw){const k=norm(raw);
  qPT=setTimeout(async()=>{const r=await orgRemote(raw);qPl.set(k,r[0]||null);if(qPend===k)qPend=null;if(norm(q.value.trim())===k)render()},250);
  return"…"}
 list.addEventListener("click",e=>{if(!e.target.closest("[data-qfrom]")||!qCur)return;
- origin=[qCur[0],qCur[1],qCur[2]];store.set("wn-org",origin);fillOrg();q.value="";all3(true);track("origen",qCur[0]);org.scrollIntoView?.({block:"nearest"})});
+ origin=[qCur[0],qCur[1],qCur[2]];store.set("wn-org",origin);reg="all";store.set("wn-reg",reg);fillOrg();q.value="";all3(true);track("origen",qCur[0]);org.scrollIntoView?.({block:"nearest"})});
 const sec=(t,n,body)=>`<h2 class="sec">${esc(t)} <small>${n} ${n===1?"playa":"playas"}</small></h2><div class="grid">${body}</div>`;
 // solo se refrescan las fotos en directo que se están viendo: ahorra datos en el móvil
 const seen=new Set(),io="IntersectionObserver"in window?new IntersectionObserver(es=>{for(const e of es)e.isIntersecting?seen.add(e.target):seen.delete(e.target)},{rootMargin:"300px 0px"}):null;
@@ -1621,12 +1621,14 @@ function render(){
  const pl=t&&!vis.length&&!onlyFav?qPlace(raw):null;qCur=Array.isArray(pl)?pl:null;
  const ff=vis.filter(c=>favs.has(c.id));
  let h="";
- if(ff.length&&!onlyFav&&!t)h+=sec("Tus favoritas",ff.length,ff.map(c=>card(c,"f")).join(""));
+ // favoritas: después de las playas cercanas, para que al cambiar de sitio salga primero lo que hay cerca
+ const fh=ff.length&&!onlyFav&&!t?sec("Tus favoritas",ff.length,ff.map(c=>card(c,"f")).join("")):"";
  if(sortBy==="dist"&&!t&&!onlyFav){
   const a=vis.filter(c=>dist(c)<=radius),b=vis.filter(c=>dist(c)>radius);
   if(a.length)h+=sec(`Cerca de ${origin[0]}`,a.length,a.map(c=>card(c)).join(""));
+  h+=fh;
   if(b.length)h+=sec(a.length?"Más lejos":"Todas las playas",b.length,b.map(c=>card(c)).join(""));
- }else if(sortBy==="score"||t||onlyFav)h+=sec(t?"Resultados":sortBy==="score"?"Mejor tiempo primero":"Favoritas",vis.length,vis.map(c=>card(c)).join(""));
+ }else if(h+=fh,sortBy==="score"||t||onlyFav)h+=sec(t?"Resultados":sortBy==="score"?"Mejor tiempo primero":"Favoritas",vis.length,vis.map(c=>card(c)).join(""));
  else for(const k of Object.keys(RN)){const g=vis.filter(c=>c.r===k);if(g.length)h+=sec(RN[k],g.length,g.map(c=>card(c)).join(""))}
  if(pl==="…")h=`<p class="qpl">Buscando playas cerca de «${esc(raw)}»…</p>`;
  else if(qCur){distPt=qCur;const g=base.filter(c=>geo(c)&&(!onlyLive||hasLive(c))).sort((a,b)=>dist(a)-dist(b)),r=radius<9000?g.filter(c=>dist(c)<=radius):[],sh=r.length?r:g.slice(0,8);
