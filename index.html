@@ -1131,7 +1131,7 @@ details{border-radius:var(--r)}
   <div class="cohd"><div><h2 id="coh">La costa de un vistazo</h2><p>Desliza por la costa, de Galicia a Euskadi: cada playa es una ola.</p></div>
    <div class="mdt" role="group" aria-label="Qué nota se enseña"><button type="button" data-mode="playa" aria-pressed="true">Playa</button><button type="button" data-mode="surf" aria-pressed="false">Surf</button></div></div>
   <div class="cobx" id="cobx"><canvas id="cocv" aria-hidden="true"></canvas><input id="cor" type="range" min="0" max="1" value="0" step="1" aria-label="Playa de la costa, de oeste a este"></div>
-  <p class="cole">Altura: olas del día. Más claro: mejor <span id="cocol">nota de playa, de 0 a 10</span>. Raya de abajo: playas dentro de tus kilómetros.</p>
+  <p class="cole">Cuanto más alta la ola, mejor <span id="cocol">nota de playa</span>. Raya de abajo: playas dentro de tus kilómetros.</p>
   <div class="cop"><figure><img id="coi" alt="" referrerpolicy="no-referrer"><figcaption id="coc"></figcaption></figure>
    <div class="cotx"><h3 id="con"></h3><p id="cot"></p><div class="nts" id="cov"></div><p id="cow"></p></div>
    <div class="cobt"><button type="button" id="coo">Ver la cámara</button><a id="cof" href="#" data-surf="">Ver la ficha</a><button type="button" id="col">Verla en la lista</button></div></div>
@@ -1562,23 +1562,25 @@ function surfDay(c){
  H.ti.forEach((t,i)=>{const h=+t.slice(11,13),mas=t.slice(0,10)>now.slice(0,10);if(t.slice(0,10)!==day||h<(mas?8:h0)||sunAlt(c.lat,c.lon,Date.now()+((mas?24:0)+h-h0)*36e5)<=0)return;
   const r=surfRate({sh:H.sh?.[i],sp:H.sp?.[i],sd:H.sd?.[i],wh:H.wh[i],wp:w.wp,wdir:w.wdir,ws:H.ws[i],wd:H.wd[i]},f);if(r.rate!=null&&(!v||r.rate>v.rate))v={rate:r.rate,h,hb:r.hb}});
  surfMemo.set(w,{k,v});return v}
-/* La costa de un vistazo: cada playa es una ola, de oeste a este. La altura es el oleaje del día y el color, la nota. */
+/* La costa de un vistazo: cada playa es una ola, de oeste a este. Cuanto más alta, mejor nota (de playa o de surf). */
 const CO={L:[],i:0,touch:false,vis:false,raf:0,t:0};
 const waveOf=c=>{const l=dayWin(WX[c.id]).hrs.map(x=>x.wh).filter(Number.isFinite);return l.length?Math.max(...l):WX[c.id].wave??0};
 function coastUpd(){
- CO.L=all().filter(c=>geo(c)&&WX[c.id]).sort((a,b)=>a.lon-b.lon);$("costa").hidden=CO.L.length<2;if(CO.L.length<2)return;
- CO.w=CO.L.map(waveOf);CO.max=Math.max(2,...CO.w)*1.08;
+ CO.L=all().filter(c=>geo(c)&&WX[c.id]&&(mode!=="surf"||surfDay(c))).sort((a,b)=>a.lon-b.lon);$("costa").hidden=CO.L.length<2;if(CO.L.length<2)return;
+ 
  CO.v=CO.L.map(c=>mode==="surf"?(surfDay(c)?.rate??0)/5:(scoreOf(WX[c.id])??0)/100);
  CO.near=CO.L.map(c=>dist(c)<=radius);
- $("cor").max=CO.L.length-1;$("cocol").textContent=mode==="surf"?"nota de surf, de 0 a 5 (en oscuro, donde no se surfea)":"nota de playa, de 0 a 10";
- coastSel(CO.L.some(c=>c.id===selId)?selId:CO.L[0].id)}
+ $("cor").max=CO.L.length-1;$("cocol").textContent=mode==="surf"?"nota de surf (solo salen las playas donde se surfea)":"nota de playa";
+ // si la elegida no sale (en «Surf», una sin surf), se pasa a la más cercana de la franja
+ const s=byId(selId),n=s&&geo(s)?CO.L.reduce((a,c)=>Math.abs(c.lon-s.lon)<Math.abs(a.lon-s.lon)?c:a):CO.L[0];
+ coastSel(CO.L.some(c=>c.id===selId)?selId:n.id)}
 function coastSel(id){
- const i=CO.L.findIndex(c=>c.id===id);if(i<0){markSel(id);return}
- const c=CO.L[i],w=WX[id],s=surfDay(c),l=lvl(scoreOf(w)),chg=CO.cur!==id;CO.i=i;CO.cur=id;markSel(id);
+ const i=CO.L.findIndex(c=>c.id===id),c=byId(id);if(!c||!geo(c)||!WX[id]){markSel(id);return}
+ const w=WX[id],s=surfDay(c),l=lvl(scoreOf(w)),chg=CO.cur!==id;CO.i=i;CO.cur=id;markSel(id);
  $("con").textContent=c.n;$("cot").textContent=`${c.t} · ${Math.round(dist(c))} km`;
  $("cov").innerHTML=`<span class="nt" style="--c:${lvlCol[l]}"><i></i>Playa <b>${n10(scoreOf(w)??0)}</b>/10</span>${s?`<span class="nt">Surf ${stars(s.rate)}</span>`:""}`;
- $("cow").textContent=`${dayWin(w).when==="mañana"?"Mañana":"Hoy"}, hasta ${Math.round(tmaxOf(w))}° y olas de hasta ${n1(CO.w[i])} m en mar abierto`;
- const r=$("cor");r.value=i;r.setAttribute("aria-valuetext",`${c.n}, ${n10(scoreOf(w)??0)} sobre 10${s?`, surf ${s.rate} de 5`:""}`);
+ $("cow").textContent=`${dayWin(w).when==="mañana"?"Mañana":"Hoy"}, hasta ${Math.round(tmaxOf(w))}° y olas de hasta ${n1(waveOf(c))} m en mar abierto`;
+ const r=$("cor");if(i>=0)r.value=i;r.setAttribute("aria-valuetext",`${c.n}, ${n10(scoreOf(w)??0)} sobre 10${s?`, surf ${s.rate} de 5`:""}`);
  const o=$("coo");o.dataset.open=id;o.hidden=!hasLive(c);const f=$("cof");f.dataset.surf=id;f.href="#playa/"+id;
  if(chg){clearTimeout(CO.t);CO.t=setTimeout(()=>{const im=$("coi"),a=aerial(c),sn=lit(c)?snapOf(c):"",cap=$("coc");
   const air=()=>{im.onerror=null;im.onload=null;im.src=a;cap.textContent="Foto aérea"};im.alt="";
@@ -1589,18 +1591,21 @@ function coastPaint(t){
  CO.raf=0;const cv=$("cocv"),W=cv.clientWidth,H=cv.clientHeight,n=CO.L.length;if(!W||n<2)return;
  const dp=Math.min(2,devicePixelRatio||1);if(cv.width!==Math.round(W*dp)||cv.height!==Math.round(H*dp)){cv.width=Math.round(W*dp);cv.height=Math.round(H*dp)}
  const g=cv.getContext("2d");g.setTransform(dp,0,0,dp,0,0);g.clearRect(0,0,W,H);
- const B=H-30,P=14,X=i=>P+i*(W-2*P)/(n-1),T=reduce?0:t/1000;
- const wave=(k,ph,sc)=>{const Y=i=>{const h=CO.w[i]/CO.max;return B-h*(B-26)*sc-Math.sin(i*.6+T*1.4+ph)*(2+h*6)};
-  g.beginPath();g.moveTo(0,B);g.lineTo(0,Y(0));g.lineTo(X(0),Y(0));for(let i=1;i<n;i++){const mx=(X(i-1)+X(i))/2;g.bezierCurveTo(mx,Y(i-1),mx,Y(i),X(i),Y(i))}g.lineTo(W,Y(n-1));g.lineTo(W,B);g.closePath();return Y};
- wave(0,2.1,1.08);g.fillStyle="#add2ff26";g.fill();
- const Y=wave(0,0,1),gr=g.createLinearGradient(P,0,W-P,0),mix=v=>{const a=[44,92,143],b=[173,210,255],c=[255,255,255],q=v<.6?v/.6:(v-.6)/.4,f=v<.6?a:b,e=v<.6?b:c;return`rgb(${f.map((z,j)=>Math.round(z+(e[j]-z)*q)).join()})`};
- CO.v.forEach((v,i)=>gr.addColorStop(i/(n-1),mix(Math.max(0,Math.min(1,v)))));g.fillStyle=gr;g.fill();
+ const B=H-30,P=14,X=i=>P+i*(W-2*P)/(n-1),T=reduce?0:t/1000,dip=Math.max(0,Math.min(.24,((W-2*P)/(n-1)-3)*.02)); // el valle entre dos playas, más suave cuanto más juntas están
+ const wave=(k,ph,sc)=>{const Y=i=>{const h=CO.v[i];return B-10-h*(B-36)*sc-Math.sin(X(i)*.035+T*1.4+ph)*3};
+  g.beginPath();g.moveTo(0,B);g.lineTo(0,Y(0));g.lineTo(X(0),Y(0));for(let i=1;i<n;i++){const a=X(i-1),b=X(i),m=(a+b)/2,q=(b-a)/4,ya=Y(i-1),yb=Y(i),v=Math.max(ya,yb)+(B-Math.max(ya,yb))*dip;g.bezierCurveTo(a+q,ya,m-q,v,m,v);g.bezierCurveTo(m+q,v,b-q,yb,b,yb)}g.lineTo(W,Y(n-1));g.lineTo(W,B);g.closePath();return Y};
+ // línea de la nota máxima, para ver cuánto falta
+ g.strokeStyle="#ffffff30";g.lineWidth=1;g.setLineDash([3,5]);g.beginPath();g.moveTo(26,25.5);g.lineTo(W,25.5);g.stroke();g.setLineDash([]);
+ g.font="600 12px 'Hanken Grotesk',sans-serif";g.textAlign="left";g.fillStyle="#d3e2f2";g.fillText(mode==="surf"?"5":"10",2,30);
+ wave(0,2.1,1.1);g.fillStyle="#add2ff30";g.fill();
+ const Y=wave(0,0,1),gr=g.createLinearGradient(0,20,0,B);
+ gr.addColorStop(0,"#e3efff");gr.addColorStop(.4,"#add2ff");gr.addColorStop(1,"#2f66a3");g.fillStyle=gr;g.fill();
  // raya bajo las playas que entran en los kilómetros elegidos
  g.fillStyle="#add2ff";CO.near.forEach((v,i)=>{if(v)g.fillRect(X(i)-(W-2*P)/(n-1)/2,B+4,(W-2*P)/(n-1)+.5,3)});
  g.font="600 12px 'Hanken Grotesk',sans-serif";g.textAlign="center";g.fillStyle="#d3e2f2";
  for(const k of Object.keys(RN)){const ix=CO.L.map((c,i)=>c.r===k?i:-1).filter(i=>i>=0);if(ix.length)g.fillText(RN[k],Math.max(26,Math.min(W-26,X(ix[ix.length>>1]))),H-6)}
- const x=X(CO.i),y=Y(CO.i);g.strokeStyle="#fff";g.lineWidth=2;g.beginPath();g.moveTo(x,10);g.lineTo(x,B);g.stroke();
- g.beginPath();g.arc(x,y,8,0,7);g.fillStyle="#002d55";g.fill();g.lineWidth=3;g.stroke();
+ if(CO.i>=0){const x=X(CO.i),y=Y(CO.i);g.strokeStyle="#fff";g.lineWidth=2;g.beginPath();g.moveTo(x,10);g.lineTo(x,B);g.stroke();
+ g.beginPath();g.arc(x,y,8,0,7);g.fillStyle="#002d55";g.fill();g.lineWidth=3;g.stroke();}
  if(CO.vis&&!reduce&&!document.hidden)CO.raf=requestAnimationFrame(coastPaint)}
 {const bx=$("cobx"),r=$("cor");let dn=false;
  const at=e=>{const b=bx.getBoundingClientRect(),n=CO.L.length,i=Math.max(0,Math.min(n-1,Math.round((e.clientX-b.left-14)/(b.width-28)*(n-1))));if(CO.L[i]&&CO.L[i].id!==CO.cur){CO.touch=true;coastSel(CO.L[i].id)}};
